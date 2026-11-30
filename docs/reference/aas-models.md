@@ -24,7 +24,7 @@ do not recognise. The overview is the [AAS pillar](../aas/index.md); a whole lin
 
     **Since then (28 to 31 Oct 2026):** the DMP writes the series' rows into InfluxDB, and every call of
     a command is logged (`Variables/Log`, 29 Oct); `modreg serve` writes a product's process AAS from the planner's bindings
-    (`POST /process/<product>`); the agents (`lineagents`) run a product's steps. The sections below say
+    (`POST /process/<product>`); the agents (`aaspire_mas`) run a product's steps. The sections below say
     where this changed them.
 
     It describes what is **built**, and says where a model exists only on paper. The target model
@@ -417,7 +417,7 @@ Inside the resource the chain continues with section 2.2: capability → skill �
 | 5. Filling is realized by the skill Dispensing | module, `RealizedBy` | Built |
 | 6. Its parameter Volume sets FillVolume | module: the input `Volume` of Dispensing's Start carries the meaning `.../semantics/FillVolume` | Built |
 | 7. The plan's step is assigned to Dispensing, and Volume is bound to the product's FillVolume | plan, step `Resource`, `Skill`, `Bindings`; for the reference products the process AAS's Bindings | Built: the planner reads the module's ARSO skills and binds Volume to FillVolume by their meaning |
-| 8. Someone runs the step: occupies the module, invokes Dispensing with Volume = 2 | executor (agents) | Built 30 Oct (`lineagents`): the product agent asks for the step, the filling module's agent occupies the module and runs Dispensing over OPC UA or through the DMP |
+| 8. Someone runs the step: occupies the module, invokes Dispensing with Volume = 2 | executor (agents) | Built 30 Oct (`aaspire_mas`): the product agent asks for the step, the filling module's agent occupies the module and runs Dispensing over OPC UA or through the DMP |
 | 9. The Operation becomes the OPC UA call `Skills/Dispensing/Start(Session, 2.0)` | module, Mapping Configuration and interface description | Built (`modlink` runs a capability of one module with given values; the HMI uses it). Since 28 Oct the DMP also makes the call when the Operation is invoked at the AAS server |
 | 10. Dispensing hands Volume to its Dispense step; the flow rate is a constant of that step | module program; described by the step (`Volume` → the command's variable, `FlowRate` = 1.0) | Built |
 | 11. Dispense waits Volume / FlowRate, the needle homes, the scale is read | module program | Built (no pump yet: a time stands in) |

@@ -27,7 +27,7 @@ Today's Production Sequence (3.0, [aas-models.md](aas-models.md) section 4) is a
   after the cover and the HV connector, the BMS after the HV connector only. In blocks, the BMS
   either waits for the busbars or for the cover; both lose freedom the product has.
 - **The agents ask for one step at a time**, the next in `Order`
-  (`line-agents/lineagents/aas.py`, `steps`). With a partial order, a product agent calls for
+  (`aaspire_mas/line/aas.py`, `steps`). With a partial order, a product agent calls for
   proposals on every step that is ready and takes the station that is free.
 - **Nothing says what holds a product together.** Disassembly and remanufacturing are planned on
   joints: the literature uses liaison graphs and disassembly precedence graphs, and the colleagues

@@ -41,7 +41,7 @@ generic modules, skills and capabilities (`MyModule`, `SkillA`, `CapabilityX`), 
 | blue arrow | operate over OPC UA |
 | green arrow | a step runs a primitive |
 | teal arrow | reads or writes an AAS |
-| orange arrow | a message between agents (XMPP) |
+| orange arrow | a message between agents |
 | grey dashed | a reference, part of |
 | salmon, dashed | new, planned, or described but not built |
 

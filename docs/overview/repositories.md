@@ -22,7 +22,7 @@ AASPIRE is a set of repositories in the GitHub organization
 | Reconfiguration | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): ModLib, modgen | The IEC 61499 library for skill-based modules, and its generator | [Skill library](../reconfiguration/skill-lib.md) |
 | Reconfiguration | [iec61499-mgmt-py](https://github.com/AAU-AASPIRE/iec61499-mgmt-py) | The client of FORTE's management protocol | [Management library](../reconfiguration/mgmt.md) |
 | Reconfiguration | [forte-runtime](https://github.com/AAU-AASPIRE/forte-runtime) | FORTE built for the PC and for edge devices, its patches, the device installer | [FORTE runtime](../reconfiguration/runtime.md) |
-| Execution | [AAS-MAS](https://github.com/AAU-AASPIRE/AAS-MAS) | The multi-agent orchestrator (package `lineagents`) | [Line agents](../execution/agents.md) |
+| Execution | [aaspire-mas](https://github.com/AAU-AASPIRE/aaspire-mas) | The multi-agent orchestrator and its runtime (package `aaspire_mas`) | [Line agents](../execution/agents.md) |
 | Execution | [planar-controller](https://github.com/AAU-AASPIRE/planar-controller) | A planar motor table offered as modules | [Planar controller](../execution/planar-controller.md) |
 | Execution | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modpy | A module written in Python, for controllers that do not run IEC 61499 (robots) | |
 | Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) | The BaSyx web UI with AASPIRE's apps: the Planner, the Skill Editor, the Configurator | [Web UI](../interfaces/web-ui.md) |

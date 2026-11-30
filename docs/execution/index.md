@@ -8,7 +8,7 @@ change your mind later.
 | Orchestrator | How it decides | In AASPIRE |
 | --- | --- | --- |
 | **Centralized** | A planner makes a policy for the order (PDDL, from the AASs); a behaviour tree runs it | bring your own planner and behaviour tree; they read the same AASs |
-| **Multi-agent** | A product agent per unit asks for one step at a time; the resources' agents bid; the product agent chooses | [line agents](agents.md) (`lineagents`) |
+| **Multi-agent** | A product agent per unit asks for one step at a time; the resources' agents bid; the product agent chooses | [line agents](agents.md) (`aaspire_mas`) |
 
 ## What every orchestrator shares
 

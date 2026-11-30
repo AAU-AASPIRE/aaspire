@@ -186,7 +186,7 @@ Anything beyond that (a new primitive, new equipment) is a new build, not a reco
 | 3 | The filling module offers Filling for 0.5 to 10 mL; the meanings match | Built |
 | 4 | Filling is realized by the skill Dispensing; its parameter Volume carries the meaning FillVolume | Built |
 | 5 | The plan's step is assigned to the module and Dispensing, Volume bound to the product's FillVolume | Built: the planner reads the modules' ARSO skills and binds Volume to FillVolume by their meaning (web UI fork, `ac9eb64`) |
-| 6 | Someone runs the step: occupies the module, calls Dispensing with Volume = 2 | Built 30 Oct by the agents (`lineagents`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): the product agent calls for the step, the module's agent bids and runs Dispensing, on modules simulated on the PC; `modlink` does it for one module, the HMI by hand |
+| 6 | Someone runs the step: occupies the module, calls Dispensing with Volume = 2 | Built 30 Oct by the agents (`aaspire_mas`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): the product agent calls for the step, the module's agent bids and runs Dispensing, on modules simulated on the PC; `modlink` does it for one module, the HMI by hand |
 | 7 | The call becomes `Skills/Dispensing/Start(Session, 2.0)` over OPC UA | Built |
 | 8 | Dispensing hands Volume to its Dispense step; the pump runs; the axis moves; the scale is read | Built (no pump yet: a time stands in) |
 

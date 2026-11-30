@@ -211,7 +211,7 @@ its elements in the form of IDTA's specifications written from the template (`do
 | `modreg` | Specs, profiles, the ontologies | Every AAS (built, checked, registered); derived capabilities | – | Yes |
 | `modsync` | Skills, the integrator's record, the running program | `Deployment`, the interface of a new skill, the record, the boot file | Creates, writes, verifies (management protocol) | Yes |
 | `modlink`, HMI | Interface description, mapping, Skills | – | Occupies, calls skills (OPC UA) | Yes; the HMI moves into the web UI (C5), later the AAS alone (C6) |
-| Agents | Process and resource AAS | Bindings per order | Through `modlink` and `modsync` | Started 30 Oct for the demo (`lineagents`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): they read the product's recipe and the resource AASs, run skills over OPC UA or through the DMP, and reconfigure with `modsync`; they write no bindings yet |
+| Agents | Process and resource AAS | Bindings per order | Through `modlink` and `modsync` | Started 30 Oct for the demo (`aaspire_mas`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): they read the product's recipe and the resource AASs, run skills over OPC UA or through the DMP, and reconfigure with `modsync`; they write no bindings yet |
 
 ## 8. The pipeline
 

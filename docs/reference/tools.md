@@ -29,7 +29,7 @@ interface of the module:
 A fifth tool, **modreg**, makes and checks the AAS (from a spec, or from what modsync read), derives
 the offered capabilities from the skills, and registers the AAS; it is the vendor's and the
 registration service's tool and is described in [aas-models.md](aas-models.md). The line's agents
-(`lineagents`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)) use modsync to create a skill online and modlink to run it.
+(`aaspire_mas`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)) use modsync to create a skill online and modlink to run it.
 
 **The contract is the module rules, not the tools.** modgen writes programs by the rules, modsync
 reads programs back by them, modreg describes programs by them, and modlink calls the interface they
@@ -45,7 +45,7 @@ HMI built on it) uses it. Operating a module never changes it; changing it never
 
 **Sizes** (Python, without tests and generated code, 31 Oct): modgen 4,559 lines, modsync 2,217,
 modlink 1,404, modreg 4,449, modplan 1,823, and the management protocol client they share
-(`iec61499_mgmt`) 926; the agents (`lineagents`) 1,715.
+(`iec61499_mgmt`) 926; the agents (`aaspire_mas`) 1,715.
 
 ```mermaid
 flowchart LR

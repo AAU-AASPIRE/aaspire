@@ -11,7 +11,7 @@ on your own PC, from the workspace folder.
 ## 1. The stack
 
 ```powershell
-python deploy/aas.py up       # BaSyx (:8081), the web UI (:3000), the DMP, InfluxDB, Mosquitto, Prosody
+python deploy/aas.py up       # BaSyx (:8081), the web UI (:3000), the DMP, InfluxDB, Mosquitto
 ```
 
 The AAS environment keeps the AASs in memory: publish them again after a restart.

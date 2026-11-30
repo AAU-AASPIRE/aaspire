@@ -23,7 +23,7 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | DMP | 8085 | AAS Operations to OPC UA, values to the time series ([DMP](../integration/dmp.md)) |
 | InfluxDB | 8086 | The time series; its data kept in a volume |
 | Mosquitto | 1883 | The AAS server's events (a shell or submodel created, changed, deleted) |
-| Prosody | 5222 | XMPP for the [agents](../execution/agents.md) |
+| The agents (with `--agents`) | 7447, 8095 | Zenoh for the [agents](../execution/agents.md) in other processes; orders over HTTP |
 
 From the workspace folder:
 
@@ -37,7 +37,7 @@ python deploy/aas.py down
 
 Beside the stack, run as processes: the registration service (`python -m modreg serve --ontology
 ontologies/ARSO --basyx http://localhost:8081 --discover`, port 8090) and the agents (`python -m
-lineagents --aas http://localhost:8081 --mqtt localhost:1883`). The secrets are in `deploy/aas/.env`;
+aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883`). The secrets are in `deploy/aas/.env`;
 never commit them.
 
 ## An edge device as a module

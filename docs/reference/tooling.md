@@ -270,7 +270,7 @@ contributes (a test fails otherwise).
 
 **A new submodel or element**: ARSO first (ask), then `modreg generate`, then the profile code
 (`modreg/profile.py`), then the readers (`modsync/described.py` and `aasjson.py`, `modplan/read.py`,
-`modreg/plancheck.py`, `lineagents/aas.py`, and `modlink` in the HMI submodule if it uses it), then
+`modreg/plancheck.py`, `aaspire_mas/line/aas.py`, and `modlink` in the HMI submodule if it uses it), then
 `docs/aas-models.md`. Tests: `aas61499-tools/tests/test_modreg_*.py` (a test fails when the
 templates no longer match the ontology) and `cell/tests/test_example_line.py`.
 
@@ -281,9 +281,8 @@ the skill service (`modreg serve`, since 17 Nov a container of the stack) `http:
 which the web UI's matching, checking and planning need. The DMP runs what the published AASs say: an
 Operation invoked at the AAS environment calls the module's OPC UA method, and the module's values are
 written to the time series its Variables name. With `--agents` the line's agents run in the stack too
-(`lab-agents`, orders at `http://localhost:8095/orders`); they log in to Prosody with passwords made
-from the same secret as agents run on this PC (`LINEAGENTS_SECRET` in `deploy/aas/.env`, written from
-`~/.lineagents-secret`). The skill service and the agents are one image of this repository
+(`lab-agents`, orders at `http://localhost:8095/orders`, Zenoh on 7447 for agents run on this PC). The
+skill service and the agents are one image of this repository
 (`deploy/aas/services.Dockerfile`), rebuilt by `aas.py up`. Discovery (`--discover`) is not in the
 container: the modules' mDNS does not reach Docker Desktop's containers; run it on the host.
 Since 17 Nov BaSyx keeps the AASs, the registries' descriptors and discovery in MongoDB (`lab-mongo`,
@@ -329,20 +328,20 @@ python -m modreg manifest filling --target pi --out manifest.json               
 it has changed the module. **The lab's AAS server is never published to without the user's go**:
 the same ids would overwrite the shells the lab's stations use.
 
-## 6b. The agents (lineagents)
+## 6b. The agents (aaspire-mas)
 
 ```powershell
-python -m pip install -e ".[agents]"                                  # SPADE, paho-mqtt
-python deploy/aas.py up                                               # the lab stack, with Prosody (lab-xmpp) and Mosquitto
-python -m lineagents --aas http://localhost:8081 --mqtt localhost:1883                     # an agent per module, started on the AAS server's events
-python -m lineagents --aas http://localhost:8081 --mqtt localhost:1883 --order Vial2mLAAS  # ... and one order
-python -m lineagents --aas http://localhost:8081 --embedded --executor simulated --order Vial2mLAAS   # no stack's XMPP, no modules
-python -m pytest line-agents/tests --module-forte-exe runtime/fbe/build/modules-win/forte/build/forte/forte.exe
+python -m pip install -e aaspire-mas                                  # eclipse-zenoh, paho-mqtt, aiohttp
+python deploy/aas.py up                                               # the lab stack, with Mosquitto
+python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883                     # an agent per module, started on the AAS server's events
+python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883 --order Vial2mLAAS  # ... and one order
+python -m aaspire_mas --aas http://localhost:8081 --transport inprocess --executor simulated --order Vial2mLAAS   # one process, no modules
+python -m pytest aaspire-mas/tests --module-forte-exe <a FORTE with every module>
 ```
 
-The agents' XMPP passwords come from `LINEAGENTS_SECRET`, else from `~/.lineagents-secret` (made once,
-outside the repository). After changing the secret, Prosody's accounts no longer match: remove the
-volume `lab-aas_prosody-data`. `--executor dmp` runs skills through the AAS server and the DMP (the
+The agents talk over Zenoh (the manager's process listens on 7447; `--connect` from another process) or,
+with `--transport inprocess`, inside one process; the tests in one process run in simulated time.
+`--executor dmp` runs skills through the AAS server and the DMP (the
 InfluxDB token from `deploy/aas/.env`). The design and plan: [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md).
 
 ## 7. Planning new skills (modplan)

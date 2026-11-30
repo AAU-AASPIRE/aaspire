@@ -1,10 +1,11 @@
 # Line agents
 
-<span class="pillar execution">Execution</span> `lineagents`: the multi-agent orchestrator. A product
+<span class="pillar execution">Execution</span> `aaspire_mas`: the multi-agent orchestrator. A product
 agent per unit ordered walks its product's recipe and asks for one step at a time; a resource agent per
 module and per transport bids for the steps its resource can carry out and carries out the steps it
-wins. SPADE over XMPP, speaking the I4.0 language of VDI/VDE 2193. Repository
-[AAS-MAS](https://github.com/AAU-AASPIRE/AAS-MAS).
+wins. The I4.0 language of VDI/VDE 2193, on a small runtime of its own (agents, behaviours,
+conversations, a clock that can run simulated time, tracing), in one process or over Zenoh. Repository
+[aaspire-mas](https://github.com/AAU-AASPIRE/aaspire-mas).
 
 <figure markdown="span">
   [![Orders starting a product agent per unit; the bidding between a product agent and the resource
@@ -20,8 +21,8 @@ wins. SPADE over XMPP, speaking the I4.0 language of VDI/VDE 2193. Repository
 | --- | --- | --- |
 | A module | its own controller: FORTE and the module's program | Occupation, its states, its skills over OPC UA; announces itself |
 | Its AAS | the AAS server | What it is and offers |
-| **The manager** | the server (`python -m lineagents`) | A resource agent for every module the AAS server holds, started on the server's MQTT events and stopped when the AAS goes; the order agent |
-| **The order agent** | in the manager | Takes an order (product, quantity) over XMPP or HTTP and starts a product agent per unit |
+| **The manager** | the server (`python -m aaspire_mas`) | A resource agent for every module the AAS server holds, started on the server's MQTT events and stopped when the AAS goes; the order agent |
+| **The order agent** | in the manager | Takes an order (product, quantity) as a message or over HTTP and starts a product agent per unit |
 | **A product agent** | in the manager | Walks its product's steps: calls for proposals, chooses, has the product carried to the module, reports to whoever ordered |
 | **A resource agent** | in the manager | Bids what its resource offers; creates a described skill first when its bid is accepted; runs the skill |
 
@@ -53,13 +54,15 @@ until the Releasing, and only the transport that holds a product moves it.
 ## Use it
 
 ```powershell
-python -m pip install -e AAS-MAS
-python -m lineagents --aas http://localhost:8081 --embedded                          # a resource agent per module
-python -m lineagents --aas http://localhost:8081 --embedded --order <Product>AAS:3   # ... and three units
-python -m lineagents --aas http://localhost:8081 --mqtt localhost:1883 --http 8095    # in the server stack (Prosody)
+python -m pip install -e aaspire-mas
+python -m aaspire_mas --aas http://localhost:8081 --transport inprocess                          # a resource agent per module
+python -m aaspire_mas --aas http://localhost:8081 --transport inprocess --order <Product>AAS:3   # ... and three units
+python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883 --http 8095              # as in the server stack
 ```
 
-`--embedded` runs SPADE's own XMPP server in the process; in the server stack the agents use Prosody.
+`--transport inprocess` keeps every agent in the process; by default the agents talk over Zenoh and the
+process listens on `tcp/0.0.0.0:7447`, so agents in other processes reach it (`--connect`); `--trace`
+writes every message and decision, with its correlation ids, to a file.
 `--executor opcua|dmp|simulated` chooses how skills run; `--http` takes orders over HTTP too
 (`POST /orders {"product": "<Product>AAS", "quantity": 3}`).
 
