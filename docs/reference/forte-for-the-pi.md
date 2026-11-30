@@ -120,7 +120,7 @@ What `runtime/build-pi.ps1` does, and how to run each step alone.
    python deploy/pi.py status
    ```
 
-   `install` copies FORTE and its container definition (`deploy/pi/`) to `~/forte` on the Pi and
+   `install` copies FORTE and its container definition (forte-runtime's `pi/`) to `~/forte` on the Pi and
    restarts the container; the program in `~/forte/boot/forte.fboot` is kept. It sends the build
    folder's FORTE (with symbols); `--forte runtime/bin/forte-aarch64` sends the packaged one. On a fresh Pi,
    `runtime/install.sh` (see the README) does the same from the committed binary.
@@ -143,7 +143,7 @@ What `runtime/build-pi.ps1` does, and how to run each step alone.
   older FORTE than the program's types. Build, commit, and install again.
 - **The stepper keeps turning after FORTE has stopped.** FORTE 3.3.0 segfaults when it is stopped
   (the container exits with 139), so its PWM clean-up never runs. Since 17 Nov the container's
-  entrypoint (`deploy/pi/compose.yaml`) turns every PWM channel off once FORTE has ended and before
+  entrypoint (forte-runtime's `pi/compose.yaml`) turns every PWM channel off once FORTE has ended and before
   it starts; a Pi installed earlier gets it with `python deploy/pi.py install` or
   `cd ~/forte && docker compose up -d` after copying the new `compose.yaml`. By hand, on the Pi:
   `docker run --rm -v /sys/class/pwm:/hostsys/class/pwm -v /sys/devices/platform:/hostsys/devices/platform busybox:1.36 sh -c 'echo 0 > /hostsys/class/pwm/pwmchip0/pwm2/enable'`.
