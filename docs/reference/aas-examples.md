@@ -25,7 +25,7 @@ FillingLineAAS
   point Outfeed (PickPoint) at (660, 60, 0) relative to TableBase
   LoadingModule (not described yet)
   FillingModuleAAS at (240, 720, 0), Yaw 180 relative to TableBase
-    skill Dispensing(Volume = 1.0 mL) → Weight [g]
+    skill Dispensing(Volume = 1.0 mL, NestPosition = 70.0 mm, RimHeight = 35.0 mm, InsertDepth = 5.0 mm) → Weight [g]
     skill Occupy()
     skill Release()
     skill Reset()
@@ -86,23 +86,23 @@ FillingLineAAS
 | AAS | Kind | Submodels |
 | --- | --- | --- |
 | `FillingLineAAS` | system | Variables, HierarchicalStructures |
-| `PlanarTableAAS` | module | Nameplate, AssetInterfacesDescription, Variables, Parameters, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `PlanarShuttle1AAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `PlanarShuttle2AAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `PlanarShuttle3AAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `FillingModuleAAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `StopperingModuleAAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `CappingModuleAAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `InspectionModuleAAS` | module | Nameplate, AssetInterfacesDescription, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures, Skills |
-| `FillingLinearAxisAAS` | component/linearaxis | Skills |
-| `FillingPumpAAS` | component/fillingpump | Skills |
-| `FillingScaleAAS` | component/scale | Skills |
-| `StopperingLinearAxisAAS` | component/linearaxis | Skills |
-| `StopperingPistonAAS` | component/stopperingpiston | Skills |
-| `CappingLinearAxisAAS` | component/linearaxis | Skills |
-| `CappingCrimperAAS` | component/capcrimper | Skills |
-| `InspectionTopCameraAAS` | component/camera | Skills |
-| `InspectionSideCameraAAS` | component/camera | Skills |
+| `PlanarTableAAS` | module | Nameplate, AssetInterfacesDescription, Skills, Variables, Parameters, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `PlanarShuttle1AAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `PlanarShuttle2AAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `PlanarShuttle3AAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `FillingModuleAAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `StopperingModuleAAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `CappingModuleAAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `InspectionModuleAAS` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `FillingLinearAxisAAS` | component/linearaxis | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
+| `FillingPumpAAS` | component/fillingpump | Skills, CapabilityDescription |
+| `FillingScaleAAS` | component/scale | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
+| `StopperingLinearAxisAAS` | component/linearaxis | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
+| `StopperingPistonAAS` | component/stopperingpiston | Skills, CapabilityDescription |
+| `CappingLinearAxisAAS` | component/linearaxis | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
+| `CappingCrimperAAS` | component/capcrimper | Skills, CapabilityDescription |
+| `InspectionTopCameraAAS` | component/camera | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
+| `InspectionSideCameraAAS` | component/camera | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
 | `Vial2mLAAS` | product | Nameplate, HierarchicalStructures, ProcessParameters, CapabilityDescription, ProductionSequence |
 | `PrefilledSyringe1mLAAS` | product | Nameplate, HierarchicalStructures, ProcessParameters, CapabilityDescription, ProductionSequence |
 | `Cartridge3mLAAS` | product | Nameplate, HierarchicalStructures, ProcessParameters, CapabilityDescription, ProductionSequence |
@@ -248,15 +248,18 @@ classDiagram
     decision, conditional: Condition
   }
   class Conditions {
-    of a primitive
-    Precondition
-    Postcondition
-    Invariant
+    of a primitive (ARSO 0.16)
+    Subjects: the resource itself
+    Pre, Invariant, Post: terms
+    over its Knowledge and the Start's inputs
   }
-  class Completion {
-    of a primitive
-    After
-    Timeout
+  class Duration {
+    of a primitive a time ends
+    Value | Formula
+  }
+  class Timeout {
+    of a primitive its Postcondition ends
+    Value | Formula
   }
   class Variables {
     <<aas-model>>
@@ -296,7 +299,8 @@ classDiagram
   Skills *-- "0..*" Skill
   Skill *-- "1..4" Command
   Skill *-- "0..1" Conditions
-  Skill *-- "0..1" Completion
+  Skill *-- "0..1" Duration
+  Skill *-- "0..1" Timeout
   Command *-- "1" Operation
   Operation *-- "2..*" Variable
   Command *-- "0..*" Step : Steps
@@ -541,19 +545,19 @@ flowchart BT
 
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
-| Dispensing(Volume = 1.0 mL) → Weight [g] | the module | Composite | MoveAxis (Position = 40.0) → Dispense (Volume ← Volume, FlowRate = 1.0) → Home → Weigh (Weight → Weight) | Home |
-| Home() | FillingLinearAxisAAS | Primitive | – (Postcondition AtHome; Timeout 60s) | – |
-| MoveAxis(Position = 0.0 mm) | FillingLinearAxisAAS | Primitive | – (Precondition Homed; Postcondition NOT Moving AND ABS(ActualPosition - Position) < 0.001; Timeout 30s) | – |
-| Dispense(Volume = 1.0 mL, FlowRate = 1.0 mL/s) | FillingPumpAAS | Primitive | – (After Volume / FlowRate) | – |
-| Tare() | FillingScaleAAS | Primitive | – (After 2.0) | – |
-| Weigh() → Weight [g] | FillingScaleAAS | Primitive | – (After 0.2) | – |
+| Dispensing(Volume = 1.0 mL, NestPosition = 70.0 mm, RimHeight = 35.0 mm, InsertDepth = 5.0 mm) → Weight [g] | the module | Composite | MoveAxis (Position = NestPosition - RimHeight + InsertDepth) → Dispense (Volume ← Volume, FlowRate = 1.0) → Home → Weigh (Weight → Weight) | Home |
+| Home() | FillingLinearAxisAAS | Primitive | – (Post AtHome = TRUE; Timeout 60.0 s) | – |
+| MoveAxis(Position = 0.0 mm) | FillingLinearAxisAAS | Primitive | – (Pre Referenced = TRUE; Post Moving = FALSE AND Position > Position - 0.001 AND Position < Position + 0.001; Timeout 30.0 s) | – |
+| Dispense(Volume = 1.0 mL, FlowRate = 1.0 mL/s) | FillingPumpAAS | Primitive | – (Duration Volume / FlowRate) | – |
+| Tare() | FillingScaleAAS | Primitive | – (Duration 2.0 s) | – |
+| Weigh() → Weight [g] | FillingScaleAAS | Primitive | – (Duration 0.2 s) | – |
 
-- **Capability Filling** (`https://smartproductionlab.aau.dk/semantics/Filling`), realized by Dispensing: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; AbsoluteFillError 0.05 mL; FillVolume 0.5 to 10.0 mL; Pre ContentVolume = 0.0, Post ContentVolume = FillVolume.
-- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): Post Position = 0.0, Post Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Post Position given; Pump's Dosing (Dispense): Post ContentVolume += Volume, Post Weighed = false, Pre LinearAxisPosition >= FillPosition, Invariant LinearAxisPosition >= FillPosition; Scale's Taring (Tare): Post Tared = true; Scale's Weighing (Weigh): Pre Tared = true, Post Weight measured, Post Weighed = true, Pre LinearAxisPosition = 0.0, Invariant LinearAxisPosition unchanged.
+- **Capability Filling** (`https://smartproductionlab.aau.dk/semantics/Filling`), realized by Dispensing: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; AbsoluteFillError 0.05 mL; FillVolume 0.5 to 10.0 mL; RimHeight 20.0 to 60.0 mm; Pre ContentVolume of the unit = 0.0, Pre HeldBy of the unit = ?, End ContentVolume of the unit = FillVolume.
+- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): End Position = 0.0 at Speed, End Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Invariant Position <= $0 - $1 - $2, End Position = Position at Speed; Pump's Dosing (Dispense): Pre Position of linear axis >= FillPosition, Invariant Position of linear axis >= $0 - $1 + $2, During OutletImmersion of the unit = $0 - $1 + $2 + 1000 * $3 / (pi * $4 * $4 / 4), End ContentVolume of the unit += Volume at FlowRate, End Weighed of the unit = false, Duration $0 / $1; Scale's Taring (Tare): End Tared = true, Duration 2.0; Scale's Weighing (Weigh): Pre Tared = true, Pre Position of linear axis = 0.0, Invariant Position of linear axis unchanged, End Weight measured, End Weighed of the unit = true, Duration 0.2.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (Home → Tare), Start, Stop (Home), Abort, Clear.
 - **Components:** LinearAxis → `FillingLinearAxisAAS`, Pump → `FillingPumpAAS`, Scale → `FillingScaleAAS`.
-- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (240, 720, 0), Yaw 180 relative to TableBase; LinearAxisMount (Mount) at (0, 60, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisMount, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 60, 0), Yaw 180 relative to ModuleBase; Fill (ProcessingPoint) at (0, 60, 60) relative to ModuleBase.
-- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 31 actions and 45 properties; 41 time series with 138 fields (State/Module, State/Procedures, State/Dispensing, State/Home, State/MoveAxis, State/Dispense, State/Tare, State/Weigh, Measurements/LinearAxis, Measurements/Scale, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Dispensing_Start, Log/Dispensing_Stop, Log/Dispensing_Abort, Log/Dispensing_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/Dispense_Start, Log/Dispense_Stop, Log/Dispense_Abort, Log/Dispense_Reset, Log/Tare_Start, Log/Tare_Stop, Log/Tare_Abort, Log/Tare_Reset, Log/Weigh_Start, Log/Weigh_Stop, Log/Weigh_Abort, Log/Weigh_Reset); 41 mappings.
+- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (240, 720, 0), Yaw 180 relative to TableBase; LinearAxisOrigin (AxisOrigin) at (0, 60, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisOrigin, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 60, 0), Yaw 180 relative to ModuleBase; Fill (ProcessingPoint) at (0, 60, 60) relative to ModuleBase.
+- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 31 actions and 48 properties; 41 time series with 141 fields (State/Module, State/Procedures, State/Dispensing, State/Home, State/MoveAxis, State/Dispense, State/Tare, State/Weigh, Measurements/LinearAxis, Measurements/Scale, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Dispensing_Start, Log/Dispensing_Stop, Log/Dispensing_Abort, Log/Dispensing_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/Dispense_Start, Log/Dispense_Stop, Log/Dispense_Abort, Log/Dispense_Reset, Log/Tare_Start, Log/Tare_Stop, Log/Tare_Abort, Log/Tare_Reset, Log/Weigh_Start, Log/Weigh_Stop, Log/Weigh_Abort, Log/Weigh_Reset); 41 mappings.
 - **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Dispensing built. Which block is which skill or step is the integrator's record, outside the AAS.
 
 ### StopperingModuleAAS
@@ -585,16 +589,16 @@ flowchart BT
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
 | Stoppering() | the module | Composite | MoveAxis (Position = 40.0) → PressStopper → Home | Home |
-| Home() | StopperingLinearAxisAAS | Primitive | – (Postcondition AtHome; Timeout 8s) | – |
-| MoveAxis(Position = 0.0 mm) | StopperingLinearAxisAAS | Primitive | – (Precondition Homed; Postcondition NOT Moving AND ABS(ActualPosition - Position) < 0.001; Timeout 8s) | – |
-| PressStopper() | StopperingPistonAAS | Primitive | – (After 3.0) | – |
-| RetractPiston() | StopperingPistonAAS | Primitive | – (After 3.0) | – |
+| Home() | StopperingLinearAxisAAS | Primitive | – (Post AtHome = TRUE; Timeout 8.0 s) | – |
+| MoveAxis(Position = 0.0 mm) | StopperingLinearAxisAAS | Primitive | – (Pre Referenced = TRUE; Post Moving = FALSE AND Position > Position - 0.001 AND Position < Position + 0.001; Timeout 8.0 s) | – |
+| PressStopper() | StopperingPistonAAS | Primitive | – (Duration 3.0 s) | – |
+| RetractPiston() | StopperingPistonAAS | Primitive | – (Duration 3.0 s) | – |
 
-- **Capability Stoppering** (`https://smartproductionlab.aau.dk/semantics/Stoppering`), realized by Stoppering: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; StopperDiameter 6.0 to 20.0 mm; Pre ContentVolume > 0.0, Post Stoppered = true.
-- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): Post Position = 0.0, Post Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Post Position given; Piston's Pressing (PressStopper): Post Stoppered = true, Pre LinearAxisPosition = PressPosition, Invariant LinearAxisPosition unchanged.
+- **Capability Stoppering** (`https://smartproductionlab.aau.dk/semantics/Stoppering`), realized by Stoppering: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; StopperDiameter 6.0 to 20.0 mm; Pre ContentVolume of the unit > 0.0, End Stoppered of the unit = true.
+- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): End Position = 0.0 at Speed, End Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, End Position = Position at Speed; Piston's Pressing (PressStopper): Pre Position of linear axis = PressPosition, Invariant Position of linear axis unchanged, End Stoppered of the unit = true, Duration 3.0.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (RetractPiston → Home), Start, Stop (Home), Abort, Clear.
 - **Components:** LinearAxis → `StopperingLinearAxisAAS`, Piston → `StopperingPistonAAS`.
-- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (600, 720, 0), Yaw 180 relative to TableBase; LinearAxisMount (Mount) at (0, 60, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisMount, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 60, 0), Yaw -90 relative to ModuleBase; Press (ProcessingPoint) at (0, 60, 60) relative to ModuleBase.
+- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (600, 720, 0), Yaw 180 relative to TableBase; LinearAxisOrigin (AxisOrigin) at (0, 60, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisOrigin, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 60, 0), Yaw -90 relative to ModuleBase; Press (ProcessingPoint) at (0, 60, 60) relative to ModuleBase.
 - **Interface:** OPC UA at `opc.tcp://localhost:4840`, 27 actions and 32 properties; 35 time series with 113 fields (State/Module, State/Procedures, State/Stoppering, State/Home, State/MoveAxis, State/PressStopper, State/RetractPiston, Measurements/LinearAxis, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Stoppering_Start, Log/Stoppering_Stop, Log/Stoppering_Abort, Log/Stoppering_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/PressStopper_Start, Log/PressStopper_Stop, Log/PressStopper_Abort, Log/PressStopper_Reset, Log/RetractPiston_Start, Log/RetractPiston_Stop, Log/RetractPiston_Abort, Log/RetractPiston_Reset); 35 mappings.
 - **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Stoppering built. Which block is which skill or step is the integrator's record, outside the AAS.
 
@@ -626,15 +630,15 @@ flowchart BT
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
 | Capping() | the module | Composite | MoveAxis (Position = 40.0) → Crimp → Home | Home |
-| Home() | CappingLinearAxisAAS | Primitive | – (Postcondition AtHome; Timeout 60s) | – |
-| MoveAxis(Position = 0.0 mm) | CappingLinearAxisAAS | Primitive | – (Precondition Homed; Postcondition NOT Moving AND ABS(ActualPosition - Position) < 0.001; Timeout 30s) | – |
-| Crimp(Duration = 1.5 s) | CappingCrimperAAS | Primitive | – (After Duration) | – |
+| Home() | CappingLinearAxisAAS | Primitive | – (Post AtHome = TRUE; Timeout 60.0 s) | – |
+| MoveAxis(Position = 0.0 mm) | CappingLinearAxisAAS | Primitive | – (Pre Referenced = TRUE; Post Moving = FALSE AND Position > Position - 0.001 AND Position < Position + 0.001; Timeout 30.0 s) | – |
+| Crimp(Duration = 1.5 s) | CappingCrimperAAS | Primitive | – (Duration Duration) | – |
 
-- **Capability Capping** (`https://smartproductionlab.aau.dk/semantics/Capping`), realized by Capping: ContainerType vial; GraspDiameter 6.0 to 30.0 mm; CapDiameter 13.0 to 20.0 mm; Pre Stoppered = true, Post Capped = true.
-- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): Post Position = 0.0, Post Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Post Position given; Crimper's Crimping (Crimp): Post Capped = true, Pre LinearAxisPosition = CrimpPosition, Invariant LinearAxisPosition unchanged.
+- **Capability Capping** (`https://smartproductionlab.aau.dk/semantics/Capping`), realized by Capping: ContainerType vial; GraspDiameter 6.0 to 30.0 mm; CapDiameter 13.0 to 20.0 mm; Pre Stoppered of the unit = true, End Capped of the unit = true.
+- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: LinearAxis's Referencing (Home): End Position = 0.0 at Speed, End Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, End Position = Position at Speed; Crimper's Crimping (Crimp): Pre Position of linear axis = CrimpPosition, Invariant Position of linear axis unchanged, End Capped of the unit = true, Duration $0.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (Home), Start, Stop (Home), Abort, Clear.
 - **Components:** LinearAxis → `CappingLinearAxisAAS`, Crimper → `CappingCrimperAAS`.
-- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (960, 360, 0), Yaw 90 relative to TableBase; LinearAxisMount (Mount) at (0, 120, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisMount, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 120, 0), Yaw -90 relative to ModuleBase.
+- **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (960, 360, 0), Yaw 90 relative to TableBase; LinearAxisOrigin (AxisOrigin) at (0, 120, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisOrigin, Z = LinearAxis_ActualPosition; Transfer (TransferPoint) at (0, 120, 0), Yaw -90 relative to ModuleBase.
 - **Interface:** OPC UA at `opc.tcp://localhost:4840`, 23 actions and 30 properties; 30 time series with 99 fields (State/Module, State/Procedures, State/Capping, State/Home, State/MoveAxis, State/Crimp, Measurements/LinearAxis, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Capping_Start, Log/Capping_Stop, Log/Capping_Abort, Log/Capping_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/Crimp_Start, Log/Crimp_Stop, Log/Crimp_Abort, Log/Crimp_Reset); 30 mappings.
 - **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Capping built. Which block is which skill or step is the integrator's record, outside the AAS.
 
@@ -664,11 +668,11 @@ flowchart BT
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
 | Inspection() → TopPassed, SidePassed | the module | Composite | CaptureTop (Passed → TopPassed) → CaptureSide (Passed → SidePassed) | – |
-| CaptureTop() → Passed | InspectionTopCameraAAS | Primitive | – (Postcondition Done; Timeout 3s) | – |
-| CaptureSide() → Passed | InspectionSideCameraAAS | Primitive | – (Postcondition Done; Timeout 3s) | – |
+| CaptureTop() → Passed | InspectionTopCameraAAS | Primitive | – (Post Done = TRUE; Timeout 3.0 s) | – |
+| CaptureSide() → Passed | InspectionSideCameraAAS | Primitive | – (Post Done = TRUE; Timeout 3.0 s) | – |
 
-- **Capability Inspection** (`https://smartproductionlab.aau.dk/semantics/Inspection`), realized by Inspection: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; InspectionMethod vision; Post Inspected = true.
-- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: TopCamera's Imaging (CaptureTop): Post Inspected = true; SideCamera's Imaging (CaptureSide): Post Inspected = true.
+- **Capability Inspection** (`https://smartproductionlab.aau.dk/semantics/Inspection`), realized by Inspection: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; InspectionMethod vision; End Inspected of the unit = true.
+- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: TopCamera's Imaging (CaptureTop): End Inspected of the unit = true; SideCamera's Imaging (CaptureSide): End Inspected of the unit = true.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset, Start, Stop, Abort, Clear.
 - **Components:** TopCamera → `InspectionTopCameraAAS`, SideCamera → `InspectionSideCameraAAS`.
 - **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (960, 120, 0), Yaw 90 relative to TableBase.
