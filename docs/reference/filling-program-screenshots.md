@@ -260,7 +260,8 @@ module) and answers at once with `[Accepted, ErrorID]`. Whether a skill then suc
 | --- | --- | --- | --- |
 | `Occupation/Occupy(Session)` | method | `Occupation.Occupy` | Occupy the module with this session id (when it is free, or again by the owner) |
 | `Occupation/Release(Session)` | method | `Occupation.Release` | Give the module up (only the owner) |
-| `Occupation/Occupied` | variable | `Occupation.PubUa` | Whether it is occupied (the session id is never shown) |
+| `Occupation/Occupied` | variable | `Occupation.PubUa` | Whether it is occupied |
+| `Occupation/OccupiedBy` | variable | `Occupation.PubOwnerUa` | The occupant's session (the unit's uuid), empty when free |
 | `Module/Reset`, `Start`, `Stop`, `Abort`, `Clear` (Session) | methods | `Module.Reset` ... `Module.Clear` | Change the PackML state (only the owner, only where PackML allows it) |
 | `Module/State` | variable | `Module.PubUa` | The PackML state |
 | `Skills/Dispensing/Start(Session, Volume)` | method | `Dispensing.UaStart` | Start Dispensing with this volume (mL) |
@@ -299,7 +300,7 @@ outside its limits).
 3. `Occupation.Logic` accepts if nobody occupies the module (or `hmi-1` already does) and answers
    `[TRUE, 0]` through `Occupation.Occupy` back to the client; otherwise `[FALSE, 5]`.
 4. `Occupation.PubOwner` writes `hmi-1` on `loc[Filling/owner]`; every skill and `Module` keep it
-   (their `Owner` blocks). `Occupation.PubUa` sets `Occupation/Occupied` to TRUE.
+   (their `Owner` blocks). `Occupation.PubUa` sets `Occupation/Occupied` to TRUE and `Occupation.PubOwnerUa` `Occupation/OccupiedBy` to the session.
 
 From now on every command must carry `hmi-1`; any other session gets error 5.
 
@@ -710,7 +711,7 @@ waits until it is handed back. The key here is a session id, a text the client m
 Its inputs are the module's name (`Module`, `"Filling"`), its OPC UA folder (`UaRoot`,
 `"/Objects/Filling"`) and whether to use OPC UA at all (`UaEnable`). It offers the methods
 `Occupation/Occupy(Session)` and `Occupation/Release(Session)`, remembers the owner, publishes
-`Occupation/Occupied` (never the session id itself: it works like a password) and tells every block
+`Occupation/Occupied` and `Occupation/OccupiedBy` (the owner's session id, the uuid of the unit it serves; empty when free) and tells every block
 of the module who the owner is, on `loc[Filling/owner]`.
 
 ![Inside MOD_Occupation](figures/4diac_figs/occupation.png)
@@ -723,19 +724,20 @@ of the module who the owner is, on `loc[Filling/owner]`.
 | `PubOwner` | `PUBLISH_1` | Tells every block the owner, on `loc[Filling/owner]` |
 | `SubQuery` | `SUBSCRIBE_0` | Hears a block that asks for the owner (on `loc[Filling/owner/query]`) |
 | `PubUa` | `PUBLISH_1` | Writes `Occupation/Occupied` |
+| `PubOwnerUa` | `PUBLISH_1` | Writes `Occupation/OccupiedBy` |
 
 How it runs: at start-up `Ids` builds the addresses, the methods are created and `Occupied` is
 written once (FALSE). A call of `Occupy` goes `Occupy.IND → Logic.OCCUPY_REQ`; `Logic` answers on
 `OCCUPY_RSP → Occupy.RSP` (back to the client) and, when something changed, fires `CHG`:
-`PubOwner` and `PubUa` send the new owner and `Occupied`. When a block that starts later asks
+`PubOwner`, `PubUa` and `PubOwnerUa` send the new owner, `Occupied` and `OccupiedBy`. When a block that starts later asks
 (`SubQuery.IND → Logic.QUERY_REQ`), `CHG` fires once more, so the owner is sent again.
 
 #### `MOD_OccupationIds` (simple)
 
 ![MOD_OccupationIds](filling-program/type-MOD_OccupationIds.svg)
 
-Builds the five addresses once, at start-up: `opc_ua[CREATE_METHOD;/Objects/Filling/Occupation/Occupy]`,
-the same for `Release`, `opc_ua[WRITE;/Objects/Filling/Occupation/Occupied]`, `loc[Filling/owner]`
+Builds the six addresses once, at start-up: `opc_ua[CREATE_METHOD;/Objects/Filling/Occupation/Occupy]`,
+the same for `Release`, `opc_ua[WRITE;/Objects/Filling/Occupation/Occupied]`, the same for `OccupiedBy`, `loc[Filling/owner]`
 and `loc[Filling/owner/query]`. Because they are built from `Module` and `UaRoot`, the same block
 works in every module.
 
