@@ -248,8 +248,11 @@ stoppering module's blocks use `loc[Stoppering/...]` and the two never mix, even
 ## 3. What a client can see and call
 
 Every method takes the caller's session id (`Session`, a text the client chose when it occupied the
-module) and answers at once with `[Accepted, ErrorID]`. Whether a skill then succeeds is seen in its
-`State`.
+module) and answers with `[Accepted, ErrorID]`. A skill's `Start` answers at once only when it
+refuses; when it accepts, it answers when the run has ended: `ErrorID` 0 when the skill succeeded,
+else why it failed (Interrupted when it was stopped or aborted), and the skill's results after them
+(Dispensing: `[TRUE, 0, FillWeight, ContentVolume]`). Every other method answers at once. While a
+Start waits, the module serves everything else: its `State` shows the run, and `Stop` and `Abort` end it.
 
 | OPC UA node below `/Objects/Filling` | Kind | Served by the block | What it does |
 | --- | --- | --- | --- |
@@ -325,9 +328,10 @@ The client calls `Skills/Dispensing/Start(hmi-1, 2.0)`: fill 2 mL.
    values were in range.
 3. **The start is checked.** `Dispensing.Control` (`SKILL_Core`) accepts only if `hmi-1` occupies
    the module (it knows the owner from `loc[Filling/owner]`), the module is in Execute (from
-   `loc[Filling/state]`), Dispensing is not running, and the value was in range. Its answer goes
-   back through `Dispensing.UaStart` to the client: `[TRUE, 0]`, or `[FALSE, <code>]` and nothing
-   happens.
+   `loc[Filling/state]`), Dispensing is not running, and the value was in range. A refusal goes
+   back through `Dispensing.UaStart` to the client at once, `[FALSE, <code>]`, and nothing happens.
+   An acceptance is held by `Dispensing.Control`'s `Answer` (a `SKILL_StartAnswer`) until the
+   run ends (step 12).
 4. **The run begins.** `Dispensing.Control` sets `State` to Running (1), says +1 on
    `loc[Filling/activity]` (the module counts running skills), and fires `RUN`.
    `Dispensing.Volume` now holds 2.0 for the whole run; `Dispensing.PubParams` writes it to
@@ -365,6 +369,8 @@ The client calls `Skills/Dispensing/Start(hmi-1, 2.0)`: fill 2 mL.
     `Skills/Dispensing/Results/Weight`, and `Dispensing.Control` sets Succeeded (3). It says on
     `loc[Filling/release]` that `Dispensing` gives up its equipment, so every equipment block it held
     switches off and is free; it says -1 on the activity channel; after 1.5 s it is Idle (0) again.
+    With Succeeded, `Answer` answers the client's call through `Dispensing.UaStart`: `[TRUE, 0]`
+    and the results.
 
 If a step fails (a timeout, the axis not homed, ...), the step's `FAILURE` goes through the
 `Dispensing.Execute.Fail1` to `Fail3` blocks (which join the four steps' failures into one) to
