@@ -164,10 +164,16 @@ is for that case and runs first when the module resets.
   its linear axis (PWM0, one step per period, 50 % duty while it moves: 2 kHz on the filling
   axis since 20 Oct, 1 kHz on the stoppering one). The piston's
   L298N enable is tied high. A pump on a stepper would take the Pi's second hardware channel.
-- **Step pulses by PWM**: the controller does not count pulses, it counts the time the PWM is on.
-  A step rate of 1 to 2 kHz and the 1 ms it takes to switch give a position to a few steps; how many
-  millimetres that is depends on the driver's microstepping and the screw: on the filling axis
-  160 pulses per mm (4 microsteps, 5 mm screw), so a few hundredths of a millimetre.
+- **Step pulses by PWM**: a time-based position (the line's specs today) counts the time the PWM is
+  on at the spec's speed. A step rate of 1 to 2 kHz and the 1 ms it takes to switch give a position to
+  a few steps; how many millimetres that is depends on the driver's microstepping and the screw: on
+  the filling axis 160 pulses per mm (4 microsteps, 5 mm screw), so a few hundredths of a millimetre.
+- **Counted steps** (since 15 Dec, `runtime/forte-patches/0010-pwmsysfs-step-budget-and-count.patch`):
+  the `PWMChip` also sets up `<channel>/budget` (a `QW`: the steps of a run, after which the channel
+  stops by itself) and `<channel>/steps` (an `IW`: the steps sent, modulo 65536). A spec's
+  `position.steps_per_unit` (with a `steps` input and a `budget` output) makes modgen keep the
+  position in steps: a move gives the channel its steps and ends when they are counted. The steps
+  per mm are measured with `deploy/jog.py`.
 - **Analog inputs**: none needed by these two modules (the weight is simulated). Later: an ADC
   with a Linux IIO driver (ADS1115, MCP3008) read by the same kind of module (`IW`).
 - **Wiring**: L298N logic inputs accept 3.3 V. The end switches are wired as on the ESP32
