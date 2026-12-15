@@ -70,5 +70,14 @@ Start with `--executor simulated` to watch the bidding without any hardware, the
 against [a module on a PC](../how-to/simulation.md).
 
 Built: discovery to agent within seconds, bidding, transport with custody (on simulated shuttles), a
-step that needs a reconfiguration. Still to come: a planned skill in a bid, failure handling, the
-Orders app.
+step that needs a reconfiguration. Still to come: a planned skill in a bid, failure handling.
+
+## On the planar table
+
+The planned line (`aaspire_mas.baby.planned_line`) runs the same negotiation on the lab's planar table: the
+product agents choose their stations from the resource agents' quotes and book them by priority, and a
+transport agent has the table route every unit's shuttle at once (the [planar controller](planar-controller.md)'s
+planner), on Planar Motor's controller or its simulator. One resource agent per module holds its module while
+it is ready and runs its skills over OPC UA. Each unit has a minimal AAS of its own, derived from its product
+type and referring to its batch, written from the agents' journal. The repository's README has the commands
+and the benchmark (`planned_bench`).

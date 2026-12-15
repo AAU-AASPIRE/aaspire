@@ -53,4 +53,6 @@ docker compose up -d --build                          # or from a clone; setting
 PMC_IP=127.0.0.1 AUTOSTART=1 python -m planar         # without Docker, against the PMC's simulator
 ```
 
-The controller's own README lists every setting and error id.
+With `MQTT_URL` set, the controller also publishes the table's live state (each shuttle's pose, its module's
+and its xbot's state) and, retained, the table's layout as the PMC reports it, for dashboards such as the web
+UI's Production module. The controller's own README lists every setting and error id.
