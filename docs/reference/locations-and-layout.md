@@ -24,7 +24,7 @@ above the table is modelled (no building, no hall, no IDTA 02045).
 ```
 PlanarTableAAS   TableBase                                   the root
                  Flyway_<c>_<r>       relative to TableBase
-FillingModuleAAS ModuleBase           relative to TableBase (where the module stands; no rotation)
+FillingModuleAAS ModuleBase           relative to TableBase (where the module stands, turned with it)
                  LinearAxisMount      relative to ModuleBase (fixed: Z along the stroke)
                  LinearAxis           relative to LinearAxisMount; Z follows LinearAxis_ActualPosition
                  Fill                 relative to ModuleBase (a translation)
@@ -52,33 +52,24 @@ FillingLineAAS   Infeed, Outfeed      relative to TableBase
 - **Hierarchical Structures** stays a bill of material: parts only, no frames, no point nodes.
 
 ```python
-from modreg.frames import FACING, place, relative, turn, where
+from modreg.frames import place, relative, where
 where(envs, "FillingModuleAAS", "Fill")                                 # in the root's frame
 relative(envs, ("PlanarTableAAS", "TableBase"), ("FillingModuleAAS", "Fill"))
-env = turn(env, FACING["west"], 240.0, 240.0)                          # its points for the west side
-place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=-240.0, y=480.0))
+place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=-240.0, y=240.0, rz=0.0))   # west of flyway 1
 ```
 
 `chain` gives the coordinates up to the root and refuses a circle. A module described from its spec
 alone is not placed: its base is the root of its own small tree until `place` puts it on the table.
-**Every frame has the table's axes (since 15 Dec 2026).** A module's base is the corner of its footprint
-nearest the table's base (the least X and Y), at the table's height, with X, Y and Z as the table's: its
-Roll, Pitch and Yaw are 0, and its points are translations from it. So a transform from the table to a
-point is a sum of offsets, and the base's red and green axes run along the module's sides as the
-table's do. Before, the base was the module's outer right corner turned with the module (earlier that day) and
-the middle of its front (until then).
-
-A module's spec gives its points and mounts in the module's own frame instead, so that they hold
-wherever the module stands: the origin at its back left corner (seen from the module towards the
-table), X along its front to the right, Y towards the table, Z up. A module one flyway (240 mm) wide
-and deep has the middle of its front at X 120, Y 240 in that frame, and a filling module's fill point
-at X 120, Y 300, 60 mm past its front. When the module is put on the table, `modreg.frames.turn` turns
-those places for the side it stands on (`FACING`: south 0, east 90, north 180, west −90) and gives
-them from the footprint's corner, keeping each frame's own rotation (a mount's Z down the stroke);
-`to_module` is the inverse, for a point measured on the table. A module that stands on the south side
-has the same values in both. `register.py --aas` does it whenever a module is plugged into a port, so
-a module moved to another side gets its points again from its spec; `example_line.build` does it for
-the published line, and the Configurator's perimeter zones give the same bases.
+**A module's base turns with it, and its points are translations from it (since 15 Dec 2026).** A module's
+base is its back right corner, seen from the module towards the table, at the table's height: X towards the
+table, Y to the module's left, Z up. Its points have the same orientation as the base (Roll, Pitch, Yaw 0
+relative to it), so they are plain offsets, and a module's spec gives them as they are in its AAS. Where
+the module stands moves and turns only the base: on the west side its yaw is 0, north −90, east 180,
+south 90 (the front's heading plus 90). Moving a module to another port rewrites its base and nothing
+else (`register.py --aas`). A module one flyway (240 mm) deep and wide has the middle of its front at
+X 240, Y 120, and a filling module's fill point at X 300, Y 120, 60 mm past its front. Before, the base
+was the middle of the module's front (until 15 Dec); for part of 15 Dec it had the table's axes, with the
+points turned for each side.
 
 ## 2. Points
 
@@ -89,8 +80,8 @@ A point of interest is a coordinate of a module with one of these meanings:
 | `lab:ProcessingPoint` | Where the module works on the product (the needle tip at the fill position) | The product agent: a shuttle stands under it (`MoveToPosition` to its X, Y) |
 | `lab:PickPoint`, `lab:PlacePoint` | Where a robot picks or places | The loading and unloading robots, the same way |
 
-A module has one point (since 15 Dec 2026): filling `Fill`, stoppering `Press`, capping `Crimp`, the
-robots' modules `Place` and `Pick`. Until then each also had a `lab:TransferPoint`, where the shuttle
+A module has one point (since 15 Dec 2026): filling `Fill`, stoppering `Press`, capping `Crimp`,
+inspection `Inspect`, the robots' modules `Place` and `Pick`. Until then each also had a `lab:TransferPoint`, where the shuttle
 stood, with its turn; the shuttle's place is now under the point, and how it is turned there is the
 planner's and the planar table's. AASs from before still name a TransferPoint, which the agents read
 when there is no other point. A spec's `points` become such coordinates, and an item's `location` its
