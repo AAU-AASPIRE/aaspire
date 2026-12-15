@@ -60,8 +60,12 @@ place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=240.0, y=720.0,
 
 `chain` gives the coordinates up to the root and refuses a circle. A module described from its spec
 alone is not placed: its base is the root of its own small tree until `place` puts it on the table.
-A module's base has its origin at the middle of its front, at the table's height, Y out of the front,
-Z up.
+A module's base has its origin at the module's outer right corner (seen from the module towards the
+table), at the table's height, Y towards the table, Z up. Until 15 Dec 2026 it was the middle of the
+module's front. A module one flyway (240 mm) wide and deep has the middle of its front, where it meets
+the table's edge, at X −120, Y 240 in its own frame; its points are given in that frame (a filling
+module's transfer point at X −120, Y 300), and where a module stands is given by its base
+(`register.py`'s places, the Configurator's perimeter zones and `example_line.module_base` agree).
 
 ## 2. Points
 
