@@ -24,10 +24,10 @@ above the table is modelled (no building, no hall, no IDTA 02045).
 ```
 PlanarTableAAS   TableBase                                   the root
                  Flyway_<c>_<r>       relative to TableBase
-FillingModuleAAS ModuleBase           relative to TableBase (where the module stands)
+FillingModuleAAS ModuleBase           relative to TableBase (where the module stands; no rotation)
                  LinearAxisMount      relative to ModuleBase (fixed: Z along the stroke)
                  LinearAxis           relative to LinearAxisMount; Z follows LinearAxis_ActualPosition
-                 Transfer, Fill       relative to ModuleBase
+                 Fill                 relative to ModuleBase (a translation)
 PlanarShuttle1AAS Xbot                relative to TableBase; X, Y, Yaw follow Xbot_X, Xbot_Y, Xbot_Rz
 FillingLineAAS   Infeed, Outfeed      relative to TableBase
 ```
@@ -52,20 +52,33 @@ FillingLineAAS   Infeed, Outfeed      relative to TableBase
 - **Hierarchical Structures** stays a bill of material: parts only, no frames, no point nodes.
 
 ```python
-from modreg.frames import place, relative, where
-where(envs, "FillingModuleAAS", "Transfer")                             # in the root's frame
-relative(envs, ("PlanarTableAAS", "TableBase"), ("FillingModuleAAS", "Transfer"))
-place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=240.0, y=720.0, rz=180.0))
+from modreg.frames import FACING, place, relative, turn, where
+where(envs, "FillingModuleAAS", "Fill")                                 # in the root's frame
+relative(envs, ("PlanarTableAAS", "TableBase"), ("FillingModuleAAS", "Fill"))
+env = turn(env, FACING["west"], 240.0, 240.0)                          # its points for the west side
+place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=-240.0, y=480.0))
 ```
 
 `chain` gives the coordinates up to the root and refuses a circle. A module described from its spec
 alone is not placed: its base is the root of its own small tree until `place` puts it on the table.
-A module's base has its origin at the module's outer right corner (seen from the module towards the
-table), at the table's height, Y towards the table, Z up. Until 15 Dec 2026 it was the middle of the
-module's front. A module one flyway (240 mm) wide and deep has the middle of its front, where it meets
-the table's edge, at X −120, Y 240 in its own frame; its points are given in that frame (a filling
-module's transfer point at X −120, Y 300), and where a module stands is given by its base
-(`register.py`'s places, the Configurator's perimeter zones and `example_line.module_base` agree).
+**Every frame has the table's axes (since 15 Dec 2026).** A module's base is the corner of its footprint
+nearest the table's base (the least X and Y), at the table's height, with X, Y and Z as the table's: its
+Roll, Pitch and Yaw are 0, and its points are translations from it. So a transform from the table to a
+point is a sum of offsets, and the base's red and green axes run along the module's sides as the
+table's do. Before, the base was the module's outer right corner turned with the module (earlier that day) and
+the middle of its front (until then).
+
+A module's spec gives its points and mounts in the module's own frame instead, so that they hold
+wherever the module stands: the origin at its back left corner (seen from the module towards the
+table), X along its front to the right, Y towards the table, Z up. A module one flyway (240 mm) wide
+and deep has the middle of its front at X 120, Y 240 in that frame, and a filling module's fill point
+at X 120, Y 300, 60 mm past its front. When the module is put on the table, `modreg.frames.turn` turns
+those places for the side it stands on (`FACING`: south 0, east 90, north 180, west −90) and gives
+them from the footprint's corner, keeping each frame's own rotation (a mount's Z down the stroke);
+`to_module` is the inverse, for a point measured on the table. A module that stands on the south side
+has the same values in both. `register.py --aas` does it whenever a module is plugged into a port, so
+a module moved to another side gets its points again from its spec; `example_line.build` does it for
+the published line, and the Configurator's perimeter zones give the same bases.
 
 ## 2. Points
 
@@ -73,18 +86,21 @@ A point of interest is a coordinate of a module with one of these meanings:
 
 | Meaning | Where | Used by |
 | --- | --- | --- |
-| `lab:TransferPoint` | Where a shuttle stands for the module to work on what it carries (the vial under the needle) | The product agent: the shuttle's `MoveToPosition` target |
-| `lab:ProcessingPoint` | Where the process acts (the needle tip at the fill position) | Checks, figures |
-| `lab:PickPoint`, `lab:PlacePoint` | Where a robot picks or places | The loading and unloading robots |
+| `lab:ProcessingPoint` | Where the module works on the product (the needle tip at the fill position) | The product agent: a shuttle stands under it (`MoveToPosition` to its X, Y) |
+| `lab:PickPoint`, `lab:PlacePoint` | Where a robot picks or places | The loading and unloading robots, the same way |
 
-A module spec's `points` (filling: `Transfer`, `Fill`; stoppering: `Transfer`, `Press`) become such
-coordinates, and an item's `location` its mount. With the placeholder layout (`example_line.LAYOUT`),
-the transfer points are the simulated table's stations, Filling (240, 660, 0) and Stoppering (600,
-660, 90), and the needle at 40 mm is at the fill point (`test_modreg_frames.py`).
+A module has one point (since 15 Dec 2026): filling `Fill`, stoppering `Press`, capping `Crimp`, the
+robots' modules `Place` and `Pick`. Until then each also had a `lab:TransferPoint`, where the shuttle
+stood, with its turn; the shuttle's place is now under the point, and how it is turned there is the
+planner's and the planar table's. AASs from before still name a TransferPoint, which the agents read
+when there is no other point. A spec's `points` become such coordinates, and an item's `location` its
+mount. With the placeholder layout (`example_line.LAYOUT`) the points are over the simulated table's
+stations, Filling (240, 660) and Stoppering (600, 660), and the needle at 40 mm is at the fill point
+(`test_modreg_frames.py`).
 
 **The stations from the AAS (H5).** The line has points of its own where its loading and unloading
-robots place and pick (Infeed, a PlacePoint; Outfeed, a PickPoint), and the capping module a
-transfer point. `example_line.stations` gives all five in the table's frame; they are the scenario's
+robots place and pick (Infeed, a PlacePoint; Outfeed, a PickPoint), and the capping module its
+crimp point. `example_line.stations` gives all five in the table's frame; they are the scenario's
 stations, and the scenario runs to them when it is handed them (`run_line(places=...)`).
 
 ## 3. The planar table as a module
