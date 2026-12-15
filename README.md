@@ -35,9 +35,9 @@ reconfiguration and execution around it, the aseptic line below](docs/figures/fr
 | Execution | [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) | The behaviour-tree controller: runs a process's tree, calls the skills through the AAS, checks conditions and applies effects in the state store |
 | Execution | [station-simulator](https://github.com/AAU-AASPIRE/station-simulator) | Simulated PackML stations (MQTT, OPC UA) as their AASs describe them |
 | Execution | [planar-controller](https://github.com/AAU-AASPIRE/planar-controller) | The planar table's controller: its shuttles as OPC UA modules, multi-shuttle planning |
-| Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) (a fork of BaSyx's) | The BaSyx web UI with the skill editor, matching and planning, and the Configurator |
+| Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) (a fork of BaSyx's) | The BaSyx web UI with the skill editor, matching and planning, the Configurator, and Production: the line live on its table, the modules' health |
 | Interfaces | [iec61499-opcua-hmi](https://github.com/AAU-AASPIRE/iec61499-opcua-hmi) (from the lab's) | The modules' HMI in Python (FastAPI, OPC UA): PackML state, skills, parameters and results, operated through methods; its module simulator |
-| Deployment | [deploy](https://github.com/AAU-AASPIRE/deploy) | The lab stack (BaSyx, MongoDB, the DMP, InfluxDB, the services and the agents), the Pi tooling, the bench tools |
+| Deployment | [deploy](https://github.com/AAU-AASPIRE/deploy) | The lab stack (BaSyx, MongoDB, the DMP, InfluxDB, the services and the agents), the Pi tooling, each module's service and its registration from the switch, the robot modules on the server, the bench tools |
 | Lines | [aseptic-line](https://github.com/AAU-AASPIRE/aseptic-line) | The lab's aseptic filling line: module specs, generated programs, example AASs, evaluation |
 
 ## Working on all of them

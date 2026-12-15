@@ -50,7 +50,7 @@ python cell/eval/scenarios.py --forte <forte.exe> --runs 5         # the evaluat
 
 The aseptic line fills pharmaceutical containers. A planar motor table carries them on shuttles
 between the modules: filling (a needle on a linear axis, a pump, a scale), stoppering, capping,
-inspection, and loading and unloading by robots. Its products are a vial, a prefilled syringe and a
+inspection, and loading, unloading and scrapping by KUKA robots. Its products are a vial, a prefilled syringe and a
 cartridge, each with its recipe and its process on the line. The pages in the
 [Reference](../reference/aas-examples.md) section go through it in depth: its AASs, its modules and
 their hardware, and the filling program block by block.

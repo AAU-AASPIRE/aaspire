@@ -4,30 +4,33 @@ The example line's modules, as a worked example of how a line's modules are spec
 common components and brought onto hardware. The specs are `cell/modules/filling.yaml` and `cell/modules/stoppering.yaml`, the generated 4diac
 projects `cell/control/FillingModule` and `cell/control/StopperingModule`. Both run against the
 simulator (`cell/sim/module_sim.py`) in `cell/tests/`. Each runs on its own Raspberry Pi 5 (the
-address is the `pi` target's `host` in its spec): the filling module with its axis wired and moving,
-the stoppering module still to be wired.
+address is the `pi` target's `host` in its spec), both wired: the filling module's axis, and since
+11 Dec the stoppering module's servo arm, piston and axis.
 
 Both began as ports of ESP32 stations (`arduino_cpp_examples/Physical-Stations`: `FillingModule.cpp`,
 `StopperingModule.cpp`; a local reference copy, not in the repository). Since 8 Oct 2026 they are
 built from the components every module of the line is built from: a **linear axis** (a stepper
 motor with a limit switch, moved to a position, with the same two skills in every module) and one
-process component (the filling pump, the stoppering piston). The line is six modules:
+process component (the filling pump, the stoppering piston). The line has these modules (since 11 Dec two
+stoppering modules instead of two filling modules; each Pi's state is in the lab's network notes):
 
 | Module | Components | State |
 | --- | --- | --- |
-| Loading | Kuka robot, gripper | run in Python (3 Nov): `cell/modules/python/loading.yaml`, served by modpy on the robot's own Raspberry Pi, its skills the robot's jobs; the robot simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Filling | filling pump, linear axis (and a simulated scale) | generated, runs on FORTE with the simulator |
-| Stoppering | stoppering piston, linear axis | generated, runs on FORTE with the simulator |
-| Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE with the simulator; built as filling, the crimper simulated, its Pi to come ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Loading | KUKA robot (KUKA1), gripper | run in Python: `cell/modules/python/loading.yaml`, served by modpy on the lab's server, its skills the robot's jobs; the robot driven over the C3 Bridge since 15 Dec, the gripper simulated until its ESP32's messages are known ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Filling | filling pump, linear axis (and a simulated scale) | generated, runs on FORTE on its Pi (172.20.100.181) and with the simulator |
+| Stoppering | stoppering piston, servo arm, linear axis | generated, runs on FORTE on its Pi (172.20.100.155) and with the simulator |
+| Stoppering 2 | as Stoppering (`cell/modules/stoppering-2.yaml`) | generated (11 Dec), runs on FORTE on its Pi (172.20.100.153) |
+| Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi (172.20.100.152) and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Inspection | top camera, side camera | planned: `cell/modules/planned/inspection.yaml`, no program; the cameras in a Python service, the images to a store ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Unloading | Kuka robot, gripper | run in Python (3 Nov): as loading, `cell/modules/python/unloading.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Unloading | KUKA robot (KUKA4), gripper | run in Python: as loading, `cell/modules/python/unloading.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Scrapping | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/scrapping.yaml`; takes a rejected vial off its shuttle into a bin, and offers no capability a product requires ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 
 The vials ride between them on the shuttles of the planar table (`planar-controller/`, Python over
 OPC UA, not IEC 61499); the table and each shuttle have an AAS like a module's (`modreg profile
 planar`, [locations-and-layout.md](locations-and-layout.md)).
 
-We call them **modules** (not stations or units). Each module runs on its own Raspberry Pi and
-is deployed on its own; it is orchestrated only through OPC UA methods and variables (MQTT may
+We call them **modules** (not stations or units). Each module runs on its own Raspberry Pi (the robot
+modules together on the lab's server) and is deployed on its own; it is orchestrated only through OPC UA methods and variables (MQTT may
 come back later as an option). The structure of a generated module is in [work.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/work.md).
 
 ## What goes where

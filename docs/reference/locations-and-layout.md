@@ -71,6 +71,12 @@ X 240, Y 120, and a filling module's fill point at X 300, Y 120, 60 mm past its 
 was the middle of the module's front (until 15 Dec); for part of 15 Dec it had the table's axes, with the
 points turned for each side.
 
+A robot module's base is its robot's base (KUKA's `$ROBROOT`, the middle of its plate), fixed where the
+robot is bolted whatever switch port its host is on (deploy's `places.yaml`, `fixed`). The lab's KUKAs stand
+turned 90° from the table's axes, their plates square to the table's slots and X towards the table, so a
+robot module's place or pick point is given in that turned base: Loading's `Place` at X 245, Y −245 from
+KUKA1 at (−125, −125) is (120, 120) on the table.
+
 ## 2. Points
 
 A point of interest is a coordinate of a module with one of these meanings:

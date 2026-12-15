@@ -26,7 +26,7 @@ deploying to a device, and building and publishing the AASs. How each tool works
 
 Where the tests are: `iec61499-mgmt-py/tests` (protocol, boot files, planner),
 `aaspire-tools/tests` (`test_modgen.py`, the generator and the committed projects; `test_modsync*`,
-`test_modreg*`, `test_modplan*`, `test_modlink*`, `test_modpy.py`; `*_live.py` need FORTE),
+`test_modreg*`, `test_modplan*`, `test_modlink*`, `test_modpy.py`, `test_modpy_devices.py` (the C3 Bridge and gripper drivers against a stand-in controller); `*_live.py` need FORTE),
 `cell/tests` (modules live, the example line, the vocabulary, the DMP live), `deploy/tests`,
 `line-agents/tests` (the agents; `test_agents_live.py` needs FORTE). The shared live-test options
 are in `conftest.py` at the top.
@@ -166,16 +166,18 @@ scale, on ports 1502/1503), FORTE, and deploys the PC target's application; OPC 
 Windows build is installed again (section 2).
 
 The robot modules run in Python, without FORTE (modpy in `aaspire-tools/modpy`, [demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md),
-section 3); their robots are simulated, `--speed` makes the jobs quicker:
+section 3); without `--live` their robots and grippers are simulated, `--speed` makes the jobs quicker:
 
 ```powershell
 python -m modpy serve cell/modules/python/loading.yaml cell/modules/python/unloading.yaml --port 4842
-python -m modreg manifest cell/modules/python/loading.yaml --out manifest.json   # their profiles
+python -m modreg manifest cell/modules/python/loading.yaml --with cell/modules/python/unloading.yaml --out manifest.json   # their profiles, one manifest
 ```
 
 Both modules are then below `opc.tcp://localhost:4842` (`/Objects/Loading`, `/Objects/Unloading`),
 laid out as a FORTE module's. `--announce` announces the server by mDNS, `--manifest` serves a
-manifest at `:8088/manifest.json`, as on a module's Pi.
+manifest at `:8088/manifest.json`, as on a module's Pi. `--live Robot` drives each spec's `Robot` item
+by its `device` (the KUKA's C3 Bridge) and leaves the rest simulated; `--service-port 8000` serves the
+modules' service as a Pi's (`/modules/<Module>/health`, `/position`).
 
 ## 5. Deploying to a Raspberry Pi
 
@@ -212,7 +214,8 @@ python -m modsync pull --host 192.168.0.134                      # check what ru
   from `http://<Pi>:8088/manifest.json`. A Pi installed before 30 Oct needs `pi.py install` once for
   that container.
 
-**A robot's Pi** runs no FORTE: the robot modules run in Python (`deploy/modpy/`). On the Pi, with
+**The robot modules** run no FORTE: they run in Python (`deploy/modpy/`), the lab's three together on
+the research server (`deploy/modpy/robots.compose.yaml`, its header says how). On a Pi instead, with
 Docker, in a clone of the repository (it is public), and the manifest made on this PC:
 
 ```bash
@@ -224,7 +227,7 @@ docker compose -f deploy/modpy/compose.yaml up -d --build                       
 The container (host network) serves the module on port 4840, announces it by mDNS and serves the
 manifest on 8088, so `modreg serve --discover` registers it as it registers a FORTE module. Which
 modules and port: `command:` in `deploy/modpy/compose.yaml` (beside the planar controller, which has
-4840, another `--port`). The robots are simulated until their driver is written.
+4840, another `--port`). Without `--live` the robots are simulated.
 
 ## 6. The AASs: building, checking, publishing
 

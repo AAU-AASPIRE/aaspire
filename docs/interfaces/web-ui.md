@@ -1,9 +1,9 @@
 # Web UI
 
 <span class="pillar interfaces">Interfaces</span> `basyx-aas-web-ui`: the Eclipse BaSyx AAS web UI
-with AASPIRE's apps beside BaSyx's own views of the AASs: the Planner, the Skill Editor and the
-Configurator, and to come the HMI and Orders. Every app works on the AASs on the server, so whatever you
-do in an app is visible to every other tool. Vue and TypeScript. Repository
+with AASPIRE's apps beside BaSyx's own views of the AASs: the Planner, the Skill Editor, the
+Configurator and Production, the operators' view of the line; the HMI to come. Every app works on
+the AASs on the server, so whatever you do in an app is visible to every other tool. Vue and TypeScript. Repository
 [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui).
 
 <figure markdown="span">
@@ -20,8 +20,8 @@ do in an app is visible to every other tool. Vue and TypeScript. Repository
 | **Planner** | A product's recipe (its Production Sequence) as a graph, also in BPMN; each step's required capability matched against the resources' offered capabilities; a step bound to a resource, a skill and its inputs. Saving has the registration service write the process AAS | `src/pages/modules/ProcessSequence`, `ProcessSequenceBpmn` |
 | **Skill Editor** | A module's composite skill as a flow of its components' primitives: sequences, parallel blocks, decisions; values within the primitives' limits; a new skill from an existing one. It asks the registration service to check a skill and to plan one, and saves it to the Skills submodel as `Described` | `ProcessSequence/skills` |
 | **Configurator** | Products assembled from their parts; a line laid out on its transport's grid (read from the transport's AAS, e.g. a planar table's); the shuttles' routing kept in the line's AAS; a process AAS written for a product on the line | `src/pages/modules/Configurator` |
+| **Production** | One module with a sidebar for running the line. *Live*: the planar table from above with its shuttles and products, the modules round it at their places (a robot module drawn as its robot), their coordinate frames, and the line's commands (Start, Hold, Stop, Abort, Reset) with the choice of orchestrator. *Agents* and *BT orchestrator*: what each orchestrator does. *Health*: the lab's network as a tree, each module's own service asked for its health. *Configure*: products, the process sequence, the production line, the process AASs and orders. The table comes over MQTT from the planar controller, the agents over Zenoh (WebSockets), the modules' health and places from their module services | `src/pages/modules/Production` |
 | **HMI** (to come) | The modules operated from their AAS, as the Python HMI does today with [modlink](../integration/modlink.md) | |
-| **Orders** (to come) | An order sent to either orchestrator | |
 
 Every change is a draft until it is reviewed and saved; existing AASs are read again and compared
 before they are written, and only what changed is saved.
