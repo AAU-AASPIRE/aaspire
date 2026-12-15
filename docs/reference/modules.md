@@ -49,7 +49,7 @@ The ESP32 code has three layers. Only the bottom one is module-specific.
 Since 8 Oct 2026 the module is built from the components every module of the line is built from
 (a linear axis and one process component), no longer as the ESP32 station was: the needle is lifted
 by a stepper motor with a limit switch, as on a 3D printer. It runs on the Raspberry Pi 5 at
-192.168.0.203. The axis is wired as below to a TB6600 driver, straight to the Pi's pins (21 Oct; a 3.3 V to 5 V level converter in between, as on 20 Oct, is not needed); its
+172.20.100.181. The axis is wired as below to a TB6600 driver, straight to the Pi's pins (21 Oct; a 3.3 V to 5 V level converter in between, as on 20 Oct, is not needed); its
 limit switch is wired but not mounted yet. The travel is a placeholder until the axis is measured.
 
 **The axis** is a RATTMMOTOR linear stage (300 mm stroke) with an SFU1605 ball screw (5 mm per turn)

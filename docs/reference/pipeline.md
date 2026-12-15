@@ -215,11 +215,11 @@ python -m modgen                                          # generate the 4diac p
 runtime/build-modules.ps1                                 # IDE check + export, FORTE for the PC
 runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate   # FORTE for the Raspberry Pi
 python deploy/pi.py install; python deploy/pi.py module   # runtime and program on the Pi
-python -m modsync pull --host 192.168.0.203               # which module runs there, drift, its AAS
-python -m modsync verify aas --host 192.168.0.203         # is the module what its AAS describes?
-python -m modsync reconfigure aas --host 192.168.0.203 --dry-run   # what would change
-python -m modsync reconfigure aas --host 192.168.0.203 --user admin   # bring it to its AAS, keep it in the boot file, record it
-python -m modsync project --host 192.168.0.203            # a 4diac project of what runs
+python -m modsync pull --host 172.20.100.181               # which module runs there, drift, its AAS
+python -m modsync verify aas --host 172.20.100.181         # is the module what its AAS describes?
+python -m modsync reconfigure aas --host 172.20.100.181 --dry-run   # what would change
+python -m modsync reconfigure aas --host 172.20.100.181 --user admin   # bring it to its AAS, keep it in the boot file, record it
+python -m modsync project --host 172.20.100.181            # a 4diac project of what runs
 modreg serve --ontology ontology/ARSO --basyx http://<host>:8081   # registration service
 ```
 
