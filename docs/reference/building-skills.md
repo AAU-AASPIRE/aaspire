@@ -215,6 +215,7 @@ skills:
 | `parameters` | Name, unit, limits, default; `meaning` says what it is in the lab's vocabulary |
 | `results` | Result name to an equipment input: its value when the skill ends (`{Weight: Weight}`) |
 | `offered` | `false`: no instance of its own, only usable as a step (default `true`) |
+| `modes` | The unit modes a client may start it in: `[Production, Maintenance, Manual]` or some of them (default all); otherwise error 9. A module level skill (composite) takes it too |
 | `capability` | For the planner, what holds on this module of the capability the primitive realizes: `values` (`FillPosition`), and `precondition`, `postcondition`, `invariant` on another item's state (`{LinearAxis.Position: ">= FillPosition"}`) or on a property of the capability; see [skill-planning.md](skill-planning.md), section 4. Not compiled into the block |
 
 Then regenerate, rebuild FORTE (section 5), and deploy the new program.

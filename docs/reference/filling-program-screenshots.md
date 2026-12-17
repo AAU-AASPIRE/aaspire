@@ -263,6 +263,8 @@ module) and answers at once with `[Accepted, ErrorID]`. Whether a skill then suc
 | `Occupation/Occupied` | variable | `Occupation.PubUa` | Whether it is occupied (the session id is never shown) |
 | `Module/Reset`, `Start`, `Stop`, `Abort`, `Clear` (Session) | methods | `Module.Reset` ... `Module.Clear` | Change the PackML state (only the owner, only where PackML allows it) |
 | `Module/State` | variable | `Module.PubUa` | The PackML state |
+| `Module/SetMode(Session, Mode)` | method | `Module.SetMode` | Change the unit mode (only the owner, only while Stopped) |
+| `Module/Mode` | variable | `Module.PubModeUa` | The PackML unit mode |
 | `Skills/Dispensing/Start(Session, Volume)` | method | `Dispensing.UaStart` | Start Dispensing with this volume (mL) |
 | `Skills/Dispensing/Stop`, `Abort`, `Reset` (Session) | methods | `Dispensing.Control` (its `UaStop`, `UaAbort`, `UaReset`) | Stop, abort or reset Dispensing |
 | `Skills/Dispensing/State`, `ErrorID` | variables | `Dispensing.Control` (its `PubState`) | Where Dispensing is, why it last failed |
@@ -278,6 +280,10 @@ module) and answers at once with `[Accepted, ErrorID]`. Whether a skill then suc
 **PackML states of the module** (`Module/State`): 1 Clearing, 2 Stopped, 3 Starting, 4 Idle,
 6 Execute, 7 Stopping, 8 Aborting, 9 Aborted, 15 Resetting.
 
+**Unit modes of the module** (`Module/Mode`): 1 Production (at start), 2 Maintenance, 3 Manual.
+In Maintenance and Manual the same state machine runs; a skill says in which modes a client may start
+it (all, unless its spec names some).
+
 **States of a skill** (`.../State`): 0 Idle, 1 Running, 2 Stopping, 3 Succeeded, 4 Failed,
 5 Aborted. A skill that succeeded returns to Idle by itself after 1.5 s; a failed one stays Failed
 until it is started again; an aborted one needs Reset.
@@ -287,7 +293,8 @@ until it is started again; an aborted one needs Reset.
 (something it needs stopped holding while it ran), 3 Timeout, 4 NotReady (the module is not in
 Execute), 5 NotPermitted (the caller does not hold the occupation), 6 Busy (the skill runs, or its
 equipment is held by another skill), 7 Interrupted (it was stopped), 8 OutOfRange (a parameter
-outside its limits).
+outside its limits, or a unit mode there is not), 9 WrongMode (the skill is not started by a client in
+the module's unit mode).
 
 ## 4. Following a call through the blocks
 
