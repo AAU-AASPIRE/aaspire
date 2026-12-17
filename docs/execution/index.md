@@ -15,7 +15,7 @@ change your mind later.
 | Shared | What it is |
 | --- | --- |
 | The models | The resource, product and process AASs: skills, capabilities, interfaces, variables; the product's recipe. Every orchestrator starts from the same order |
-| The modules | ModLib's behaviour in IEC 61499: occupation, the PackML module state, each skill's state machine, the skills as OPC UA methods |
+| The modules | ModLib's behaviour in IEC 61499: occupation, the PackML module state and unit mode, each skill's state machine, the skills as OPC UA methods |
 | Running a skill | The same five steps, by the same route (below) |
 | Integration | Registration and discovery; the DMP |
 | Reconfiguration | A planned or described skill created online by modsync before it runs |

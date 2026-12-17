@@ -24,7 +24,8 @@ conversations, a clock that can run simulated time, tracing), in one process or 
 | **The manager** | the server (`python -m aaspire_mas`) | A resource agent for every module the AAS server holds, started on the server's MQTT events and stopped when the AAS goes; the order agent |
 | **The order agent** | in the manager | Takes an order (product, quantity) as a message or over HTTP and starts a product agent per unit |
 | **A product agent** | in the manager | Walks its product's steps: calls for proposals, chooses, has the product carried to the module, reports to whoever ordered |
-| **A resource agent** | in the manager | Bids what its resource offers; creates a described skill first when its bid is accepted; runs the skill |
+| **A resource agent** | in the manager | Bids what its resource offers; creates a described skill first when its bid is accepted; runs the skill; commands its module's state and mode as the line does |
+| **The gateway** | the server (`python -m aaspire_mas.gateway`, port 8096) | The line's state and unit mode; passes the web UI's commands to the agents as people's orders |
 
 The agents run on the server, not on the modules' devices: a device runs the module's control program
 and nothing that decides. The module stays what it is delivered as, an IEC 61499 program and an AAS,
@@ -71,6 +72,44 @@ against [a module on a PC](../how-to/simulation.md).
 
 Built: discovery to agent within seconds, bidding, transport with custody (on simulated shuttles), a
 step that needs a reconfiguration. Still to come: a planned skill in a bid, failure handling.
+
+## The line's state and its modes
+
+The gateway is the line's PackML state machine (Idle, Execute, Held, Stopping, Stopped, Aborted) with a unit
+mode (Production, Maintenance, Manual). A command goes down as a person's order to each agent
+(`control/<agent>`, journaled with who gave it and why) and is answered; each machine's agent (a resource agent
+for its module, the transport agent for the planar table) commands its machine's state machine, and inside a
+module the skills follow the module's state. States come back up as kept publications
+(`resource/<agent>/state`: the machine's state and mode; `line/state`), so the web UI and the gateway read
+the latest without asking.
+
+| Command | Taken in | The agents |
+| --- | --- | --- |
+| start | Idle | the batches admit units again |
+| hold, unhold | Execute, Held | units and batches paused (a unit finishes the step it runs) and resumed |
+| stop | Idle, Execute, Held | no unit admitted; the ones on the line finish; then every machine stopped (a module's Stopping procedure, the table's legs ended) |
+| abort | any but Aborted | units and batches paused, every machine aborted at once |
+| reset | Stopped, Aborted | every machine brought to Execute; from Aborted the units that were on the line go to quarantine |
+| mode | Stopped, Aborted | every machine stopped and put in the mode (the module's `SetMode`), the line where it was |
+
+**The stop is strict:** the line is Stopped only once every machine shows Stopped; a machine that refuses,
+aborts, or does not show Stopped within 10 s of its answer aborts the line, and the journal says which and
+why. **Outside Production** the line is the operators' (cleaning, refilling, reconfiguring, a product change):
+start and reset are refused, each resource agent releases its module for an operator to occupy and quotes
+Unavailable, and a module refuses a skill not meant for that mode (ErrorID 9 WrongMode). Back in Production,
+reset brings the machines to Execute.
+
+**Faults while the line runs** are obstacles the agents work around rather than stops: a module out of
+Execute quotes Unavailable and the units plan without it (another module with the same skill takes over), a
+failed step is planned again elsewhere, a shuttle out of service stays where it is and the others route round
+it (its unit goes to quarantine). Which faults should abort the line is still to be decided; abort does not
+halt shuttles already moving yet.
+
+```powershell
+python -m aaspire_mas.gateway --connect tcp/localhost:7447 --http 8096
+curl.exe http://localhost:8096/line                                         # state, mode, machines, last commands
+curl.exe -X POST http://localhost:8096/line/command -H "Content-Type: application/json" -d '{\"command\": \"stop\", \"by\": \"me\", \"why\": \"BCO\"}'
+```
 
 ## On the planar table
 

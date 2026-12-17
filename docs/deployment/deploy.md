@@ -27,6 +27,7 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | The skill service | 8090 | Registration and capability matching (`modreg serve`) |
 | Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
 | The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP |
+| The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
 
 From the workspace folder:
 
@@ -41,7 +42,9 @@ python deploy/aas.py down
 The registration service and the agents may also run as processes beside the stack (`python -m modreg serve
 --ontology ontologies/ARSO --basyx http://localhost:8081 --discover`, `python -m aaspire_mas --aas
 http://localhost:8081 --mqtt localhost:1883`). On the lab's own server one script pulls the repositories,
-builds, starts and checks every part (`deploy/lab_server.py deploy`). The secrets are in `deploy/aas/.env`;
+builds, starts and checks every part (`deploy/lab_server.py deploy`; with `--agents` also the agents and the
+gateway, which bring every module they find to Execute: a Reset homes its axes, so only with the go of whoever
+is at the line). The secrets are in `deploy/aas/.env`;
 never commit them.
 
 ## An edge device as a module
