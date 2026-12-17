@@ -109,10 +109,21 @@ failed step is planned again elsewhere, a shuttle out of service stays where it 
 it (its unit goes to quarantine). Which faults should abort the line is still to be decided; abort does not
 halt shuttles already moving yet.
 
+**Stock:** what a module uses up or fills is counted by its resource agent (`--stock`, a file per line;
+the lab's is deploy `aas/stock.yaml`): a supply that runs out (the stoppers, the caps, the doses, the
+infeed robot's nest) or a collection that fills (the outfeed robot's nest), one unit per run that ended
+well. At its low mark the agent publishes `StockLow`, a call to refill it or take it away; empty or full,
+the module quotes Unavailable for those skills, so units wait or go to another module and the line goes on.
+A person refills, empties or changes it (capacity, low mark, nest; a capacity of 0 never runs out, for a
+showcase) from the web UI through the gateway (`POST /line/stock`), and units plan again. A robot's nest (12
+vials 18 mm, 21 vials 10 mm, 21 prefilled syringes, 21 cartridges) is counted slot by slot: the next slot goes
+to the robot module's skill, and the robot program finds it from slot 1 and the nest's pitch.
+
 ```powershell
 python -m aaspire_mas.gateway --connect tcp/localhost:7447 --http 8096
 curl.exe http://localhost:8096/line                                         # state, mode, machines, last commands
 curl.exe -X POST http://localhost:8096/line/command -H "Content-Type: application/json" -d '{\"command\": \"stop\", \"by\": \"me\", \"why\": \"BCO\"}'
+curl.exe -X POST http://localhost:8096/line/stock -H "Content-Type: application/json" -d '{\"agent\": \"stopperingmoduleaas\", \"action\": \"refill\", \"arguments\": {\"count\": 7}, \"by\": \"me\", \"why\": \"a new bag\"}'
 ```
 
 ## On the planar table

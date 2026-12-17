@@ -26,8 +26,8 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | Mosquitto | 1883, 9001 | The AAS server's events (a shell or submodel created, changed, deleted) and the planar table's state; 9001 over WebSockets, for the web UI |
 | The skill service | 8090 | Registration and capability matching (`modreg serve`) |
 | Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
-| The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP |
-| The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
+| The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP; each module's stock from `aas/stock.yaml` |
+| The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, and the modules' stock refilled, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
 
 From the workspace folder:
 
