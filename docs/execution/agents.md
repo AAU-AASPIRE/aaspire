@@ -75,7 +75,7 @@ step that needs a reconfiguration. Still to come: a planned skill in a bid, fail
 
 ## The line's state and its modes
 
-The gateway is the line's PackML state machine (Idle, Execute, Held, Stopping, Stopped, Aborted) with a unit
+The gateway is the line's PackML state machine (Idle, Execute, Held, Stopping, Stopped, Aborted, Resetting) with a unit
 mode (Production, Maintenance, Manual). A command goes down as a person's order to each agent
 (`control/<agent>`, journaled with who gave it and why) and is answered; each machine's agent (a resource agent
 for its module, the transport agent for the planar table) commands its machine's state machine, and inside a
@@ -88,13 +88,17 @@ the latest without asking.
 | start | Idle | the batches admit units again |
 | hold, unhold | Execute, Held | units and batches paused (a unit finishes the step it runs) and resumed |
 | stop | Idle, Execute, Held | no unit admitted; the ones on the line finish; then every machine stopped (a module's Stopping procedure, the table's legs ended) |
-| abort | any but Aborted | units and batches paused, every machine aborted at once |
-| reset | Stopped, Aborted | every machine brought to Execute; from Aborted the units that were on the line go to quarantine |
+| abort | any (in Aborted: once more) | at once, whatever runs: units and batches paused, every machine aborted |
+| reset | Stopped, Aborted | Resetting: every machine brought to Execute; from Aborted the units that were on the line go to quarantine; then Idle |
 | mode | Stopped, Aborted | every machine stopped and put in the mode (the module's `SetMode`), the line where it was |
 
-**The stop is strict:** the line is Stopped only once every machine shows Stopped; a machine that refuses,
-aborts, or does not show Stopped within 10 s of its answer aborts the line, and the journal says which and
-why. **Outside Production** the line is the operators' (cleaning, refilling, reconfiguring, a product change):
+**One command at a time, but abort:** a command waits for the one under way; abort is taken at once, and
+neither the gateway nor an agent clears it with a reset, stop or mode change that was under way. **The stop is
+strict:** the line is Stopped only once every machine shows Stopped; a machine that refuses (a module already
+Aborted by a fault is not cleared by the stop), aborts, or does not show Stopped within 10 s of its answer
+aborts the line, and the journal says which and why; a machine taken out of the line is its operator's and
+left as it is. **Started again,** the gateway takes up the line as it was left, and an agent started while the
+line is Stopped, Aborted or outside Production follows it instead of bringing its module up. **Outside Production** the line is the operators' (cleaning, refilling, reconfiguring, a product change):
 start and reset are refused, each resource agent releases its module for an operator to occupy and quotes
 Unavailable, and a module refuses a skill not meant for that mode (ErrorID 9 WrongMode). Back in Production,
 reset brings the machines to Execute.
