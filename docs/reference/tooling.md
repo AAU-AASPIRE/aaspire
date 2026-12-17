@@ -146,7 +146,7 @@ scripts and the scenario runner, plan step A4) are in `modsync/desired.py`: `loa
 `differences`, `reconfigure`, `record`, `store`.
 
 **OPC UA**: each module below `/Objects/<Module>`: `Occupation` (Occupy, Release), `Module`
-(Reset, Start, Stop, Abort, Clear; State), `Skills/<Skill>` (Start, Stop, Abort, Reset; State,
+(Reset, Start, Stop, Abort, Clear, SetMode; State, Mode), `Skills/<Skill>` (Start, Stop, Abort, Reset; State,
 ErrorID, parameters, results), `Equipment/<Item>`. Occupy with any session string (a UUID) and pass
 it to every method; Reset, then Start the module, then skills. Clients: `cell/sim/module_ua.py`
 (small, for tests), `modlink` in aaspire-tools (runs a module from its AAS), the HMI

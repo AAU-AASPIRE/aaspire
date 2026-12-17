@@ -73,7 +73,7 @@ One card or table row per skill, grouped by kind:
 | --- | --- |
 | The module's skills (Composite) | Name and description; parameters with unit, default and limits; results; a one-line summary of the flow ("NeedleDown, Dispense, Home, Weigh"); the capability it offers with its ranges (derived); **Built** or **Described**; problems the check finds |
 | Building blocks (the components' Primitive skills) | Grouped by component: name, skill type, parameters and limits, results; which of the module's skills use it |
-| The module's own (ModuleControl) | Occupy, Release, Reset, Start, Stop, Abort, Clear; the procedures Reset and Stop run |
+| The module's own (ModuleControl) | Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode; the procedures Reset and Stop run |
 
 Actions on the overview: open a skill (selects it in the tree, so the skill view opens); **new
 skill** (empty, from an existing one, or for a required capability, section 5); delete a skill

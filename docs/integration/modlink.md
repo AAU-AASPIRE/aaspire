@@ -19,7 +19,7 @@ package of [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools); the
    that realizes it.
 2. **Skills**: each skill's commands, each with its reference to an action of the interface; the Start
    Operation's inputs are the parameters, its outputs the results. The module's own commands (Occupy,
-   Release, Reset, Start, Stop, Abort, Clear) are skills too.
+   Release, Reset, Start, Stop, Abort, Clear, SetMode) are skills too.
 3. **Asset Interfaces Description**: the endpoint and the browse path of every action and property.
 4. **Mapping Configuration and Variables**: which property shows a skill's state, its error and each
    result.
@@ -40,6 +40,12 @@ makes one call at a time. A `Module` stands for one module and one occupation se
    refusal (NotReady, NotPermitted, Busy, OutOfRange) is raised;
 5. the first end state after the start (Succeeded, Failed, Aborted) ends the run;
 6. the results are read from the subscribed values; release.
+
+The line's stop and unit modes use three more calls of a `Module`: `bring_to_stopped` (Stop, or Clear
+from Aborted, until Stopped), `set_mode` (`Module/SetMode(Session, Mode)`: 1 Production, 2 Maintenance,
+3 Manual; refused unless the module is Stopped) and `put_in_mode` (stopped first, the mode set, left
+Stopped). In Maintenance and Manual a skill whose spec does not list that mode refuses a Start with
+ErrorID 9 WrongMode ([module rules](../reference/module-rules.md), rule 1.5).
 
 `run_capability` asks which skill realizes a capability and runs it with the given values and the
 skill's defaults for the rest. That is the call to use from your own scripts: you name what you want
