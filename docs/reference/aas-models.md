@@ -110,9 +110,9 @@ is, is its asset type; ARSO asks different things of each:
 
 | Kind | Asset type | Example | Has to hold |
 | --- | --- | --- | --- |
-| System | `.../Resource/System` | `FillingLineAAS` | Hierarchical Structures: its modules |
-| Module | `.../Resource/Module` | `FillingModuleAAS` | Nameplate and Hierarchical Structures; an interface description whenever there are skills, data or a mapping |
-| Component | `.../Resource/Component/<Kind>` | `FillingLinearAxisAAS` (kind `LinearAxis`) | Skills |
+| System | `.../Resource/System` | `FillingLine` | Hierarchical Structures: its modules |
+| Module | `.../Resource/Module` | `FillingModule` | Nameplate and Hierarchical Structures; an interface description whenever there are skills, data or a mapping |
+| Component | `.../Resource/Component/<Kind>` | `FillingLinearAxis` (kind `LinearAxis`) | Skills |
 
 A component is a part of a module that acts: an axis, a pump, a piston. It exists once per module
 it is built into (three linear axes, three AASs), and all of one kind share the end of their asset
@@ -120,7 +120,7 @@ type and so the same skills. A part is found from its parent by its asset id.
 
 ### The module
 
-Shell `FillingModuleAAS`, asset `https://smartproductionlab.aau.dk/assets/FillingModule`. Seven
+Shell `FillingModule`, asset `https://smartproductionlab.aau.dk/assets/FillingModule`. Seven
 submodels (the Control Configuration left the AAS on 27 Oct):
 
 | Submodel | Template | What it holds | Status |
@@ -155,13 +155,13 @@ Skills (submodel)
 │   │   ├─ Start  (Operation)      in: Session, Volume [mL, 0.5..10]   out: Accepted, ErrorID, Weight [g]
 │   │   └─ Steps
 │   │       ├─ Step_0000   NodeId NeedleDown, Kind step, Order 0
-│   │       │               Skill → MoveAxis (FillingLinearAxisAAS)
+│   │       │               Skill → MoveAxis (FillingLinearAxis)
 │   │       │               Bindings: Position = 40.0
 │   │       ├─ Step_0001   NodeId Dispense, Kind step, Order 1
-│   │       │               Skill → Dispense (FillingPumpAAS)
+│   │       │               Skill → Dispense (FillingPump)
 │   │       │               Bindings: Volume ← Start/Volume, FlowRate = 1.0
-│   │       ├─ Step_0002   NodeId Home, Kind step, Order 2      Skill → Home (FillingLinearAxisAAS)
-│   │       └─ Step_0003   NodeId Weigh, Kind step, Order 3     Skill → Weigh (FillingScaleAAS)
+│   │       ├─ Step_0002   NodeId Home, Kind step, Order 2      Skill → Home (FillingLinearAxis)
+│   │       └─ Step_0003   NodeId Weigh, Kind step, Order 3     Skill → Weigh (FillingScale)
 │   │                       Outputs: Weight [g] ← the Weight of Weigh
 │   ├─ Stop                        InterfaceReference, Stop (Operation), Steps: Step_0000 Skill → Home
 │   ├─ Abort                       InterfaceReference, Abort (Operation)
@@ -400,7 +400,7 @@ built since 28 Oct is aas-model's `Process`, with Process Information, Bindings 
 | 4 | Step assigned to a station | step `Resource` | resource AAS | Built in the planner |
 | 5 | Step assigned to a skill | step `Skill`, found through the capability's `RealizedBy` | skill of the resource | Built, for the planner's stations and (since the web UI fork's `ac9eb64`) for a module's ARSO skills |
 | 6 | Value handed to the skill | step `Binding` (source: a process parameter); since 28 Oct the process AAS's `InputBinding` | an input variable of the skill's Start | Built in the planner's model and in the process AAS; nothing executes a binding yet: the agents hand a skill the product's values by meaning (30 Oct) |
-| 7 | Line consists of modules | line's Hierarchical Structures (asset ids) | module AASs | Built for the example line (`FillingLineAAS`) |
+| 7 | Line consists of modules | line's Hierarchical Structures (asset ids) | module AASs | Built for the example line (`FillingLine`) |
 | 8 | Module consists of components | module's Hierarchical Structures (asset ids) | component AASs | Built |
 | 9 | A module's skill runs a component's | step `Skill` | skill in the component's AAS | Built |
 

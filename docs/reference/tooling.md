@@ -131,7 +131,7 @@ with Client("192.168.0.203", 61499) as forte:
 python -m modsync pull --host 192.168.0.203            # which module runs there, drift from its spec, its AAS -> aas/
 python -m modsync push cell/modules/filling.yaml --target pi --dry-run   # what would change online
 python -m modsync verify aas --host 192.168.0.203      # is the module what its AAS describes? (no spec read)
-python -m modsync reconfigure http://localhost:8081 --shell FillingModuleAAS --dry-run   # what the AAS wants changed
+python -m modsync reconfigure http://localhost:8081 --shell FillingModule --dry-run   # what the AAS wants changed
 python -m modsync reconfigure aas --host 192.168.0.203 --user admin   # apply online, verify, add to the boot file (SSH), record
 python -m modsync project --host 192.168.0.203         # the 4diac project of what runs -> projects/
 python -m modsync watch                                # pull whenever a module comes online or changes
@@ -248,8 +248,8 @@ changed only after asking the user.
 ```powershell
 python -m modreg profile filling --target pi                         # profiles/ (module and components)
 python -m modreg profile filling --target pi --host 192.168.0.203    # ... with what runs
-python -m modreg build profiles/FillingModuleAAS.json                # the AAS -> aas/
-python -m modreg check profiles/FillingModuleAAS.json --ontology ontology/ARSO
+python -m modreg build profiles/FillingModule.json                # the AAS -> aas/
+python -m modreg check profiles/FillingModule.json --ontology ontology/ARSO
 python -m modreg generate --ontology ontology/ARSO                   # after an ontology change: templates and classes (commit both)
 python -m modreg graph filling --target pi --out filling.ttl         # the AASs as RDF with what they describe (PPRL)
 python -m modreg profile planar --host <controller>                  # the planar table, its shuttles and layout, as the controller shows them
@@ -294,7 +294,7 @@ refuses to delegate an Operation to a private address unless its host is allowli
 python deploy/aas.py up                  # start it (the first time: secrets to deploy/aas/.env, the DMP image built)
 python deploy/aas.py up --agents         # ... with the line's agents
 python deploy/aas.py status              # the containers, and every DMP mapping that does not run, with why
-python deploy/aas.py rows FillingModuleAAS   # the latest value of each field of the module's series
+python deploy/aas.py rows FillingModule   # the latest value of each field of the module's series
 python -m pytest cell/tests/test_dmp_live.py --module-forte-exe <forte.exe>   # a skill through the AAS, the rows in InfluxDB
 ```
 
@@ -334,8 +334,8 @@ the same ids would overwrite the shells the lab's stations use.
 python -m pip install -e aaspire-mas                                  # eclipse-zenoh, paho-mqtt, aiohttp
 python deploy/aas.py up                                               # the lab stack, with Mosquitto
 python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883                     # an agent per module, started on the AAS server's events
-python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883 --order Vial2mLAAS  # ... and one order
-python -m aaspire_mas --aas http://localhost:8081 --transport inprocess --executor simulated --order Vial2mLAAS   # one process, no modules
+python -m aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883 --order Vial2mL  # ... and one order
+python -m aaspire_mas --aas http://localhost:8081 --transport inprocess --executor simulated --order Vial2mL   # one process, no modules
 python -m pytest aaspire-mas/tests --module-forte-exe <a FORTE with every module>
 ```
 
