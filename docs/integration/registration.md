@@ -25,6 +25,10 @@ modules on the network by itself. A package of
 5. **Publish** to the AAS server, with the offered capabilities derived from the skills. A profile
    registered again unchanged is not published again.
 
+A module is known by its asset. Unplugged, its AAS stays on the server, marked as disconnected; plugged in
+at another place, it is the same AAS with the new place. What the agents do meanwhile is on
+[Line agents](../execution/agents.md#a-module-unplugged-and-plugged-in-again).
+
 The service keeps each profile, its AAS and the integrator's record in its store folder (`--store`,
 `registry/` by default).
 

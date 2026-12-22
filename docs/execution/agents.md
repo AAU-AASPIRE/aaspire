@@ -70,8 +70,32 @@ writes every message and decision, with its correlation ids, to a file.
 Start with `--executor simulated` to watch the bidding without any hardware, then switch to `opcua`
 against [a module on a PC](../how-to/simulation.md).
 
-Built: discovery to agent within seconds, bidding, transport with custody (on simulated shuttles), a
-step that needs a reconfiguration. Still to come: a planned skill in a bid, failure handling.
+## A module unplugged and plugged in again
+
+A module is known by its asset, not by its port or address. The registration on the server marks its AAS
+(`Registration` in its Variables: `Connected`, the place its switch port stands for), and its resource agent
+follows it. The AAS and the agent stay while the module is away.
+
+<figure markdown="span">
+  [![What the module, the registration, its AAS, its agent and the vials do while it works, is unplugged, is away,
+  is plugged in again and is reset](../figures/agents-unplugged.svg)](../figures/agents-unplugged.svg)
+  <figcaption>From unplugged to working again, not to scale in time.</figcaption>
+</figure>
+
+- **Away**, the agent quotes Unavailable and stands nowhere on the table; it keeps its stock and timings. Units that
+  booked it are told and plan again. The line's reset passes over it and the line's stop does not wait for it.
+- **Back**, at the same place or another, the module is not brought to Execute by itself: a reset homes its axes, and
+  someone has just plugged it in. It takes work after a person's reset (Reset and Start on the module, or the order
+  `recover` to its agent). So does a module that is new to a running line. When the agents are started, they do
+  bring up every module that is connected.
+- **No `Registration`** in the AAS (a simulated or planned module): the agent takes it as there.
+
+<figure markdown="span">
+  [![Nine vials on seven stations; Stoppering 2 unplugged at 32 s, plugged in at 62 s and reset at 72
+  s](../figures/agents-batch.svg)](../figures/agents-batch.svg)
+  <figcaption>A simulated batch (`tests/test_disconnected.py`): Stoppering 2 is unplugged during vial 2's step, which
+  fails and is done at Stoppering. All nine vials finish, in 132.2 s against 128.7 s with nothing unplugged.</figcaption>
+</figure>
 
 ## The line's state and its modes
 
