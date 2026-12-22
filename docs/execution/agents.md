@@ -159,3 +159,33 @@ planner), on Planar Motor's controller or its simulator. One resource agent per 
 it is ready and runs its skills over OPC UA. Each unit has a minimal AAS of its own, derived from its product
 type and referring to its batch, written from the agents' journal. The repository's README has the commands
 and the benchmark (`planned_bench`).
+
+### Docks, queue and waiting places
+
+With `--table auto` nobody draws where the shuttles stop: the agents make the table's route layout from the modules'
+AASs, in about a second.
+
+<figure markdown="span">
+  [![The lab's table from above with its four modules, a dock in front of each, the Infeed's queue and two waiting
+  places](../figures/agents-docks.svg){ width="520" }](../figures/agents-docks.svg)
+  <figcaption>The layout made for the lab's modules as they stood on 22 December 2026.</figcaption>
+</figure>
+
+- **Docks** are the points where the modules work on the product, the shuttle turned towards the module. Where a
+  robot's point is not on the table, the end is where the line's AAS has its Infeed or Outfeed.
+- **The Infeed's queue and the waiting places** are chosen so that a shuttle gets from every dock to every other
+  while shuttles stand on all the other docks, queue places and waiting places.
+- **What falls short is said in words:** "from Infeed to any station a shuttle waits until Stoppering is free", or
+  "Capping is not served: its point is not on the table".
+- **A module at a new place** gets its dock while the line runs: the steps at the docks end, the shuttles stop for a
+  moment, and all go on in the new layout. The module itself waits for a person's reset, as above.
+
+To see the layout for the modules as they stand now (reads only; exit code 0: nothing to remark):
+
+```powershell
+python -m aaspire_mas.line.table --aas http://localhost:8081 --shuttles 3
+```
+
+It is a good start, not the best there is: it knows neither the product's sequence nor the traffic. In simulation nine
+vials took 130.1 s on it, against 128.7 s on the layout drawn by hand for the same places. A layout drawn by hand
+can still be named (`--table lab`).
