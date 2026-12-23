@@ -18,9 +18,9 @@ or primitive into the lab's program, write it into the spec, generate, and compa
 ## Drawing the pictures again
 
 The pictures are drawn from the program's files, so they go out of date when the program is
-regenerated or its layout is changed in the IDE. From the aaspire repository's root (`draw_blocks.py`,
-`make_templates.py` and `student_zip.py` still look for `cell/`, `aaspire-tools` and `runtime/`
-under `docs/`, from before the guide moved here: set their paths first):
+regenerated or its layout is changed in the IDE. From the aaspire repository's root, with
+`aseptic-line` and `aaspire-tools` beside it (`student_zip.py` still looks for the files where they were
+before the guide moved here: set its paths first):
 
 ```powershell
 python docs/reference/filling-program/draw_blocks.py
