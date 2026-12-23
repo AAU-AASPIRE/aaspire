@@ -102,6 +102,7 @@ nav:
       - "Example: the filling and stoppering modules": reference/modules.md
       - "Example: the filling program": reference/filling-program.md
       - "Example: the filling program, with screenshots": reference/filling-program-screenshots.md
+      - "Keeping the filling guide up to date": reference/filling-program/maintaining.md
   - How-to:
       - Run a module on a PC: how-to/simulation.md
       - Deploy a module to an edge device: how-to/raspberry-pi.md
