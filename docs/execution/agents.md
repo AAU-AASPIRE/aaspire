@@ -151,11 +151,20 @@ showcase) from the web UI through the gateway (`POST /line/stock`), and units pl
 vials 18 mm, 21 vials 10 mm, 21 prefilled syringes, 21 cartridges) is counted slot by slot: the next slot goes
 to the robot module's skill, and the robot program finds it from slot 1 and the nest's pitch.
 
+**A vial that does not pass:** when an inspection's result says so, the unit drops its remaining steps and asks for the
+capability `Rejecting` as it asks for any other. The scrapping module offers it, so the table takes the vial there and the
+robot puts it in a bin. The unit's AAS says NOK and links to the inspection's image; the order goes on without a
+replacement. With no module to take it, the vial goes to the Outfeed as NOK. To see this happen, the inspection module
+has the skills `FailNext` and `FailEvery` (every nth vial, 0 for none). No agent chooses them; a person calls them
+over the module's OPC UA, or through the gateway while the agents hold the module (`POST /line/skill`). The result marks such a vial
+as forced. In simulation, `--reject-every N` does the same.
+
 ```powershell
 python -m aaspire_mas.gateway --connect tcp/localhost:7447 --http 8096
 curl.exe http://localhost:8096/line                                         # state, mode, machines, last commands
 curl.exe -X POST http://localhost:8096/line/command -H "Content-Type: application/json" -d '{\"command\": \"stop\", \"by\": \"me\", \"why\": \"BCO\"}'
 curl.exe -X POST http://localhost:8096/line/stock -H "Content-Type: application/json" -d '{\"agent\": \"stopperingmoduleaas\", \"action\": \"refill\", \"arguments\": {\"count\": 7}, \"by\": \"me\", \"why\": \"a new bag\"}'
+curl.exe -X POST http://localhost:8096/line/skill -H "Content-Type: application/json" -d '{\"agent\": \"inspectionmoduleaas\", \"skill\": \"FailNext\", \"arguments\": {}, \"by\": \"me\", \"why\": \"showcase\"}'
 ```
 
 ## On the planar table
