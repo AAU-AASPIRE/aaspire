@@ -14,6 +14,14 @@ Repository [planar-controller](https://github.com/AAU-AASPIRE/planar-controller)
   module with occupation, PackML states and skills.</figcaption>
 </figure>
 
+## A shuttle
+
+<figure markdown="span">
+  [![A shuttle taken apart: the product, its holder, the mover, its magnets, the table's surface and coils; a shuttle floating and one landed](../figures/shuttle-parts.svg)](../figures/shuttle-parts.svg)
+  <figcaption>What a shuttle is made of. The coils in the table lift and move the magnets under it; the shuttle has no motor and no
+  battery.</figcaption>
+</figure>
+
 ## The modules
 
 The table (`PlanarTable`) and one module per xbot (`PlanarShuttle<N>`), in the namespace

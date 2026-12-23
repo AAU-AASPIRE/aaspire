@@ -7,6 +7,11 @@ ways in which a client then reaches the module.
 
 ## From a module on the network to a known resource
 
+<figure markdown="span">
+  [![A module carried to a free place at the table, connected to the switch, found by the server, its AAS on the server](../figures/plug-in.svg)](../figures/plug-in.svg)
+  <figcaption>A module changes place on the lab's table: carried (1), plugged in (2), found (3), known by its AAS (4).</figcaption>
+</figure>
+
 1. A module starts: FORTE runs its program and announces its OPC UA server on the network (mDNS).
 2. The [registration service](registration.md) finds it, fetches the module's manifest (the profiles of
    its AAS and its components' AASs, served beside FORTE), builds the AASs, checks them against ARSO

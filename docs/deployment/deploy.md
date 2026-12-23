@@ -13,6 +13,11 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
   device runs FORTE in a container and serves its module's profiles; the registration service finds it.</figcaption>
 </figure>
 
+<figure markdown="span">
+  [![The server, a browser, the switch, four modules, the planar table and a robot, joined by cables](../figures/network.svg)](../figures/network.svg)
+  <figcaption>Where everything runs in the lab: one server, one switch, a small computer in every module.</figcaption>
+</figure>
+
 ## The server stack
 
 | Container | Port | Does |

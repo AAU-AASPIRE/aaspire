@@ -10,6 +10,12 @@ change your mind later.
 | **Centralized** | A planner makes a policy for the order (PDDL, from the AASs); a behaviour tree runs it | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) and [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) (`main`: FOND; branch `execution-model`: ENHSP for the plan, CP-SAT for the schedule), or your own |
 | **Multi-agent** | A product agent per unit asks for one step at a time; the resources' agents bid; the product agent chooses | [line agents](agents.md) (`aaspire_mas`) |
 
+<figure markdown="span">
+  [![A vial's agent asks who can stopper it; the two stoppering modules answer with their times, capping cannot; the transport agent brings the vial to the one that is done first](../figures/agents-talk.svg)](../figures/agents-talk.svg)
+  <figcaption>Multi-agent, in one picture: the vial's agent asks, the modules' agents answer with when they would be done, and the
+  transport agent brings it to the one it chose.</figcaption>
+</figure>
+
 ## What every orchestrator shares
 
 | Shared | What it is |

@@ -19,13 +19,18 @@ state is in the lab's network notes):
 | Module | Components | State |
 | --- | --- | --- |
 | Loading | KUKA robot (KUKA1), gripper | run in Python: `cell/modules/python/loading.yaml`, served by modpy on the lab's server, its skills the robot's jobs; the robot driven over the C3 Bridge since 15 Dec and the gripper through its ESP32 since 16 Dec, both simulated without `--live` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Filling | filling pump, linear axis (and a simulated scale) | generated, runs on FORTE on its Pi (172.20.100.181) and with the simulator |
-| Stoppering | servo arm, linear axis | generated, runs on FORTE on its Pi (172.20.100.155) and with the simulator |
-| Stoppering 2 | as Stoppering (`cell/modules/stoppering-2.yaml`) | generated (11 Dec), runs on FORTE on its Pi (172.20.100.153) |
-| Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi (172.20.100.152) and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Filling | filling pump, linear axis (and a simulated scale) | generated, runs on FORTE on its Pi and with the simulator |
+| Stoppering | servo arm, linear axis | generated, runs on FORTE on its Pi and with the simulator |
+| Stoppering 2 | as Stoppering (`cell/modules/stoppering-2.yaml`) | generated (11 Dec), runs on FORTE on its Pi |
+| Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Inspection | top camera, side camera | planned: `cell/modules/planned/inspection.yaml`, no program; the cameras in a Python service, the images to a store ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Unloading | KUKA robot (KUKA4), gripper | run in Python: as loading, `cell/modules/python/unloading.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Scrapping | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/scrapping.yaml`; takes a rejected vial off its shuttle into a bin, and offers no capability a product requires ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+
+<figure markdown="span">
+  [![The kinds of module side by side: filling, stoppering, capping, inspection and a robot](../figures/modules.svg)](../figures/modules.svg)
+  <figcaption>The kinds of module on the line. Inspection is planned.</figcaption>
+</figure>
 
 The vials ride between them on the shuttles of the planar table (`planar-controller/`, Python over
 OPC UA, not IEC 61499); the table and each shuttle have an AAS like a module's (`modreg profile
@@ -48,10 +53,16 @@ The ESP32 code has three layers. Only the bottom one is module-specific.
 
 ## Filling module ("Dispensing", filling Pi)
 
+<figure markdown="span">
+  [![The filling module closed, and taken apart: case, stepper motor, home switch, carriage, ball screw, head, needle, Raspberry Pi 5, stepper driver, pump and scale](../figures/module-parts.svg)](../figures/module-parts.svg)
+  <figcaption>The filling module and its parts. Outside as it is in the lab; inside, the parts are spread out to be seen, not at
+  their real places.</figcaption>
+</figure>
+
 Since 8 Oct 2026 the module is built from the components every module of the line is built from
 (a linear axis and one process component), no longer as the ESP32 station was: the needle is lifted
-by a stepper motor with a limit switch, as on a 3D printer. It runs on the Raspberry Pi 5 at
-172.20.100.181. The axis is wired as below to a TB6600 driver, straight to the Pi's pins (21 Oct; a 3.3 V to 5 V level converter in between, as on 20 Oct, is not needed); its
+by a stepper motor with a limit switch, as on a 3D printer. It runs on a Raspberry Pi 5.
+The axis is wired as below to a TB6600 driver, straight to the Pi's pins (21 Oct; a 3.3 V to 5 V level converter in between, as on 20 Oct, is not needed); its
 limit switch is wired but not mounted yet. The travel is a placeholder until the axis is measured.
 
 **The axis** is a RATTMMOTOR linear stage (300 mm stroke) with an SFU1605 ball screw (5 mm per turn)
@@ -106,6 +117,11 @@ again. A blocked axis is noticed only when it is to find the switch: nothing mea
 | Module procedure Resetting | Home → Tare |
 | Module procedure Stopping | Home |
 
+<figure markdown="span">
+  [![The filling module in four steps: needle down, dose, needle up, weigh](../figures/steps-filling.svg)](../figures/steps-filling.svg)
+  <figcaption>Dispensing, step by step: each step is one primitive.</figcaption>
+</figure>
+
 The needle goes back up by homing, after every operation: a position that is counted, not
 measured, drifts a little with every move, and the switch takes that out again. Where `MoveAxis`
 goes (the step `NeedleDown`) is a constant of the step that reconfiguration can change, like the
@@ -151,6 +167,11 @@ measured yet. `LoadStopper` is open loop, by time.
 | `Stoppering` | LoadStopper → MoveAxis(40 mm) → InsertStopper(50 mm) → Home; when stopped: Home |
 | Module procedure Resetting | Home → TurnArm(0 degrees), the head up before the arm turns |
 | Module procedure Stopping | Home |
+
+<figure markdown="span">
+  [![The stoppering module in four steps: load, approach, press, head up](../figures/steps-stoppering.svg)](../figures/steps-stoppering.svg)
+  <figcaption>Stoppering, step by step: the arm brings the stopper, the axis presses it in.</figcaption>
+</figure>
 
 ## IO on the Raspberry Pi
 

@@ -48,9 +48,37 @@ python cell/eval/scenarios.py --forte <forte.exe> --runs 5         # the evaluat
 
 ## The example line
 
+A filling line does not stand alone. The liquid comes from the formulation, the containers from the stock by way
+of washing and heating, the stoppers and caps from the stock by way of the sterilizer; what leaves the line is
+inspected, tested, packed and stored cold.
+
+<figure markdown="span">
+  [![The shopfloor from above: stock, formulation, washing, sterilizing, the aseptic line in its enclosure, the control room, packing and the cold store, with arrows for what moves between them](../figures/shopfloor.svg)](../figures/shopfloor.svg)
+  <figcaption>The line and the processes around it. The orange parts are built in the lab: the line, and the server with the AASs, the
+  agents and the web UI. The white parts are drawn to show where the line's materials come from and go to. In the lab
+  people fill the robots' nests and refill the stoppers. The glass enclosure is drawn as a real filling line has it.</figcaption>
+</figure>
+
+Where the line meets what is around it, its AASs already say so: a module counts what it uses up (stoppers, caps,
+doses) and what it fills (the unloading robot's nest), and calls for a refill before it runs out
+([the line's agents](../execution/agents.md#the-lines-state-and-its-modes)). A process of the surroundings joins
+the way a module does, with an AAS and an interface.
+
+<figure markdown="span">
+  [![The kinds of module side by side: filling, stoppering, capping, inspection and a robot, each with a shuttle in front](../figures/modules.svg)](../figures/modules.svg)
+  <figcaption>The line's modules. All stand in the same case, one flyway wide, and differ in their tool. Inspection is planned.</figcaption>
+</figure>
+
 The aseptic line fills pharmaceutical containers. A planar motor table carries them on shuttles
 between the modules: filling (a needle on a linear axis, a pump, a scale), stoppering, capping,
 inspection, and loading, unloading and scrapping by KUKA robots. Its products are a vial, a prefilled syringe and a
-cartridge, each with its recipe and its process on the line. The pages in the
+cartridge, each with its recipe and its process on the line.
+
+<figure markdown="span">
+  [![The three products step by step: the vial filled, stoppered, capped and inspected; the syringe and the cartridge filled, stoppered and inspected](../figures/products.svg)](../figures/products.svg)
+  <figcaption>Three products, one line: each product's AAS says which steps it needs.</figcaption>
+</figure>
+
+The pages in the
 [Reference](../reference/aas-examples.md) section go through it in depth: its AASs, its modules and
 their hardware, and the filling program block by block.

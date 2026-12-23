@@ -33,6 +33,11 @@ and the agents stay replaceable.
 
 ## The bidding
 
+<figure markdown="span">
+  [![A vial's agent asks who can stopper it; the two stoppering modules answer with their times, capping cannot; the transport agent brings the vial to the one that is done first](../figures/agents-talk.svg)](../figures/agents-talk.svg)
+  <figcaption>One step on the planar table. The times are examples.</figcaption>
+</figure>
+
 For each step the product agent sends a **call for proposals** with the step's required capability to
 every resource agent. Each answers with a **proposal** (the offered capability that covers the values,
 the skill that realizes it, whether it is built or only described) or a **refusal**. A proposal is
