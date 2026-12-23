@@ -1,24 +1,26 @@
 # Filling and stoppering modules
 
 The example line's modules, as a worked example of how a line's modules are specified, built from
-common components and brought onto hardware. The specs are `cell/modules/filling.yaml` and `cell/modules/stoppering.yaml`, the generated 4diac
-projects `cell/control/FillingModule` and `cell/control/StopperingModule`. Both run against the
-simulator (`cell/sim/module_sim.py`) in `cell/tests/`. Each runs on its own Raspberry Pi 5 (the
-address is the `pi` target's `host` in its spec), both wired: the filling module's axis, and since
-11 Dec the stoppering module's servo arm, piston and axis.
+common components and brought onto hardware. The specs are `cell/modules/filling.yaml`,
+`stoppering.yaml`, `stoppering-2.yaml` and `capping.yaml`; the generated 4diac projects include
+`cell/control/FillingModule` and `cell/control/StopperingModule`. Both run against the simulator
+(`cell/sim/module_sim.py`) in `cell/tests/`. Each runs on its own Raspberry Pi 5 (the address is the
+`pi` target's `host` in its spec), both wired: the filling module's axis, and since 11 Dec the
+stoppering module's axis and servo arm.
 
-Both began as ports of ESP32 stations (`arduino_cpp_examples/Physical-Stations`: `FillingModule.cpp`,
-`StopperingModule.cpp`; a local reference copy, not in the repository). Since 8 Oct 2026 they are
-built from the components every module of the line is built from: a **linear axis** (a stepper
-motor with a limit switch, moved to a position, with the same two skills in every module) and one
-process component (the filling pump, the stoppering piston). The line has these modules (since 11 Dec two
-stoppering modules instead of two filling modules; each Pi's state is in the lab's network notes):
+Both began as ports of ESP32 stations (`arduino_cpp_examples/Physical-Stations`:
+`FillingModule.cpp`, `StopperingModule.cpp`; a local reference copy, not in the repository). Since 8
+Oct 2026 they are built from the components every module of the line is built from: a **linear
+axis** (a stepper motor with a limit switch, moved to a position, with the same two skills in every
+module) and one process component (the filling pump, the stoppering module's servo arm). The line
+has these modules (since 11 Dec two stoppering modules instead of two filling modules; each Pi's
+state is in the lab's network notes):
 
 | Module | Components | State |
 | --- | --- | --- |
-| Loading | KUKA robot (KUKA1), gripper | run in Python: `cell/modules/python/loading.yaml`, served by modpy on the lab's server, its skills the robot's jobs; the robot driven over the C3 Bridge since 15 Dec, the gripper simulated until its ESP32's messages are known ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Loading | KUKA robot (KUKA1), gripper | run in Python: `cell/modules/python/loading.yaml`, served by modpy on the lab's server, its skills the robot's jobs; the robot driven over the C3 Bridge since 15 Dec and the gripper through its ESP32 since 16 Dec, both simulated without `--live` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Filling | filling pump, linear axis (and a simulated scale) | generated, runs on FORTE on its Pi (172.20.100.181) and with the simulator |
-| Stoppering | stoppering piston, servo arm, linear axis | generated, runs on FORTE on its Pi (172.20.100.155) and with the simulator |
+| Stoppering | servo arm, linear axis | generated, runs on FORTE on its Pi (172.20.100.155) and with the simulator |
 | Stoppering 2 | as Stoppering (`cell/modules/stoppering-2.yaml`) | generated (11 Dec), runs on FORTE on its Pi (172.20.100.153) |
 | Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi (172.20.100.152) and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Inspection | top camera, side camera | planned: `cell/modules/planned/inspection.yaml`, no program; the cameras in a Python service, the images to a store ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
@@ -116,36 +118,38 @@ wait (`Dwell`) was removed on 8 Oct 2026: no skill used it.
 ## Stoppering module (stoppering Pi)
 
 Built like the filling module since 8 Oct 2026: the head is brought down onto the vial by a linear
-axis, and one small linear actuator presses the stopper in. The ESP32 station's three drives (a
-piston on a DC motor, a servo arm, a plunger) are gone. Pins, speed, travel and stroke times are
-placeholders until the hardware is wired and measured.
+axis. Since 22 Dec 2026 a servo arm loads the stopper from the magazine and the axis itself presses
+it in; there is no piston. Of the ESP32 station's drives (a piston on a DC motor, a servo arm, a
+plunger) only the servo arm is left. Travel, positions and the servo's range are placeholders until
+the station is measured. Stoppering 2 (`cell/modules/stoppering-2.yaml`) is the same station on its
+own Pi, with the direction line of its axis not inverted.
 
 **Equipment IO**
 
 | Equipment (kind) | IO (Pi pin) | Commands |
 | --- | --- | --- |
 | `LinearAxis` (LinearAxis): stepper motor through a step and direction driver | as the filling module's axis: out `Enable` (GPIO17), `Down` (GPIO27), `Step` (PWM0, GPIO18); in `AtHome` (GPIO23) | `Stop`, `Up`, `Down`, `MoveTo(position)` |
-| `Piston` (StopperingPiston): small linear actuator through an L298N | out `Retract` (IN1, GPIO5, pin 29), `Extend` (IN2, GPIO6, pin 31); no sensors | `Stop`, `Extend`, `Retract`, `Back`: in for the stroke (3 s), then off |
+| `Arm` (StopperArm): hobby servo | out `Angle` (PWM1, GPIO19, Pi pin 35; 50 Hz, 0 to 180 degrees) | `Detach`, `Turn(Angle)`, `Back` (0 degrees), `Load`: to 180 degrees for 2.5 s, then back to 0 |
 
 **Skill primitives**
 
 | Primitive | Equipment, command | Ends when | Timeout |
 | --- | --- | --- | --- |
-| `Home` | LinearAxis `Up` | `AtHome` | 8 s |
-| `MoveAxis(Position = 0..60 mm)` | LinearAxis `MoveTo`; needs `Homed` | it is there | 8 s |
-| `PressStopper` | Piston `Extend`, then `Back` | time: 3 s out, 3 s back in | – |
-| `RetractPiston` | Piston `Retract` | time: 3 s | – |
+| `Home` | LinearAxis `Up` | `AtHome` | 60 s |
+| `MoveAxis(Position = 0..60 mm)` | LinearAxis `MoveTo`; needs `Homed` | it is there | 30 s |
+| `LoadStopper` | Arm `Load`; when stopped: `Back` | time: 5 s | – |
+| `InsertStopper(Position = 50 mm)` | LinearAxis `MoveTo`, from the approach position (40 mm) | it is there | 30 s |
+| `TurnArm(Angle, Settle = 1 s)` | Arm `Turn` | after `Settle` | 25 s |
 
-`PressStopper` ends with the command `Back` whether it finishes or is stopped, so a press that is
-cut short still draws the piston in. An abort switches everything off where it is; `RetractPiston`
-is for that case and runs first when the module resets.
+`InsertStopper` is a move that presses: its force and precision are the stage's, and neither is
+measured yet. `LoadStopper` is open loop, by time.
 
 **Module level skills and procedures**
 
 | Skill | Sequence |
 | --- | --- |
-| `Stoppering` | MoveAxis(40 mm) → PressStopper → Home; when stopped: Home |
-| Module procedure Resetting | RetractPiston → Home |
+| `Stoppering` | LoadStopper → MoveAxis(40 mm) → InsertStopper(50 mm) → Home; when stopped: Home |
+| Module procedure Resetting | Home → TurnArm(0 degrees), the head up before the arm turns |
 | Module procedure Stopping | Home |
 
 ## IO on the Raspberry Pi
@@ -154,21 +158,21 @@ is for that case and runs first when the module resets.
   its address (`gpio[0:23:pull_up:active_low]`) with a `GPIOChip` inside it and reads or writes it
   with `IX`/`QX`. No separate line blocks since 21 Oct.
 - **PWM** (motor speed, servo): FORTE 3.3 has none for Linux, so the runtime carries a small
-  module for Linux sysfs PWM (`runtime/forte-patches/0002-pwmsysfs-module.patch`): a config FB
+  module for Linux sysfs PWM (`forte-runtime/forte-patches/0002-pwmsysfs-module.patch`): a config FB
   `PWMChip` per channel, which the IO point's block (`IO_AO`) holds with the standard `QW` output FB,
   set up from its address `pwm[...]` (duty 0..65535; the servo angle is converted by the generated
   IO block). It drives the Pi's two hardware channels
   (`dtoverlay=pwm-2chan`, PWM0 on GPIO18, PWM1 on GPIO19) and would drive a PCA9685 board through
   the kernel `pwm-pca9685` driver. Tested on the aarch64 binary under emulation and on the lab Pi.
 - **Channel count** (one Pi per module): each module needs 1 PWM channel, for the step pulses of
-  its linear axis (PWM0, one step per period, 50 % duty while it moves: 2 kHz on the filling
-  axis since 20 Oct, 1 kHz on the stoppering one). The piston's
-  L298N enable is tied high. A pump on a stepper would take the Pi's second hardware channel.
+  its linear axis (PWM0, one step per period, 50 % duty while it moves, 2 kHz), and a stoppering
+  module a second one for its servo (PWM1, 50 Hz). A filling pump on a stepper would take the
+  filling Pi's second hardware channel.
 - **Step pulses by PWM**: a time-based position (the line's specs today) counts the time the PWM is
   on at the spec's speed. A step rate of 1 to 2 kHz and the 1 ms it takes to switch give a position to
   a few steps; how many millimetres that is depends on the driver's microstepping and the screw: on
   the filling axis 160 pulses per mm (4 microsteps, 5 mm screw), so a few hundredths of a millimetre.
-- **Counted steps** (since 15 Dec, `runtime/forte-patches/0010-pwmsysfs-step-budget-and-count.patch`):
+- **Counted steps** (since 15 Dec, `forte-runtime/forte-patches/0010-pwmsysfs-step-budget-and-count.patch`):
   the `PWMChip` also sets up `<channel>/budget` (a `QW`: the steps of a run, after which the channel
   stops by itself) and `<channel>/steps` (an `IW`: the steps sent, modulo 65536). A spec's
   `position.steps_per_unit` (with a `steps` input and a `budget` output) makes modgen keep the
@@ -176,7 +180,7 @@ is for that case and runs first when the module resets.
   per mm are measured with `deploy/jog.py`.
 - **Analog inputs**: none needed by these two modules (the weight is simulated). Later: an ADC
   with a Linux IIO driver (ADS1115, MCP3008) read by the same kind of module (`IW`).
-- **Wiring**: L298N logic inputs accept 3.3 V. The end switches are wired as on the ESP32
+- **Wiring**: the end switches are wired as on the ESP32
   (to GND, internal pull-up, pressed = TRUE; `bias: pull_up` in the spec). The pin of every IO
   point is in the module spec, next to the ESP32 pin it replaces.
 
