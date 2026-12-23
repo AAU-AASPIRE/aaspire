@@ -14,6 +14,6 @@ aseptic-line           # the lab's line: module specs, generated programs, examp
 aas-camel-dmp          # the data-mapping processor (the DMP)
 basyx-aas-web-ui       # the BaSyx web UI fork: skill editor, Configurator, AIMC and TimeSeries plugins
 state-store            # the state store (Oxigraph) and its vocabulary loader
-pddl-planner           # the production planner (FOND; execution-model: ENHSP, CP-SAT; Unified Planning)
+pddl-planner           # the production planner (ENHSP, through Unified Planning; the older FOND pipeline beside it)
 bt-controller          # the behaviour-tree controller
 station-simulator      # simulated PackML stations and packml_runtime
