@@ -23,8 +23,10 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | web UI | 3000 | The [apps](../interfaces/web-ui.md) |
 | DMP | 8085 | AAS Operations to OPC UA, values to the time series ([DMP](../integration/dmp.md)) |
 | InfluxDB | 8086 | The time series; its data kept in a volume |
+| State store (from `state-store`) | 7878 | A line's current symbolic state (Oxigraph, SPARQL), its vocabulary loaded at each start |
 | Mosquitto | 1883, 9001 | The AAS server's events (a shell or submodel created, changed, deleted) and the planar table's state; 9001 over WebSockets, for the web UI |
 | The skill service | 8090 | Registration and capability matching (`modreg serve`) |
+| The registration (on the lab's server only, `aas/server.yaml`) | | Finds the modules on the network, takes their places from the switch ports and keeps their AASs in step (`register.py`) |
 | Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
 | The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP; each module's stock from `aas/stock.yaml` |
 | The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, and the modules' stock refilled, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
@@ -44,7 +46,9 @@ The registration service and the agents may also run as processes beside the sta
 http://localhost:8081 --mqtt localhost:1883`). On the lab's own server one script pulls the repositories,
 builds, starts and checks every part (`deploy/lab_server.py deploy`; with `--agents` also the agents and the
 gateway, which bring every module they find to Execute: a Reset homes its axes, so only with the go of whoever
-is at the line). The secrets are in `deploy/aas/.env`;
+is at the line). Its commands that change something (`deploy`, `pull`, `down`) run only on the lab's server
+itself, unless `--here` is given: a pull resets each repository to what is pushed, and stops before it touches
+anything when one has changed files or commits that are not pushed. The secrets are in `deploy/aas/.env`;
 never commit them.
 
 ## An edge device as a module
