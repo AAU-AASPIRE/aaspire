@@ -51,19 +51,32 @@ change to the agents, run `python -m aaspire_mas.line.story --out story.json` (i
 
 ## The line, simulated
 
-*Production, Simulation* runs a line that is only on the page, as a discrete event simulation in the browser. Nothing
-there reaches the real line.
+*Production, Simulation* runs a line that is only on the page, in simulated time. Nothing there reaches the real line.
+
+Two engines run it, and the page says which one a result comes from:
+
+- **The real agents:** the code that runs the line ([aaspire-mas](../execution/agents.md)) with the planar controller's own
+  layout and planner, on a simulated table with simulated modules. The simulation service does this
+  (`python -m aaspire_mas.simulation --http 8097`), a batch of 12 vials in some 5 to 10 s of computing.
+- **The quick model:** a simplified model of the agents in the browser, thousandths of a second a run. It is shown until the
+  agents' runs arrive, and when the service is not there.
 
 | Part | Does |
 | --- | --- |
 | The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages |
 | *From the AASs* | Reads the line from the AAS server: its modules at their places, and its shuttles |
-| *Result*, *Compare* | Vials an hour, the time of the batch, what each module and shuttle waited for; lines side by side on the same random times |
-| *Find the best* | Tries many lines and keeps the best by the measure chosen |
-| Check on the agents | Runs the same line on the agents' own code, through the gateway (`POST /simulate/check`); refused while there are units on the line |
+| *Result* | From ten batches: vials an hour, the time of the batch, what each module and vial waited for, what the agents decided (plans made, bookings given up or missed), and vials given up or batches that got stuck, with the reason |
+| *Compare* | Lines side by side on the same random times, all on the same engine |
+| *Find the best* | Tries many lines on the quick model, then runs the best on the real agents and orders them by that; those that got stuck there are left out |
 
-The agents are simplified to their messages and the time these take. On the lines tried, the simulation was 3 to 4 %
-off the agents on average and 12 % at most, so a line it finds is checked on the agents before it is built.
+On the lab's line the agents' runs take 300 s for the batch that took 302 s on the real table on 22 December 2026 with
+the same step times. One number, 0.1 s added to each move, was fitted to that run, so it is not an independent test.
+Simulated time stands still while the agents compute; the time they think and the time messages take are drawn from
+what was measured. A central controller is in the quick model only, and simplified: it is not the behaviour-tree
+orchestrator.
+
+The browser finds the service on the AAS server's host at port 8097; `production.simulator` in its local storage sets
+another address.
 
 The models of the table, the modules and the robots are not in the public repository: put them in
 `aas-web-ui/public/line-parts/` before the build. Without them the page draws plain shapes.
