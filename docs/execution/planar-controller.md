@@ -11,7 +11,7 @@ Repository [planar-controller](https://github.com/AAU-AASPIRE/planar-controller)
   [![The table with its xbots on a grid of flyways, the controller and its modules over OPC UA, and its
   clients: the agents, the Configurator, any OPC UA client](../figures/planar-controller.png)](../figures/planar-controller.png)
   <figcaption>The controller moves every xbot as one plan and offers the table and each shuttle as a
-  module with occupation, PackML states and the skill MoveToPosition.</figcaption>
+  module with occupation, PackML states and skills.</figcaption>
 </figure>
 
 ## The modules
@@ -25,6 +25,7 @@ The table (`PlanarTable`) and one module per xbot (`PlanarShuttle<N>`), in the n
 | `Module/Reset`, `Start`, `Stop`, `Abort`, `Clear` `(Session)`; `State`, `ErrorID` | PackML: Stopped, Resetting, Idle, Execute, Stopping, Aborted |
 | `Skills/MoveToPosition/Start(Session, X, Y, Rz)`, `Stop`, `Abort`, `Reset` | shuttles only; millimetres and degrees |
 | `Skills/MoveToPosition/State`, `ErrorID`, `Parameters`, `Results` | the skill's state machine is ModLib's |
+| `Skills/Land/Start(Session)`, `Skills/Levitate/Start(Session, Z)` | shuttles only; Z in mm, at most 4 on the lab's S3 xbots |
 | `Equipment/Xbot/X`, `Y`, `Rz`, `XbotState` | a shuttle's live pose |
 | `Equipment/PMC/Connected`, `Columns`, `Rows`, `FlywaySize`, `Holes` | the table's layout as the PMC reports it |
 
@@ -33,6 +34,10 @@ id, the same states and the same `[Accepted, ErrorID]` answers. Every method ans
 accepted move ends when the xbot has arrived.
 The table's Reset connects to the PMC, takes mastership and levitates the xbots; its Stop and Abort
 reach every shuttle, so one Reset and one Start of the table bring everything up.
+
+Land sets a shuttle down on the table where it stands, so that what it carries rests on what stands under it
+there; Levitate lifts it again. Only a shuttle that stands still with no goal is landed or levitated, and a
+landed shuttle is given no goal until it is levitated.
 
 All xbots move as one plan, so they pass each other in narrow places, and requests for the same place
 are served in the order they came. In line mode, the shuttles follow a routing (lanes, turn spots, an
