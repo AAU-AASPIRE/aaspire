@@ -85,7 +85,7 @@ python -m modsync push cell/modules/filling.yaml --target pi             # creat
 the start-up chain, starts it once, verifies what runs and adds it to the Pi's boot file, so it is
 there after a restart too. The module may be in use meanwhile. It can also be done from the AAS:
 describe the skill in the skill editor, then `python -m modsync reconfigure http://localhost:8081
---shell FillingModuleAAS --host 172.20.100.181 --user admin` (the AAS server that holds it; `--user`
+--shell FillingModuleAAS --host <module host> --user admin` (the AAS server that holds it; `--user`
 adds the skill to the Pi's boot file; `--dry-run` first shows what would change).
 
 ### 2.2 By hand in the 4diac IDE
@@ -392,7 +392,7 @@ Pi), and PowerShell.
 
    ```powershell
    python -m modsync pull --spec cell/modules/filling.yaml --target pi
-   python -m modsync verify aas --host 172.20.100.181
+   python -m modsync verify aas --host <module host>
    ```
 
 The export can also be done by hand in the 4diac IDE (*File > Export > 4diac FORTE*, choosing the

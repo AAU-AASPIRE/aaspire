@@ -102,7 +102,7 @@ module runs, on OPC UA port 4840.
 ```python
 from iec61499_mgmt.protocol import Client, Command
 
-with Client("172.20.100.181", 61499) as forte:
+with Client("<module host>", 61499) as forte:
     fbs = forte.execute(Command(op="query_fbs", resource="RES")).fbs        # every block: Name, Type
     links = forte.execute(Command(op="query_connections", resource="RES")).connections
     src = "Filling_pi.Module.State"
@@ -129,12 +129,12 @@ with Client("172.20.100.181", 61499) as forte:
 **modsync** (module, spec and AAS in step):
 
 ```powershell
-python -m modsync pull --host 172.20.100.181            # which module runs there, drift from its spec, its AAS -> aas/
+python -m modsync pull --host <module host>            # which module runs there, drift from its spec, its AAS -> aas/
 python -m modsync push cell/modules/filling.yaml --target pi --dry-run   # what would change online
-python -m modsync verify aas --host 172.20.100.181      # is the module what its AAS describes? (no spec read)
+python -m modsync verify aas --host <module host>      # is the module what its AAS describes? (no spec read)
 python -m modsync reconfigure http://localhost:8081 --shell FillingModuleAAS --dry-run   # what the AAS wants changed
-python -m modsync reconfigure aas --host 172.20.100.181 --user admin   # apply online, verify, add to the boot file (SSH), record
-python -m modsync project --host 172.20.100.181         # the 4diac project of what runs -> projects/
+python -m modsync reconfigure aas --host <module host> --user admin   # apply online, verify, add to the boot file (SSH), record
+python -m modsync project --host <module host>         # the 4diac project of what runs -> projects/
 python -m modsync watch                                # pull whenever a module comes online or changes
 ```
 
@@ -192,7 +192,7 @@ GPIO chip, the PWM overlay, `fake-hwclock`). Then from this PC, with this PC's S
 python deploy/pi.py install --spec aseptic-line/cell/modules/stoppering.yaml --forte forte-runtime/bin/forte-aarch64   # new FORTE into ~/forte, container rebuilt
 python deploy/pi.py module --spec aseptic-line/cell/modules/stoppering.yaml   # the program as boot file, container restarted
 python deploy/pi.py status | log | stop | start --spec ...       # the container
-python -m modsync pull --host 172.20.100.155                      # check what runs
+python -m modsync pull --host <module host>                      # check what runs
 ```
 
 - `pi.py` takes the Pi's address and login from the spec's `pi` target (`--host`, `--user` override
@@ -252,7 +252,7 @@ changed only after asking the user.
 
 ```powershell
 python -m modreg profile filling --target pi                         # profiles/ (module and components)
-python -m modreg profile filling --target pi --host 172.20.100.181    # ... with what runs
+python -m modreg profile filling --target pi --host <module host>    # ... with what runs
 python -m modreg build profiles/FillingModuleAAS.json                # the AAS -> aas/
 python -m modreg check profiles/FillingModuleAAS.json --ontology ontologies/ARSO
 python -m modreg generate --ontology ontologies/ARSO                   # after an ontology change: templates and classes (commit both)
@@ -323,7 +323,7 @@ python cell/examples/example_line.py --out aas --publish http://localhost:8081  
 python cell/examples/example_line.py --out aas --publish http://localhost:8081 --target pi   # ... its modules as they run on their Pis
 cd aseptic-line; python cell/examples/describe.py --out ../aaspire/docs/reference/aas-examples.md   # that page from them
 python -m modreg serve --ontology ontologies/ARSO --basyx http://localhost:8081   # on :8090 on the host (docker stop lab-skill-service first)
-python -m modsync pull --host 172.20.100.181 --register http://localhost:8090    # a running module's AAS through it
+python -m modsync pull --host <module host> --register http://localhost:8090    # a running module's AAS through it
 python -m modreg serve ... --discover                                            # also find the modules on the network and register them
 curl http://localhost:8090/discovered                                            # what it found
 python -m modreg manifest filling --target pi --out manifest.json                # what a module serves for that
