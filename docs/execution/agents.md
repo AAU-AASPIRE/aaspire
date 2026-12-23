@@ -157,7 +157,8 @@ robot puts it in a bin. The unit's AAS says NOK and links to the inspection's im
 replacement. With no module to take it, the vial goes to the Outfeed as NOK. To see this happen, the inspection module
 has the skills `FailNext` and `FailEvery` (every nth vial, 0 for none). No agent chooses them; a person calls them
 over the module's OPC UA, or through the gateway while the agents hold the module (`POST /line/skill`). The result marks such a vial
-as forced. In simulation, `--reject-every N` does the same.
+as forced. The lab's inspection takes a real image and simulates the verdict: OK, unless one of these two skills made it NOK.
+In simulation, `--reject-every N` does the same.
 
 ```powershell
 python -m aaspire_mas.gateway --connect tcp/localhost:7447 --http 8096

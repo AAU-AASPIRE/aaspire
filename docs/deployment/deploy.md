@@ -104,10 +104,10 @@ itself, and the web UI shows each module's place and health from its service.
 ## The inspection module's camera
 
 The inspection module is a station like the others, with one container more on its Pi: the camera service (`pi.py camera`).
-It takes the image and judges it, and FORTE reads the verdict from it over Modbus on the Pi itself. The images go over HTTP
+It takes the image and gives the verdict, simulated in the lab, which FORTE reads over Modbus on the Pi itself. The images go over HTTP
 to the image store in the lab's stack (SeaweedFS, an S3 store: `image-store` in `deploy/aas/compose.yaml`), never through OPC UA. If the store does not
 answer, the line goes on and the images are sent later. Anyone in the lab network opens an image by its address, which the
-vial's own AAS holds; only the camera's key can write.
+vial's own AAS holds; only the camera's key can write. The images of vials that passed are deleted after two days; those of vials that did not pass stay.
 
 ## Modules run in Python: the robots
 
