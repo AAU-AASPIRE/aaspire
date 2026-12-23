@@ -19,6 +19,20 @@ other controller that offers the same interface over OPC UA.
   a figure to see it at full size.</figcaption>
 </figure>
 
+## What it runs
+
+AASPIRE is built and tried on a small line that fills medicine containers. Shuttles float over a table and
+carry one container each; black modules stand round the table and each does one thing to it; robots load and
+unload.
+
+<figure markdown="span">
+  [![The line in the lab: the planar table with its shuttles, the filling, capping and two stoppering modules round it, a loading and an unloading robot](figures/line.svg)](figures/line.svg)
+  <figcaption>The line in the lab, at its real places. The vials are drawn larger than they are.</figcaption>
+</figure>
+
+[The example line](lines/aseptic-line.md#the-example-line) shows what stands around it, and
+[its modules](reference/modules.md) what they are made of.
+
 ## The pillars
 
 | Pillar | What you do with it | Parts |

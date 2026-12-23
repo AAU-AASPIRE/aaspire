@@ -18,16 +18,20 @@ AASPIRE is a set of repositories in the GitHub organization
 | Integration | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modreg | Builds, checks, derives and publishes the AASs; the registration service | [Registration service](../integration/registration.md) |
 | Integration | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modlink | Runs a module's skills over OPC UA from its AAS | [modlink](../integration/modlink.md) |
 | Integration | [aas-camel-dmp](https://github.com/AAU-AASPIRE/aas-camel-dmp) | The data-mapping processor | [DMP](../integration/dmp.md) |
+| Integration | [state-store](https://github.com/AAU-AASPIRE/state-store) | A line's current symbolic state (Oxigraph, SPARQL), with the lab vocabulary | |
 | Reconfiguration | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modsync | Keeps a running IEC 61499 program in step with its AAS | [modsync](../reconfiguration/modsync.md) |
 | Reconfiguration | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): ModLib, modgen | The IEC 61499 library for skill-based modules, and its generator | [Skill library](../reconfiguration/skill-lib.md) |
 | Reconfiguration | [iec61499-mgmt-py](https://github.com/AAU-AASPIRE/iec61499-mgmt-py) | The client of FORTE's management protocol | [Management library](../reconfiguration/mgmt.md) |
 | Reconfiguration | [forte-runtime](https://github.com/AAU-AASPIRE/forte-runtime) | FORTE built for the PC and for edge devices, its patches, the device installer | [FORTE runtime](../reconfiguration/runtime.md) |
 | Execution | [aaspire-mas](https://github.com/AAU-AASPIRE/aaspire-mas) | The multi-agent orchestrator and its runtime (package `aaspire_mas`) | [Line agents](../execution/agents.md) |
+| Planning | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) | The production planner of the centralized orchestrator, on a fork of Unified Planning | [Planning](../planning/index.md) |
+| Execution | [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) | The behaviour-tree controller that runs a process's tree | [Execution](../execution/index.md) |
+| Execution | [station-simulator](https://github.com/AAU-AASPIRE/station-simulator) | Simulated PackML stations (MQTT, OPC UA) | |
 | Execution | [planar-controller](https://github.com/AAU-AASPIRE/planar-controller) | A planar motor table offered as modules | [Planar controller](../execution/planar-controller.md) |
-| Execution | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modpy | A module written in Python, for controllers that do not run IEC 61499 (robots) | |
-| Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) | The BaSyx web UI with AASPIRE's apps: the Planner, the Skill Editor, the Configurator | [Web UI](../interfaces/web-ui.md) |
+| Execution | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modpy | A module run in Python, for controllers that do not run IEC 61499: the KUKA robots over the C3 Bridge | [Deployment](../deployment/deploy.md) |
+| Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) | The BaSyx web UI with AASPIRE's apps: the Planner, the Skill Editor, the Configurator, Production (the line live, its health) | [Web UI](../interfaces/web-ui.md) |
 | Interfaces | [iec61499-opcua-hmi](https://github.com/AAU-AASPIRE/iec61499-opcua-hmi) | An HMI for any module, built from its AAS, with a module simulator | |
-| Deployment | [deploy](https://github.com/AAU-AASPIRE/deploy) | The server stack, the edge device tooling, bench tools | [Deployment](../deployment/deploy.md) |
+| Deployment | [deploy](https://github.com/AAU-AASPIRE/deploy) | The server stack, the edge device tooling, each module's service and its registration from the switch, bench tools | [Deployment](../deployment/deploy.md) |
 | Lines | [aseptic-line](https://github.com/AAU-AASPIRE/aseptic-line) | An example line: specs, generated programs, AASs, simulators, evaluation | [A line's repository](../lines/aseptic-line.md) |
 | Main | [aaspire](https://github.com/AAU-AASPIRE/aaspire) | This site, the repositories' map, the workspace scripts | [This site](../how-to/this-site.md) |
 

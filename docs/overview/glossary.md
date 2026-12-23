@@ -23,7 +23,7 @@ lists what the same thing is often called elsewhere, in papers, standards and co
 | **skill** | How a capability is invoked: commands (Start, Stop, Abort, Reset) with parameters and results, and a state | service |
 | **skill primitive** | A skill of a component: one equipment command until a sensor condition or a time. A block type in the program (`SK_<Skill>`) | primitive, building block |
 | **composite skill** | A skill made of other skills: a flow of primitives. In the program a subapplication of library and primitive instances | module level skill |
-| **resource commands** | Occupy, Release, Reset, Start, Stop, Abort, Clear: the module's own commands, skills of the kind ModuleControl | module skills |
+| **resource commands** | Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode: the module's own commands, skills of the kind ModuleControl | module skills |
 | **Built, Described** | Whether the running program carries a composite skill out (`Deployment` in the Skills submodel), or only its AAS describes it | deployed, planned |
 | **occupation** | Who may command a module now: a session that occupies it, until it releases it | lock, reservation |
 
@@ -56,6 +56,7 @@ lists what the same thing is often called elsewhere, in papers, standards and co
 | **management protocol** | FORTE's port 61499: create, connect, write, read, start, query. How programs are deployed and changed online |
 | **boot file** | The commands FORTE runs at start (`forte.fboot`): a module's program as deployed |
 | **PackML** | The ISA-TR88.00.02 state machine a module follows: Stopped, Resetting, Idle, Execute, Stopping, Aborted, ... |
+| **unit mode** | PackML's mode of a module and of the line: Production (the orchestrator runs it), Maintenance or Manual (the operators': cleaning, refilling, reconfiguring, a product change). The same state machine in each; changed only while Stopped (the line: Stopped or Aborted) |
 
 ## Services
 

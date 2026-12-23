@@ -2,7 +2,7 @@
 
 For whoever maintains [../filling-program.md](../filling-program.md), not for its readers. The
 guide is for students who make function blocks by hand in the 4diac IDE (with the FORTE kit,
-[../../runtime/kit/README.md](https://github.com/AAU-AASPIRE/forte-runtime/blob/main/kit/README.md)); it says nothing about the generator.
+[forte-runtime/kit/README.md](https://github.com/AAU-AASPIRE/forte-runtime/blob/main/kit/README.md)); it says nothing about the generator.
 This note is left out of the students' zip.
 
 ## Where the program comes from
@@ -18,10 +18,12 @@ or primitive into the lab's program, write it into the spec, generate, and compa
 ## Drawing the pictures again
 
 The pictures are drawn from the program's files, so they go out of date when the program is
-regenerated or its layout is changed in the IDE. From the repository's root:
+regenerated or its layout is changed in the IDE. From the aaspire repository's root, with
+`aseptic-line` and `aaspire-tools` beside it (`student_zip.py` still looks for the files where they were
+before the guide moved here: set its paths first):
 
 ```powershell
-python docs/filling-program/draw_blocks.py
+python docs/reference/filling-program/draw_blocks.py
 ```
 
 draws every `type-`, `inside-`, `ecc-` (the state machine of a basic type, as the IDE lays it out)
@@ -30,8 +32,8 @@ and `app-` picture of the filling module again, `legend.svg`, and the map of the
 copied with a prefix:
 
 ```powershell
-python docs/filling-program/draw_blocks.py --project cell/control/StopperingModule --app Stoppering_pi --out <folder>
-python docs/filling-program/draw_blocks.py --project cell/control/CappingModule --app Capping_pi --out <folder>
+python docs/reference/filling-program/draw_blocks.py --project cell/control/StopperingModule --app Stoppering_pi --out <folder>
+python docs/reference/filling-program/draw_blocks.py --project cell/control/CappingModule --app Capping_pi --out <folder>
 ```
 
 `stoppering-` from the first (`app-Stoppering_pi`, `type-EQ_Piston`, `inside-EQ_Piston`,
@@ -80,20 +82,20 @@ a new generation of this example.
 by hand:
 
 ```powershell
-python docs/filling-program/make_templates.py
+python docs/reference/filling-program/make_templates.py
 ```
 
 It adds a neutral piece of equipment `Template` and two primitives on it (`TemplateUntil`,
 `TemplateTimed`) to a copy of each module's spec, generates them into a scratch folder with `modgen`,
 and marks every pin, block, algorithm line and size that is the student's own with *YOUR OWN*. Run
 it again after a change to the generator's equipment or primitive types, and check the result: copy
-each set into a copy of its project and run `runtime/check-project.ps1 -ProjectDir <copy>` (0 errors
+each set into a copy of its project and run `forte-runtime/check-project.ps1 -ProjectDir <copy>` (0 errors
 and warnings when this was written, 5 Nov 2026).
 
 ## The PDF
 
 ```powershell
-python docs/filling-program/make_pdf.py docs/filling-program.md <file>.pdf
+python docs/reference/filling-program/make_pdf.py docs/reference/filling-program.md <file>.pdf
 ```
 
 pandoc (3.2 here) makes one HTML page with the pictures in it and the look of `pdf.css`; Chrome (else
@@ -107,11 +109,11 @@ them again, and then the version with screenshots
 ([../filling-program-screenshots.md](../filling-program-screenshots.md)):
 
 ```powershell
-python docs/filling-program/toc.py
-python docs/filling-program/with_screenshots.py
+python docs/reference/filling-program/toc.py
+python docs/reference/filling-program/with_screenshots.py
 ```
 
-The screenshots in `docs/figures/4diac_figs` are taken by hand in the IDE. After the program
+The screenshots in `docs/reference/figures/4diac_figs` are taken by hand in the IDE. After the program
 changes, take them again under the same names (`with_screenshots.py` lists which are not used
 because they are out of date).
 
@@ -126,8 +128,8 @@ The zip for students holds:
 Make the kit first, then the zip:
 
 ```powershell
-runtime/make-kit.ps1
-python docs/filling-program/student_zip.py filling-program-for-students.zip
+forte-runtime/make-kit.ps1
+python docs/reference/filling-program/student_zip.py filling-program-for-students.zip
 ```
 
 `make-kit.ps1` takes the lab's exports from the last `build-modules.ps1` and the projects from the

@@ -24,12 +24,12 @@ above the table is modelled (no building, no hall, no IDTA 02045).
 ```
 PlanarTable   TableBase                                   the root
                  Flyway_<c>_<r>       relative to TableBase
-FillingModule ModuleBase           relative to TableBase (where the module stands)
+FillingModule    ModuleBase           relative to TableBase (where the module stands, turned with it)
                  LinearAxisMount      relative to ModuleBase (fixed: Z along the stroke)
                  LinearAxis           relative to LinearAxisMount; Z follows LinearAxis_ActualPosition
-                 Transfer, Fill       relative to ModuleBase
-PlanarShuttle1 Xbot                relative to TableBase; X, Y, Yaw follow Xbot_X, Xbot_Y, Xbot_Rz
-FillingLine   Infeed, Outfeed      relative to TableBase
+                 Fill                 relative to ModuleBase (a translation)
+PlanarShuttle1    Xbot                relative to TableBase; X, Y, Yaw follow Xbot_X, Xbot_Y, Xbot_Rz
+FillingLine      Infeed, Outfeed      relative to TableBase
 ```
 
 - **Values:** X, Y, Z in mm and Roll, Pitch, Yaw in degrees, about the parent's fixed X, then Y, then
@@ -53,15 +53,29 @@ FillingLine   Infeed, Outfeed      relative to TableBase
 
 ```python
 from modreg.frames import place, relative, where
-where(envs, "FillingModule", "Transfer")                             # in the root's frame
-relative(envs, ("PlanarTable", "TableBase"), ("FillingModule", "Transfer"))
-place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=240.0, y=720.0, rz=180.0))
+where(envs, "FillingModule", "Fill")                                 # in the root's frame
+relative(envs, ("PlanarTable", "TableBase"), ("FillingModule", "Fill"))
+place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=-240.0, y=240.0, rz=0.0))   # west of flyway 1
 ```
 
 `chain` gives the coordinates up to the root and refuses a circle. A module described from its spec
 alone is not placed: its base is the root of its own small tree until `place` puts it on the table.
-A module's base has its origin at the middle of its front, at the table's height, Y out of the front,
-Z up.
+**A module's base turns with it, and its points are translations from it (since 15 Dec 2026).** A module's
+base is its back right corner, seen from the module towards the table, at the table's height: X towards the
+table, Y to the module's left, Z up. Its points have the same orientation as the base (Roll, Pitch, Yaw 0
+relative to it), so they are plain offsets, and a module's spec gives them as they are in its AAS. Where
+the module stands moves and turns only the base: on the west side its yaw is 0, north −90, east 180,
+south 90 (the front's heading plus 90). Moving a module to another port rewrites its base and nothing
+else (`register.py --aas`). A module one flyway (240 mm) deep and wide has the middle of its front at
+X 240, Y 120, and a filling module's fill point at X 300, Y 120, 60 mm past its front. Before, the base
+was the middle of the module's front (until 15 Dec); for part of 15 Dec it had the table's axes, with the
+points turned for each side.
+
+A robot module's base is its robot's base (KUKA's `$ROBROOT`, the middle of its plate), fixed where the
+robot is bolted whatever switch port its host is on (deploy's `places.yaml`, `fixed`). The lab's KUKAs stand
+turned 90° from the table's axes, their plates square to the table's slots and X towards the table, so a
+robot module's place or pick point is given in that turned base: Loading's `Place` at X 245, Y −245 from
+KUKA1 at (−125, −125) is (120, 120) on the table.
 
 ## 2. Points
 
@@ -69,18 +83,21 @@ A point of interest is a coordinate of a module with one of these meanings:
 
 | Meaning | Where | Used by |
 | --- | --- | --- |
-| `lab:TransferPoint` | Where a shuttle stands for the module to work on what it carries (the vial under the needle) | The product agent: the shuttle's `MoveToPosition` target |
-| `lab:ProcessingPoint` | Where the process acts (the needle tip at the fill position) | Checks, figures |
-| `lab:PickPoint`, `lab:PlacePoint` | Where a robot picks or places | The loading and unloading robots |
+| `lab:ProcessingPoint` | Where the module works on the product (the needle tip at the fill position) | The product agent: a shuttle stands under it (`MoveToPosition` to its X, Y) |
+| `lab:PickPoint`, `lab:PlacePoint` | Where a robot picks or places | The loading and unloading robots, the same way |
 
-A module spec's `points` (filling: `Transfer`, `Fill`; stoppering: `Transfer`, `Press`) become such
-coordinates, and an item's `location` its mount. With the placeholder layout (`example_line.LAYOUT`),
-the transfer points are the simulated table's stations, Filling (240, 660, 0) and Stoppering (600,
-660, 90), and the needle at 40 mm is at the fill point (`test_modreg_frames.py`).
+A module has one point (since 15 Dec 2026): filling `Fill`, stoppering `Press`, capping `Crimp`,
+inspection `Inspect`, the robots' modules `Place` and `Pick`. Until then each also had a `lab:TransferPoint`, where the shuttle
+stood, with its turn; the shuttle's place is now under the point, and how it is turned there is the
+planner's and the planar table's. AASs from before still name a TransferPoint, which the agents read
+when there is no other point. A spec's `points` become such coordinates, and an item's `location` its
+mount. With the placeholder layout (`example_line.LAYOUT`) the points are over the simulated table's
+stations, Filling (240, 660) and Stoppering (600, 660), and the needle at 40 mm is at the fill point
+(`test_modreg_frames.py`).
 
 **The stations from the AAS (H5).** The line has points of its own where its loading and unloading
-robots place and pick (Infeed, a PlacePoint; Outfeed, a PickPoint), and the capping module a
-transfer point. `example_line.stations` gives all five in the table's frame; they are the scenario's
+robots place and pick (Infeed, a PlacePoint; Outfeed, a PickPoint), and the capping module its
+crimp point. `example_line.stations` gives all five in the table's frame; they are the scenario's
 stations, and the scenario runs to them when it is handed them (`run_line(places=...)`).
 
 ## 3. The planar table as a module

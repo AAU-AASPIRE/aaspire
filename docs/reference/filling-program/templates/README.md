@@ -83,9 +83,9 @@ After that, take the *YOUR OWN* off the comments, and say there what the thing i
    check the project (section 11.2 of the guide). A block of yours that still has a template's type
    is now an error, so the check finds it.
 
-A primitive on equipment that is already there (the piston, the crimper, the axis) needs only the
+A primitive on equipment that is already there (the arm, the crimper, the axis) needs only the
 `SC_` and `SK_` templates. In `SK_`, *Change Type* of `Port` to that equipment's `EP_` (e.g.
-`EP_Piston`), and connect its outputs to your contract's inputs.
+`EP_Arm`), and connect its outputs to your contract's inputs.
 
 The templates pass the 4diac IDE's check of the project with no errors or warnings, and FORTE builds
 with them through the kit (`build-project.ps1`).

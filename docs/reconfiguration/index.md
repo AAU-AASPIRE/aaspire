@@ -5,6 +5,11 @@ reconfiguration is a change to that AAS, which the tools then carry into the run
 program, online where the rules allow it. Who made the change (an engineer in the Skill Editor, a
 planner, an agent) does not matter to the tools: you change the AAS, they change the program.
 
+<figure markdown="span">
+  [![A module in four layers: the machine; its equipment and primitives and its module and skills in IEC 61499; its AAS](../figures/layers.svg)](../figures/layers.svg)
+  <figcaption>What a module is, from its motor to its AAS, with the filling module as the example.</figcaption>
+</figure>
+
 ## The module rules: the contract
 
 The tools rely on rules, not on the generator: a program that follows them can be verified, operated

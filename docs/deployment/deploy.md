@@ -13,17 +13,28 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
   device runs FORTE in a container and serves its module's profiles; the registration service finds it.</figcaption>
 </figure>
 
+<figure markdown="span">
+  [![The server, a browser, the switch, four modules, the planar table and a robot, joined by cables](../figures/network.svg)](../figures/network.svg)
+  <figcaption>Where everything runs in the lab: one server, one switch, a small computer in every module.</figcaption>
+</figure>
+
 ## The server stack
 
 | Container | Port | Does |
 | --- | --- | --- |
-| AAS environment (BaSyx) | 8081 | The shells and submodels; in memory, so the AASs are published again after a restart |
+| MongoDB | | Where BaSyx keeps the shells and submodels, in a volume, so they outlast a restart |
+| AAS environment (BaSyx) | 8081 | The shells and submodels |
 | AAS and submodel registries, discovery (BaSyx) | | Where each AAS and submodel is |
 | web UI | 3000 | The [apps](../interfaces/web-ui.md) |
 | DMP | 8085 | AAS Operations to OPC UA, values to the time series ([DMP](../integration/dmp.md)) |
 | InfluxDB | 8086 | The time series; its data kept in a volume |
-| Mosquitto | 1883 | The AAS server's events (a shell or submodel created, changed, deleted) |
-| The agents (with `--agents`) | 7447, 8095 | Zenoh for the [agents](../execution/agents.md) in other processes; orders over HTTP |
+| State store (from `state-store`) | 7878 | A line's current symbolic state (Oxigraph, SPARQL), its vocabulary loaded at each start |
+| Mosquitto | 1883, 9001 | The AAS server's events (a shell or submodel created, changed, deleted) and the planar table's state; 9001 over WebSockets, for the web UI |
+| The skill service | 8090 | Registration and capability matching (`modreg serve`) |
+| The registration (on the lab's server only, `aas/server.yaml`) | | Finds the modules on the network, takes their places from the switch ports and keeps their AASs in step (`register.py`) |
+| Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
+| The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP; each module's stock from `aas/stock.yaml` |
+| The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, and the modules' stock refilled, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
 
 From the workspace folder:
 
@@ -35,9 +46,14 @@ python deploy/aas.py logs dmp
 python deploy/aas.py down
 ```
 
-Beside the stack, run as processes: the registration service (`python -m modreg serve --ontology
-ontologies/ARSO --basyx http://localhost:8081 --discover`, port 8090) and the agents (`python -m
-aaspire_mas --aas http://localhost:8081 --mqtt localhost:1883`). The secrets are in `deploy/aas/.env`;
+The registration service and the agents may also run as processes beside the stack (`python -m modreg serve
+--ontology ontologies/ARSO --basyx http://localhost:8081 --discover`, `python -m aaspire_mas --aas
+http://localhost:8081 --mqtt localhost:1883`). On the lab's own server one script pulls the repositories,
+builds, starts and checks every part (`deploy/lab_server.py deploy`; with `--agents` also the agents and the
+gateway, which bring every module they find to Execute: a Reset homes its axes, so only with the go of whoever
+is at the line). Its commands that change something (`deploy`, `pull`, `down`) run only on the lab's server
+itself, unless `--here` is given: a pull resets each repository to what is pushed, and stops before it touches
+anything when one has changed files or commits that are not pushed. The secrets are in `deploy/aas/.env`;
 never commit them.
 
 ## An edge device as a module
@@ -74,3 +90,22 @@ python deploy/pi.py log --spec <module-spec.yaml>
 
 On a Raspberry Pi 5 the PWM channels are numbered differently (GPIO18 is channel 2); set `board: pi5`
 in the spec's target. Step by step: [deploy a module to an edge device](../how-to/raspberry-pi.md).
+
+## A module's service and its place
+
+Each module's device also runs a small HTTP service of its own on port 8000 (`deploy/module_service`,
+`pi.py service`): `GET /` (which module, the device's MAC), `/aas` (its AASs' profiles), `/position` (where
+it stands, also `PUT`) and `/health` (its containers, its program, the module's state, the device). The
+registration (`deploy/register.py`) finds the services, reads from the network switch which port each device
+is plugged into, and writes the place that port stands for (`deploy/places.yaml`) to the module and to its
+AAS, as its base frame relative to the planar table. So a module moved to another port is placed again by
+itself, and the web UI shows each module's place and health from its service.
+
+## Modules run in Python: the robots
+
+A module whose skills are a device's own programs, such as a robot's jobs, runs in Python instead of FORTE
+([modpy](https://github.com/AAU-AASPIRE/aaspire-tools)), with the same OPC UA interface. The lab's three
+KUKA robot modules (Loading, Unloading, Scrapping) run in one container on the lab's server
+(`deploy/modpy/robots.compose.yaml`): one OPC UA server on port 4840, one manifest on 8088, and the module
+service for the three on 8000, each module at `/modules/<Module>/`. A robot module stands where its robot is
+bolted, whatever port its host is on: its place is fixed in `places.yaml` (`fixed`).

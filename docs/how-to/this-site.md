@@ -45,7 +45,19 @@ generic modules, skills and capabilities (`MyModule`, `SkillA`, `CapabilityX`), 
 | grey dashed | a reference, part of |
 | salmon, dashed | new, planned, or described but not built |
 
-To change a figure, change its function in `build_figures.py`, draw its page again and export the PNGs:
+**The illustrations** (the modules, the shuttle, the line, the shopfloor) are SVGs drawn by a script too, in
+`AASPIRE-material/figures/iso`: `iso.py` (an isometric drawing kit: solids in millimetres, sorted from back to
+front), `parts.py` (the things: modules and their parts, shuttle, table, robot, products, the machines around the
+line) and `figures.py` (the figures). A thing drawn once is used in every figure, so a changed module is changed
+everywhere. Say in the caption what is drawn larger than it is, and what is not built.
+
+```powershell
+cd AASPIRE-material/figures/iso
+python figures.py <workspace>/aaspire/docs/figures line modules     # these two; every figure without a name
+python look.py line                                                 # a PNG in out/ to look at
+```
+
+To change a diagram, change its function in `build_figures.py`, draw its page again and export the PNGs:
 
 ```powershell
 cd AASPIRE-material/figures/aaspire-site

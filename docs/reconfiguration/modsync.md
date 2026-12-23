@@ -13,6 +13,11 @@ package of [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools).
   module runs.</figcaption>
 </figure>
 
+<figure markdown="span">
+  [![The AAS describes a new skill; modsync compares it with the program; only the new blocks are sent to the running module](../figures/change-skill.svg)](../figures/change-skill.svg)
+  <figcaption>The same in short: a skill that only the AAS has is built in the running module.</figcaption>
+</figure>
+
 ## The six steps
 
 1. **Read** what runs: one snapshot over the management protocol (every instance with its type,

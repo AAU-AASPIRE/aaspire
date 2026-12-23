@@ -159,7 +159,7 @@ their hardware in [modules.md](modules.md).
 ## 1. The whole program in one picture
 
 The program runs in FORTE (the IEC 61499 runtime) on the filling module's Raspberry Pi 5
-(192.168.0.203). FORTE also runs an OPC UA server, `opc.tcp://192.168.0.203:4840`; everything of
+(`<filling Pi>` below stands for its address). FORTE also runs an OPC UA server, `opc.tcp://<filling Pi>:4840`; everything of
 the module is below `/Objects/Filling` there.
 
 ```
@@ -267,6 +267,8 @@ Start waits, the module serves everything else: its `State` shows the run, and `
 | `Occupation/OccupiedBy` | variable | `Occupation.PubOwnerUa` | The occupant's session (the unit's uuid), empty when free |
 | `Module/Reset`, `Start`, `Stop`, `Abort`, `Clear` (Session) | methods | `Module.Reset` ... `Module.Clear` | Change the PackML state (only the owner, only where PackML allows it) |
 | `Module/State` | variable | `Module.PubUa` | The PackML state |
+| `Module/SetMode(Session, Mode)` | method | `Module.SetMode` | Change the unit mode (only the owner, only while Stopped) |
+| `Module/Mode` | variable | `Module.PubModeUa` | The PackML unit mode |
 | `Skills/Dispensing/Start(Session, Volume)` | method | `Dispensing.UaStart` | Start Dispensing with this volume (mL) |
 | `Skills/Dispensing/Stop`, `Abort`, `Reset` (Session) | methods | `Dispensing.Control` (its `UaStop`, `UaAbort`, `UaReset`) | Stop, abort or reset Dispensing |
 | `Skills/Dispensing/State`, `ErrorID` | variables | `Dispensing.Control` (its `PubState`) | Where Dispensing is, why it last failed |
@@ -282,6 +284,10 @@ Start waits, the module serves everything else: its `State` shows the run, and `
 **PackML states of the module** (`Module/State`): 1 Clearing, 2 Stopped, 3 Starting, 4 Idle,
 6 Execute, 7 Stopping, 8 Aborting, 9 Aborted, 15 Resetting.
 
+**Unit modes of the module** (`Module/Mode`): 1 Production (at start), 2 Maintenance, 3 Manual.
+In Maintenance and Manual the same state machine runs; a skill says in which modes a client may start
+it (all, unless its spec names some).
+
 **States of a skill** (`.../State`): 0 Idle, 1 Running, 2 Stopping, 3 Succeeded, 4 Failed,
 5 Aborted. A skill that succeeded returns to Idle by itself after 1.5 s; a failed one stays Failed
 until it is started again; an aborted one needs Reset.
@@ -291,7 +297,8 @@ until it is started again; an aborted one needs Reset.
 (something it needs stopped holding while it ran), 3 Timeout, 4 NotReady (the module is not in
 Execute), 5 NotPermitted (the caller does not hold the occupation), 6 Busy (the skill runs, or its
 equipment is held by another skill), 7 Interrupted (it was stopped), 8 OutOfRange (a parameter
-outside its limits).
+outside its limits, or a unit mode there is not), 9 WrongMode (the skill is not started by a client in
+the module's unit mode).
 
 ## 4. Following a call through the blocks
 
@@ -1569,8 +1576,15 @@ into one `FAILED` (section 7.8).
 
 ## 9. The stoppering and capping modules
 
-The stoppering module (the project `cell/control/StopperingModule`, its Pi 5 at 192.168.0.134) and
-the capping module (`cell/control/CappingModule`, its Pi at 192.168.0.243) are built in
+!!! note "The stoppering module has changed since"
+    The pictures and steps of sections 9 and 10 are of the stoppering module as it was until 17 December 2026: it
+    pressed the stopper in with a **piston** (`EQ_Piston`, `EC_Piston` ...). Today a servo arm loads the stopper and
+    the axis presses it in (`EQ_Arm`, `EC_Arm` ...; [the module today](modules.md#stoppering-module-stoppering-pi)).
+    How you make new equipment and a new primitive is the same. To follow section 10 word for word, take the project
+    from [the commit before the change](https://github.com/AAU-AASPIRE/aseptic-line/tree/53bb575/cell/control/StopperingModule).
+
+The stoppering module (the project `cell/control/StopperingModule`, on a Pi 5 of its own) and
+the capping module (`cell/control/CappingModule`, on its own Pi) are built in
 the same way as the filling module. Everything in section 7 is the same, block for block. Their own
 types, what section 8 describes for the filling module, are in their own packages, `stoppering::`
 and `capping::`: some are like the filling ones, others are new.
@@ -2273,7 +2287,7 @@ every other primitive, or every other primitive of the same equipment.
 FORTE is a compiled program, and it can only create blocks of the types it was built with (section
 6.1: the cookie cutters are built in). So your new types need a FORTE built with them. The lab's
 **FORTE kit** does that: your teacher gives you `forte-kit.zip`, and its README
-([runtime/kit/README.md](https://github.com/AAU-AASPIRE/forte-runtime/blob/main/kit/README.md)) is the guide to it. Every command below is run
+([forte-runtime/kit/README.md](https://github.com/AAU-AASPIRE/forte-runtime/blob/main/kit/README.md)) is the guide to it. Every command below is run
 in PowerShell, in `C:\forte-kit`.
 
 ```
@@ -2356,19 +2370,19 @@ calls through the blocks.
 skill moves the head and the piston.
 
 1. In the IDE: the device `FORTE_PI` has the Pi's address in `MGR_ID` (the stoppering Pi
-   `"192.168.0.134:61499"`, the capping Pi `"192.168.0.243:61499"`), and `Stoppering_pi` is
+   `"<stoppering Pi>:61499"`, the capping Pi `"<capping Pi>:61499"`), and `Stoppering_pi` is
    mapped to it. Save.
 2. In PowerShell:
 
    ```powershell
-   .\deploy-pi.ps1 -Pi <login>@192.168.0.134 -Project C:\path\to\StopperingModule
+   .\deploy-pi.ps1 -Pi <login>@<stoppering Pi> -Project C:\path\to\StopperingModule
    ```
 
    It makes the Pi's program from `Stoppering_pi`, builds FORTE for the Pi with your types, and
    restarts FORTE on the Pi with both. It asks before it restarts FORTE.
 
 After this the module is Stopped and free: occupy, reset and start it as on the PC, at
-`opc.tcp://192.168.0.134:4840`. When only the application changed (section 11.3), *Deploy* from the
+`opc.tcp://<stoppering Pi>:4840`. When only the application changed (section 11.3), *Deploy* from the
 IDE, or `.\deploy-pi.ps1 ... -SkipBuild` to make it the program the Pi starts with. What went wrong,
 and what to do, is in the kit's README (section 6 there).
 

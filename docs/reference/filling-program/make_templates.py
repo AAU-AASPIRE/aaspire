@@ -1,6 +1,6 @@
 """Make the templates students start a new piece of equipment and a new primitive from.
 
-    python docs/filling-program/make_templates.py      (from the repository's root)
+    python docs/reference/filling-program/make_templates.py      (from aaspire's root)
 
 For each module students work on, modgen generates, from a copy of the module's spec, a neutral piece
 of equipment `Template` (one input `MyInput`, one output `MyOutput`, the commands `Stop` and
@@ -20,11 +20,11 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]          # the folder the repositories are side by side in
 sys.path.insert(0, str(ROOT / "aaspire-tools"))
 import modgen  # noqa: E402
 
-OUT = ROOT / "docs/filling-program/templates"
+OUT = Path(__file__).resolve().parent / "templates"
 MODULES = {"StopperingModule": "stoppering", "CappingModule": "capping"}
 
 EQUIPMENT = {
@@ -154,13 +154,13 @@ def main() -> None:
             shutil.rmtree(OUT / project)
         with tempfile.TemporaryDirectory() as scratch:
             scratch = Path(scratch)
-            spec = yaml.safe_load((ROOT / f"cell/modules/{module}.yaml").read_text(encoding="utf-8"))
+            spec = yaml.safe_load((ROOT / f"aseptic-line/cell/modules/{module}.yaml").read_text(encoding="utf-8"))
             spec["equipment"]["Template"] = EQUIPMENT
             spec["skills"].update(SKILLS)
             (scratch / "spec.yaml").write_text(yaml.safe_dump(spec, sort_keys=False), encoding="utf-8")
             modgen.generate(modgen.load(scratch / "spec.yaml"), root=scratch, manifest=scratch / "types-manifest.json")
             made = scratch / "Type Library"
-            have = ROOT / "cell/control" / project / "Type Library"
+            have = ROOT / "aseptic-line/cell/control" / project / "Type Library"
             for path in sorted(made.rglob("*.fbt")):
                 rel = path.relative_to(made)
                 generic = rel.parts[0] == "Generic" and not (have / rel).exists()

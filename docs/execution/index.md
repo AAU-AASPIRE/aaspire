@@ -7,15 +7,21 @@ change your mind later.
 
 | Orchestrator | How it decides | In AASPIRE |
 | --- | --- | --- |
-| **Centralized** | A planner makes a policy for the order (PDDL, from the AASs); a behaviour tree runs it | bring your own planner and behaviour tree; they read the same AASs |
+| **Centralized** | A planner makes a policy for the order (PDDL, from the AASs); a behaviour tree runs it | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) and [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) (`main`: FOND; branch `execution-model`: ENHSP for the plan, CP-SAT for the schedule), or your own |
 | **Multi-agent** | A product agent per unit asks for one step at a time; the resources' agents bid; the product agent chooses | [line agents](agents.md) (`aaspire_mas`) |
+
+<figure markdown="span">
+  [![A vial's agent asks who can stopper it; the two stoppering modules answer with their times, capping cannot; the transport agent brings the vial to the one that is done first](../figures/agents-talk.svg)](../figures/agents-talk.svg)
+  <figcaption>Multi-agent, in one picture: the vial's agent asks, the modules' agents answer with when they would be done, and the
+  transport agent brings it to the one it chose.</figcaption>
+</figure>
 
 ## What every orchestrator shares
 
 | Shared | What it is |
 | --- | --- |
 | The models | The resource, product and process AASs: skills, capabilities, interfaces, variables; the product's recipe. Every orchestrator starts from the same order |
-| The modules | ModLib's behaviour in IEC 61499: occupation, the PackML module state, each skill's state machine, the skills as OPC UA methods |
+| The modules | ModLib's behaviour in IEC 61499: occupation, the PackML module state and unit mode, each skill's state machine, the skills as OPC UA methods |
 | Running a skill | The same five steps, by the same route (below) |
 | Integration | Registration and discovery; the DMP |
 | Reconfiguration | A planned or described skill created online by modsync before it runs |

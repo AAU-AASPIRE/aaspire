@@ -73,7 +73,7 @@ One card or table row per skill, grouped by kind:
 | --- | --- |
 | The module's skills (Composite) | Name and description; parameters with unit, default and limits; results; a one-line summary of the flow ("NeedleDown, Dispense, Home, Weigh"); the capability it offers with its ranges (derived); **Built** or **Described**; problems the check finds |
 | Building blocks (the components' Primitive skills) | Grouped by component: name, skill type, parameters and limits, results; which of the module's skills use it |
-| The module's own (ModuleControl) | Occupy, Release, Reset, Start, Stop, Abort, Clear; the procedures Reset and Stop run |
+| The module's own (ModuleControl) | Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode; the procedures Reset and Stop run |
 
 Actions on the overview: open a skill (selects it in the tree, so the skill view opens); **new
 skill** (empty, from an existing one, or for a required capability, section 5); delete a skill
@@ -193,7 +193,7 @@ capabilities:
 | `POST /capabilities/<shell>?preview` | What the module would offer with the given skills, without storing | `modreg.offer.capabilities` (exists without `preview`) |
 | `POST /capabilities/<shell>` | Derive and store (exists) | |
 | `POST /skills/propose` (a shell, a required capability with its properties and ranges) | Proposed skill descriptions, each with why (section 5) | The projection and SPARQL queries on the vocabulary |
-| `GET /vocabulary/...` | Skill types, capabilities, properties with labels, for pickers | `ontology/Vocabulary` |
+| `GET /vocabulary/...` | Skill types, capabilities, properties with labels, for pickers | `ontologies/Vocabulary` |
 | `POST /reconfigure/<shell>?dry_run` | What modsync would do on the module: create, write, or refused (needs a restart) | `modsync.desired.reconfigure(dry_run=True)` |
 | `POST /reconfigure/<shell>` | Apply it, guarded as on the command line | The same. On a Pi only with someone at the bench (our rule for anything that can move an axis; creating a skill moves nothing, but a written value can) |
 | `GET /build/<shell>` | The backend's record of what was built, if the Control Configuration moves there | [control-configuration.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/control-configuration.md), option C |
@@ -210,7 +210,7 @@ section 4.
 
 ### What the vocabulary can say today
 
-- A skill type (`ontology/Vocabulary/skills.ttl`) says which capability it contributes
+- A skill type (`ontologies/Vocabulary/skills.ttl`) says which capability it contributes
   (`skl:Dispense lab:contributes lab:Filling`), and whether that is a process capability (a product
   can require it) or an auxiliary one (Positioning, Weighing).
 - A parameter of a primitive says what it means (`Dispense.Volume` means `FillVolume`); a module
@@ -293,7 +293,7 @@ ModLib's `SKILL_Join2` to `4`, `SKILL_Condition_LREAL` and `_BOOL`, `SKILL_Merge
 and from the AAS, modreg's AAS and derivation (a step counts when it runs on every path); the editor
 with parallel blocks, decisions and conditional steps (its own step and block cards; the planner's
 graph layout, not yet its components); tried on FORTE on this PC (two decisions and a parallel block
-created online while the module ran, and run). FORTE for the Pi is built and in `runtime/bin`, **not
+created online while the module ran, and run). FORTE for the Pi is built and in `forte-runtime/bin`, **not
 installed on the Pis** (waits for you at the bench). Not built: `POST /skills/check` (the editor
 checks in TypeScript, kept the same as modsync's rules by a shared fixture), phase 3.
 

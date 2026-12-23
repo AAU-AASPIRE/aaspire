@@ -6,7 +6,7 @@ the same AASs.
 
 | Level | Question | Planner | Reads | Gives |
 | --- | --- | --- | --- | --- |
-| **The line** | Which resource does which step of an order, and in which order? | A line planner, e.g. a FOND planner on PDDL | The resource AASs, the product's recipe | A policy, run as a behaviour tree by a centralized orchestrator |
+| **The line** | Which resource does which step of an order, and in which order? | A line planner, e.g. pddl-planner (`main`: FOND; `execution-model`: ENHSP and CP-SAT) | The resource AASs, the product's recipe | A policy, run as a behaviour tree by a centralized orchestrator |
 | **A module** | The module offers the capability but has no skill for these values: which of its components' primitives, in which order? | [modplan](modplan.md): HTN with goal regression (GTPyhop) | The module's Capability Description | A new composite skill, described in the module's AAS, then created online by [modsync](../reconfiguration/modsync.md) |
 
 A multi-agent orchestrator does the first by bidding instead of planning ahead

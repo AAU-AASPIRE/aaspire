@@ -7,8 +7,9 @@ deploying to a device, and building and publishing the AASs. How each tool works
 ??? note "How this page came about"
     The working recipes behind [onboarding.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/onboarding.md): testing, changing the 4diac programs,
     talking to a FORTE, running a whole module, deploying to a Pi, and building and publishing the
-    AASs. Commands run from the repository root with the repository's venv
-    (`.venv/Scripts/python.exe`, shown as `python`) and `PYTHONUTF8=1`, unless a folder is named.
+    AASs. Commands run from the workspace folder (the repositories side by side), with the Python
+    environment the repositories are installed in and `PYTHONUTF8=1`, unless a folder is named;
+    `cell/` paths are the aseptic line's (`aseptic-line/cell`).
     Learnings behind these recipes are in [work.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/work.md); search it before debugging something odd.
     How each tool works inside (its algorithm, for the paper) is [tools.md](tools.md).
 
@@ -16,20 +17,20 @@ deploying to a device, and building and publishing the AASs. How each tool works
 
 | What | Command | Notes |
 | --- | --- | --- |
-| Offline, every folder | `python -m pytest -q` | 2 to 4 min. No known failure (31 Oct: the `aas-model` submodule is on `lab-ppr-models` at the commit `pyproject.toml` pins) |
+| Offline, one repository | `cd aaspire-tools; python -m pytest -q` | About 7 min for aaspire-tools. `aas-model` is installed at the commit its `pyproject.toml` pins |
 | One folder or test | `python -m pytest -q aaspire-tools/tests/test_modgen.py -k layout` | |
-| Live, against a FORTE on this PC | `python -m pytest -q --module-forte-exe runtime/fbe/build/modules-win/forte/build/forte/forte.exe` | About 12 min. Run it in the background with the output in a log file: FORTE's console output drowns the pipe. Each test starts its own FORTE (and Modbus simulator) on free ports and stops it |
+| Live, against a FORTE on this PC | `cd aaspire-tools; python -m pytest -q --module-forte-exe ../forte-runtime/fbe/build/modules-win/forte/build/forte/forte.exe` | About 12 min. Run it in the background with the output in a log file: FORTE's console output drowns the pipe. Each test starts its own FORTE (and Modbus simulator) on free ports and stops it |
 | Live, against a Pi | `python -m pytest cell/tests/test_module_live.py --pi-host <Pi IP> --sim-host <this PC's IP>` | Deploys each module as the Pi's boot file (it replaces the Pi's program: ask the user first, and deploy the module again afterwards); the Pi's FORTE talks Modbus to the simulator on this PC, no header pin is used |
-| The Pi binary under emulation | `python -m pytest deploy/tests/test_pwm_emulated.py --pi-forte-exe runtime/fbe/build/modules-pi/output/bin/forte` | Docker with arm64 emulation and a fake `/sys/class/pwm`: checks the PWM and IO blocks of the Pi build without a Pi |
+| The Pi binary under emulation | `python -m pytest deploy/tests/test_pwm_emulated.py --pi-forte-exe forte-runtime/fbe/build/modules-pi/output/bin/forte` | Docker with arm64 emulation and a fake `/sys/class/pwm`: checks the PWM and IO blocks of the Pi build without a Pi |
 | The HMI | `cd iec61499-opcua-hmi; python -m pytest -q` | Its own tests; aaspire-tools' modlink tests run on its simulator |
-| The 4diac IDE's own checks | `runtime/check-project.ps1 -ProjectDir cell/control/FillingModule` | Headless: every type loads and compiles, the system has no broken connection and no overlapping blocks in an application. Expect 0 errors and 0 application collisions; the resource views always report collisions (the IDE draws mapped blocks at their group-relative positions) |
+| The 4diac IDE's own checks | `forte-runtime/check-project.ps1 -ProjectDir aseptic-line/cell/control/FillingModule` | Headless: every type loads and compiles, the system has no broken connection and no overlapping blocks in an application. Expect 0 errors and 0 application collisions; the resource views always report collisions (the IDE draws mapped blocks at their group-relative positions) |
 
 Where the tests are: `iec61499-mgmt-py/tests` (protocol, boot files, planner),
 `aaspire-tools/tests` (`test_modgen.py`, the generator and the committed projects; `test_modsync*`,
-`test_modreg*`, `test_modplan*`, `test_modlink*`, `test_modpy.py`; `*_live.py` need FORTE),
+`test_modreg*`, `test_modplan*`, `test_modlink*`, `test_modpy.py`, `test_modpy_devices.py` (the C3 Bridge and gripper drivers against a stand-in controller); `*_live.py` need FORTE),
 `cell/tests` (modules live, the example line, the vocabulary, the DMP live), `deploy/tests`,
-`line-agents/tests` (the agents; `test_agents_live.py` needs FORTE). The shared live-test options
-are in `conftest.py` at the top.
+`aaspire-mas/tests` (the agents; `test_agents_live.py` needs FORTE). The shared live-test options
+are in each repository's `conftest.py`.
 
 `test_committed_module_projects_match_the_generator` regenerates every project into a temporary
 folder and compares it with the committed one: a change to the generator is committed together
@@ -52,7 +53,7 @@ XML: change the spec or the generator, regenerate, check.
 ```powershell
 cd aseptic-line; python -m modgen                                 # all projects; or give spec paths
 python -m pytest -q ../aaspire-tools/tests/test_modgen.py
-cd ..; runtime/check-project.ps1 -ProjectDir cell/control/FillingModule   # and the other projects
+cd ..; forte-runtime/check-project.ps1 -ProjectDir aseptic-line/cell/control/FillingModule   # and the other projects
 ```
 
 - **The user's layout.** The user opens the projects from the repository in the 4diac IDE and
@@ -73,22 +74,22 @@ cd ..; runtime/check-project.ps1 -ProjectDir cell/control/FillingModule   # and 
   was built with:
 
 ```powershell
-runtime/build-modules.ps1                                     # IDE validation and C++ export, FORTE for Windows (output/bin/forte.exe)
-runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate # FORTE for the Pi (aarch64)
-runtime/package-runtime.ps1                                   # the Pi binary into runtime/bin/forte-aarch64 (+ checksum): commit both
-runtime/build-pi.ps1                                          # all of it for the Pi in one run (docs/forte-for-the-pi.md)
-runtime/make-kit.ps1                                          # a zip for building FORTE with one's own block types, without this repository
+forte-runtime/build-modules.ps1                                     # IDE validation and C++ export, FORTE for Windows (output/bin/forte.exe)
+forte-runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate # FORTE for the Pi (aarch64)
+forte-runtime/package-runtime.ps1                                   # the Pi binary into forte-runtime/bin/forte-aarch64 (+ checksum): commit both
+forte-runtime/build-pi.ps1                                          # all of it for the Pi in one run (forte-for-the-pi.md)
+forte-runtime/make-kit.ps1                                          # a zip for building FORTE with one's own block types, without this repository
 ```
 
-  The FORTE source is patched (`runtime/forte-patches/*.patch`, a stack applied in order;
+  The FORTE source is patched (`forte-runtime/forte-patches/*.patch`, a stack applied in order;
   `forte-compat/` holds header shims). The FBE (`C:\4diac-fbe`) takes CMake settings only on a fresh
   cache; `build-runtime.ps1` deletes a stale one. While a running FORTE uses
   `output/bin/forte.exe` (the user's teaching demo), the build cannot replace it: the fresh binary is
-  then only in `runtime/fbe/build/modules-win/forte/build/forte/forte.exe`.
-  open62541 comes from our own recipe, `runtime/fbe/dependencies/recipes/open62541@1.5` (the FBE's,
+  then only in `forte-runtime/fbe/build/modules-win/forte/build/forte/forte.exe`.
+  open62541 comes from our own recipe, `forte-runtime/fbe/dependencies/recipes/open62541@1.5` (the FBE's,
   with mDNS discovery switched on: mdnsd added, `inet_pton` mapped on Windows). It takes precedence
   over the FBE's only on a fresh recipe folder: after changing it, delete
-  `runtime/fbe/build/<config>/etc/cget/recipes/open62541*` and `cget/pkg/open62541`. FORTE is built
+  `forte-runtime/fbe/build/<config>/etc/cget/recipes/open62541*` and `cget/pkg/open62541`. FORTE is built
   with `FORTE_COM_OPC_UA_MULTICAST`, so its OPC UA server announces itself (`forte_<port>-<host>`).
 
 ## 3. Talking to a FORTE
@@ -101,7 +102,7 @@ module runs, on OPC UA port 4840.
 ```python
 from iec61499_mgmt.protocol import Client, Command
 
-with Client("192.168.0.203", 61499) as forte:
+with Client("<module host>", 61499) as forte:
     fbs = forte.execute(Command(op="query_fbs", resource="RES")).fbs        # every block: Name, Type
     links = forte.execute(Command(op="query_connections", resource="RES")).connections
     src = "Filling_pi.Module.State"
@@ -119,7 +120,7 @@ with Client("192.168.0.203", 61499) as forte:
 - **A whole program** is a boot file: `load_application(sys_file, app)` (`iec61499_mgmt.sysfile`)
   flattens the application, `deployment(...)` (`iec61499_mgmt.bootfile`) makes the commands (resource,
   blocks inside the container, values, connections, START links, start), `boot_file(commands)` the
-  text. `python deploy/pi.py module --spec cell/modules/stoppering.yaml --print` shows one.
+  text. `python deploy/pi.py module --spec aseptic-line/cell/modules/stoppering.yaml --print` shows one.
 - **Do not delete a resource** with a GPIOChip in it (FORTE 3.3 crashes) and do not KILL one that does
   not exist (FORTE shuts down). A program is replaced by a new boot file and a restart of the
   container; changes online go through `modsync`.
@@ -128,12 +129,12 @@ with Client("192.168.0.203", 61499) as forte:
 **modsync** (module, spec and AAS in step):
 
 ```powershell
-python -m modsync pull --host 192.168.0.203            # which module runs there, drift from its spec, its AAS -> aas/
+python -m modsync pull --host <module host>            # which module runs there, drift from its spec, its AAS -> aas/
 python -m modsync push cell/modules/filling.yaml --target pi --dry-run   # what would change online
-python -m modsync verify aas --host 192.168.0.203      # is the module what its AAS describes? (no spec read)
+python -m modsync verify aas --host <module host>      # is the module what its AAS describes? (no spec read)
 python -m modsync reconfigure http://localhost:8081 --shell FillingModule --dry-run   # what the AAS wants changed
-python -m modsync reconfigure aas --host 192.168.0.203 --user admin   # apply online, verify, add to the boot file (SSH), record
-python -m modsync project --host 192.168.0.203         # the 4diac project of what runs -> projects/
+python -m modsync reconfigure aas --host <module host> --user admin   # apply online, verify, add to the boot file (SSH), record
+python -m modsync project --host <module host>         # the 4diac project of what runs -> projects/
 python -m modsync watch                                # pull whenever a module comes online or changes
 ```
 
@@ -146,7 +147,7 @@ scripts and the scenario runner, plan step A4) are in `modsync/desired.py`: `loa
 `differences`, `reconfigure`, `record`, `store`.
 
 **OPC UA**: each module below `/Objects/<Module>`: `Occupation` (Occupy, Release), `Module`
-(Reset, Start, Stop, Abort, Clear; State), `Skills/<Skill>` (Start, Stop, Abort, Reset; State,
+(Reset, Start, Stop, Abort, Clear, SetMode; State, Mode), `Skills/<Skill>` (Start, Stop, Abort, Reset; State,
 ErrorID, parameters, results), `Equipment/<Item>`. Occupy with any session string (a UUID) and pass
 it to every method; Reset, then Start the module, then skills. Clients: `cell/sim/module_ua.py`
 (small, for tests), `modlink` in aaspire-tools (runs a module from its AAS), the HMI
@@ -155,7 +156,8 @@ it to every method; Reset, then Start the module, then skills. Clients: `cell/si
 ## 4. A whole module on this PC
 
 ```powershell
-python cell/sim/run_module.py cell/modules/filling.yaml --forte runtime/fbe/build/modules-win/forte/build/forte/forte.exe
+cd aseptic-line
+python cell/sim/run_module.py cell/modules/filling.yaml --forte ../forte-runtime/fbe/build/modules-win/forte/build/forte/forte.exe
 python cell/sim/run_module.py cell/modules/stoppering.yaml --opcua-port 4841 --mgmt-port 61500 --forte <same>
 ```
 
@@ -166,29 +168,31 @@ scale, on ports 1502/1503), FORTE, and deploys the PC target's application; OPC 
 Windows build is installed again (section 2).
 
 The robot modules run in Python, without FORTE (modpy in `aaspire-tools/modpy`, [demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md),
-section 3); their robots are simulated, `--speed` makes the jobs quicker:
+section 3); without `--live` their robots and grippers are simulated, `--speed` makes the jobs quicker:
 
 ```powershell
 python -m modpy serve cell/modules/python/loading.yaml cell/modules/python/unloading.yaml --port 4842
-python -m modreg manifest cell/modules/python/loading.yaml --out manifest.json   # their profiles
+python -m modreg manifest cell/modules/python/loading.yaml --with cell/modules/python/unloading.yaml --out manifest.json   # their profiles, one manifest
 ```
 
 Both modules are then below `opc.tcp://localhost:4842` (`/Objects/Loading`, `/Objects/Unloading`),
 laid out as a FORTE module's. `--announce` announces the server by mDNS, `--manifest` serves a
-manifest at `:8088/manifest.json`, as on a module's Pi.
+manifest at `:8088/manifest.json`, as on a module's Pi. `--live Robot` drives each spec's `Robot` item
+by its `device` (the KUKA's C3 Bridge) and leaves the rest simulated; `--service-port 8000` serves the
+modules' service as a Pi's (`/modules/<Module>/health`, `/position`).
 
 ## 5. Deploying to a Raspberry Pi
 
 A fresh Pi (64-bit Raspberry Pi OS or Ubuntu) is set up once, on the Pi, by a user with sudo:
 `curl -fsSL https://raw.githubusercontent.com/AAU-AASPIRE/forte-runtime/main/install.sh | bash`
-(Docker, FORTE from `runtime/bin/forte-aarch64` in a container that restarts after a reboot, the
+(Docker, FORTE from `forte-runtime/bin/forte-aarch64` in a container that restarts after a reboot, the
 GPIO chip, the PWM overlay, `fake-hwclock`). Then from this PC, with this PC's SSH key:
 
 ```powershell
-python deploy/pi.py install --spec cell/modules/stoppering.yaml --forte runtime/bin/forte-aarch64   # new FORTE into ~/forte, container rebuilt
-python deploy/pi.py module --spec cell/modules/stoppering.yaml   # the program as boot file, container restarted
+python deploy/pi.py install --spec aseptic-line/cell/modules/stoppering.yaml --forte forte-runtime/bin/forte-aarch64   # new FORTE into ~/forte, container rebuilt
+python deploy/pi.py module --spec aseptic-line/cell/modules/stoppering.yaml   # the program as boot file, container restarted
 python deploy/pi.py status | log | stop | start --spec ...       # the container
-python -m modsync pull --host 192.168.0.134                      # check what runs
+python -m modsync pull --host <module host>                      # check what runs
 ```
 
 - `pi.py` takes the Pi's address and login from the spec's `pi` target (`--host`, `--user` override
@@ -212,7 +216,8 @@ python -m modsync pull --host 192.168.0.134                      # check what ru
   from `http://<Pi>:8088/manifest.json`. A Pi installed before 30 Oct needs `pi.py install` once for
   that container.
 
-**A robot's Pi** runs no FORTE: the robot modules run in Python (`deploy/modpy/`). On the Pi, with
+**The robot modules** run no FORTE: they run in Python (`deploy/modpy/`), the lab's three together on
+the research server (`deploy/modpy/robots.compose.yaml`, its header says how). On a Pi instead, with
 Docker, in a clone of the repository (it is public), and the manifest made on this PC:
 
 ```bash
@@ -224,19 +229,19 @@ docker compose -f deploy/modpy/compose.yaml up -d --build                       
 The container (host network) serves the module on port 4840, announces it by mDNS and serves the
 manifest on 8088, so `modreg serve --discover` registers it as it registers a FORTE module. Which
 modules and port: `command:` in `deploy/modpy/compose.yaml` (beside the planar controller, which has
-4840, another `--port`). The robots are simulated until their driver is written.
+4840, another `--port`). Without `--live` the robots are simulated.
 
 ## 6. The AASs: building, checking, publishing
 
-The AASs are built with the lab's pydantic model `aas-model` (submodule, installed by the
-`registration` extra). A **profile** is the pydantic dump of an aas-model type without what the
+The AASs are built with the lab's pydantic model `aas-model` (installed with aaspire-tools, at the
+commit its `pyproject.toml` pins). A **profile** is the pydantic dump of an aas-model type without what the
 type says anyway; it is the only description format (no YAML or JSON format of our own). ARSO
-(`ontology/ARSO`) is the blueprint every resource AAS is checked against; it is authoritative and
+(`ontologies/ARSO`) is the blueprint every resource AAS is checked against; it is authoritative and
 changed only after asking the user.
 
 | Part | Where |
 | --- | --- |
-| Types: `Module`, `Component`, `ProductionSystem`, `Product`, `Process` (aas-model's, branch `lab-ppr-models`); the profile of an AAS (its dump without what its type says) | aas-model's `resource_template/modules`, `product_template`, `process_template`; `modreg/model.py` |
+| Types: `Module`, `Component`, `ProductionSystem`, `Product`, `Process` (aas-model's); the profile of an AAS (its dump without what its type says) | aas-model's `resource_template/modules`, `product_template`, `process_template`; `modreg/model.py` |
 | A module's AAS from its spec (and what runs): Nameplate, Hierarchical Structures, Asset Interfaces Description and Mapping Configuration, Skills, Capability Description, Variables, Control Configuration | `modreg/profile.py` (`describe`, `describe_all`) |
 | The interface of a skill built online | `modreg/offer.py` |
 | ARSO's own submodels as templates and classes | aas-model's `templates/arso/*.json` (written by `modreg generate` from the ontology) and `submodel_templates/arso` (its `scripts/lab_generate.py`) |
@@ -247,10 +252,10 @@ changed only after asking the user.
 
 ```powershell
 python -m modreg profile filling --target pi                         # profiles/ (module and components)
-python -m modreg profile filling --target pi --host 192.168.0.203    # ... with what runs
+python -m modreg profile filling --target pi --host <module host>    # ... with what runs
 python -m modreg build profiles/FillingModule.json                # the AAS -> aas/
-python -m modreg check profiles/FillingModule.json --ontology ontology/ARSO
-python -m modreg generate --ontology ontology/ARSO                   # after an ontology change: templates and classes (commit both)
+python -m modreg check profiles/FillingModule.json --ontology ontologies/ARSO
+python -m modreg generate --ontology ontologies/ARSO                   # after an ontology change: templates and classes (commit both)
 python -m modreg graph filling --target pi --out filling.ttl         # the AASs as RDF with what they describe (PPRL)
 python -m modreg profile planar --host <controller>                  # the planar table, its shuttles and layout, as the controller shows them
 python -m modreg profile planar --layout 4x3 --holes "2,1" --shuttles 1,2,3   # ... as given
@@ -259,9 +264,9 @@ python -m modsync describe cell/modules/filling.yaml --target pi     # the AASs 
 ```
 
 **Capabilities are derived from the skills** (`modreg/derive.py`, the rule in
-`ontology/PPRL/derivation`, on the projection in `modreg/projection.py`): a module spec's
+`ontologies/PPRL/derivation`, on the projection in `modreg/projection.py`): a module spec's
 `capabilities` state only the facts of the machine; which skill realizes a capability and the
-ranges its parameters set follow from the skill types (`ontology/Vocabulary/skills.ttl`) and what
+ranges its parameters set follow from the skill types (`ontologies/Vocabulary/skills.ttl`) and what
 each parameter means (the spec's `meaning`). `modsync record` derives them anew after a build;
 `modreg serve` does it on the AAS server for a module (`POST /capabilities/<shell>`), as the skill
 editor is to after saving. The service also checks and plans for the editor (`POST /check/<shell>`,
@@ -270,19 +275,19 @@ contributes (a test fails otherwise).
 
 **A new submodel or element**: ARSO first (ask), then `modreg generate`, then the profile code
 (`modreg/profile.py`), then the readers (`modsync/described.py` and `aasjson.py`, `modplan/read.py`,
-`modreg/plancheck.py`, `aaspire_mas/line/aas.py`, and `modlink` in the HMI submodule if it uses it), then
-`docs/aas-models.md`. Tests: `aas61499-tools/tests/test_modreg_*.py` (a test fails when the
+`modreg/plancheck.py`, `aaspire_mas/line/aas.py`, and `modlink` if it uses it), then
+[aas-models.md](aas-models.md). Tests: `aaspire-tools/tests/test_modreg_*.py` (a test fails when the
 templates no longer match the ontology) and `cell/tests/test_example_line.py`.
 
 **Publishing.** The local AAS server is the lab's AAS stack on this PC (`deploy/aas/compose.yaml`,
 `lab-*` containers): the AAS environment `http://localhost:8081`, the web UI `http://localhost:3000`,
-the DMP (aas-camel-dmp, the submodule) `http://localhost:8085`, InfluxDB `http://localhost:8086` and
+the DMP (aas-camel-dmp) `http://localhost:8085`, InfluxDB `http://localhost:8086` and
 the skill service (`modreg serve`, since 17 Nov a container of the stack) `http://localhost:8090`,
 which the web UI's matching, checking and planning need. The DMP runs what the published AASs say: an
 Operation invoked at the AAS environment calls the module's OPC UA method, and the module's values are
 written to the time series its Variables name. With `--agents` the line's agents run in the stack too
 (`lab-agents`, orders at `http://localhost:8095/orders`, Zenoh on 7447 for agents run on this PC). The
-skill service and the agents are one image of this repository
+skill service and the agents are one image
 (`deploy/aas/services.Dockerfile`), rebuilt by `aas.py up`. Discovery (`--discover`) is not in the
 container: the modules' mDNS does not reach Docker Desktop's containers; run it on the host.
 Since 17 Nov BaSyx keeps the AASs, the registries' descriptors and discovery in MongoDB (`lab-mongo`,
@@ -303,7 +308,7 @@ module (its AIMC refers to their Operations; `modreg` and `example_line.py` do s
 keeps its OPC UA address, so the DMP reconnects when it restarts (a call made while it reconnects
 waits for it). After a republish the DMP takes up to about a minute to converge; if it still
 reports `degraded` or `stale` after that, `docker restart lab-dmp` reads everything anew.
-The DMP is built from the submodule's branch `lab-modules` (six changes it needed for our modules).
+The DMP is built from aas-camel-dmp's branch `lab-modules` (six changes it needed for our modules).
 The example line (`example_line.py --publish`) describes every module for its `pc` target
 (`localhost`, which in the DMP's container is the container itself), so its mappings run but reach
 no module: an Operation invoked on it fails rather than moving an axis. A module on its Pi is
@@ -316,9 +321,9 @@ The planner's demo stack (`ps-*`, in the web UI fork) uses the same ports: it is
 python deploy/publish.py                                                         # everything: aas-model's lab instances, the example line (modules on their Pis), the modules beside it
 python cell/examples/example_line.py --out aas --publish http://localhost:8081   # the example line's AASs (created or replaced)
 python cell/examples/example_line.py --out aas --publish http://localhost:8081 --target pi   # ... its modules as they run on their Pis
-python cell/examples/describe.py                                                 # docs/aas-examples.md from them
-python -m modreg serve --ontology ontology/ARSO --basyx http://localhost:8081   # on :8090 on the host (docker stop lab-skill-service first)
-python -m modsync pull --host 192.168.0.203 --register http://localhost:8090    # a running module's AAS through it
+cd aseptic-line; python cell/examples/describe.py --out ../aaspire/docs/reference/aas-examples.md   # that page from them
+python -m modreg serve --ontology ontologies/ARSO --basyx http://localhost:8081   # on :8090 on the host (docker stop lab-skill-service first)
+python -m modsync pull --host <module host> --register http://localhost:8090    # a running module's AAS through it
 python -m modreg serve ... --discover                                            # also find the modules on the network and register them
 curl http://localhost:8090/discovered                                            # what it found
 python -m modreg manifest filling --target pi --out manifest.json                # what a module serves for that
@@ -346,7 +351,7 @@ InfluxDB token from `deploy/aas/.env`). The design and plan: [agents.md](https:/
 
 ## 7. Planning new skills (modplan)
 
-`modplan` (in `aas61499-tools/`, the `planning` extra: GTPyhop) reads a module's AAS and plans new
+`modplan` (in `aaspire-tools/`, with GTPyhop) reads a module's AAS and plans new
 module level skills from its Capability Description ([skill-planning.md](skill-planning.md),
 [tools.md](tools.md), section 5). Its argument is what modsync takes: a folder of AAS files or an AAS
 server.
@@ -360,11 +365,11 @@ python -m modsync reconfigure aas/ --host <FORTE> --port 61499   # then build wh
 ```
 
 **A new kind of primitive** gets its capability in the vocabulary: `lab:realizes` on its type in
-`ontology/Vocabulary/skills.ttl`, and the capability's `pprl:pre`, `pprl:post` and `pprl:invariant` in
-`capabilities.ttl` (`tests/test_modplan_vocabulary.py` fails otherwise). **What holds on one module
+`ontologies/Vocabulary/skills.ttl`, and the capability's `pprl:pre`, `pprl:post` and `pprl:invariant` in
+`capabilities.ttl` (`aaspire-tools/tests/test_modplan_vocabulary.py` fails otherwise). **What holds on one module
 only** (the needle in the vial while dosing) is the `capability` of the skill in the module's spec:
 `values`, `precondition`, `postcondition`, `invariant`, with `<Item>.<meaning>` for another item's
-state. Tests: `aas61499-tools/tests/test_modplan*.py`; on FORTE `test_modplan_live.py` (with
+state. Tests: `aaspire-tools/tests/test_modplan*.py`; on FORTE `test_modplan_live.py` (with
 `--module-forte-exe`).
 
 ## 8. The evaluation (cell/eval)
@@ -373,7 +378,8 @@ The paper's numbers (plan steps B1, B2 and G6 in [next-steps.md](https://github.
 writes its results to `cell/eval/results`.
 
 ```powershell
-python cell/eval/scenarios.py --forte runtime/fbe/build/modules-win/forte/build/forte/forte.exe --runs 5   # each change online and by a restart
+cd aseptic-line
+python cell/eval/scenarios.py --forte ../forte-runtime/fbe/build/modules-win/forte/build/forte/forte.exe --runs 5   # each change online and by a restart
 python cell/eval/scenarios.py --pi --only plug value written --runs 5   # on the filling Pi: moves the axis, only with the user at the bench
 python cell/eval/planners.py --runs 5    # the planning cases through GTPyhop, ENHSP and Aries (the planners extra)
 python cell/eval/figures.py              # the downtime and effort charts: AASPIRE-material/papers/cirp/figures (needs matplotlib)

@@ -240,7 +240,7 @@ modlink follows references and meanings, never names:
    that realizes it (`CapabilityRealizedBy`).
 2. **Skills**: each skill's commands, each with its `InterfaceReference` to an action of the module's
    interface; the Start Operation's inputs are the parameters, its outputs the results. The module's
-   own commands (Occupy, Release, Reset, Start, Stop, Abort, Clear) are skills of the kind
+   own commands (Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode) are skills of the kind
    ModuleControl, called by their Start.
 3. **Mapping Configuration** with **Variables** (aas-model's; Operational Data until 28 Oct): which
    interface property shows a skill's state, its error and each result (matched by the data point's

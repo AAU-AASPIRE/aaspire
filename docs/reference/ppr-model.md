@@ -65,7 +65,7 @@ Production Sequence; since 29 Oct `modreg serve` writes the process AAS from the
 ## 2. The submodels
 
 Template "ours" means a submodel template of our own (section 6). Since 28 Oct the types of the three
-AASs, the templates and their classes are in aas-model (branch `lab-ppr-models`: `Product`,
+AASs, the templates and their classes are in aas-model (`Product`,
 `Process`, `Module`, `Component`, `ProductionSystem`; its `docs/lab-aas.md`), and the example line's
 are the lab's reference models: three products and their processes written out in Python
 (`cell/examples/products`, `cell/examples/processes`), the modules built from their specs
@@ -113,7 +113,7 @@ Three layers:
 
 | Layer | What | Tied to the AAS by |
 | --- | --- | --- |
-| Domain vocabulary (`ontology/Vocabulary`) | What things mean: capabilities of two kinds (process: a product can require it; auxiliary: it serves other skills), properties, commands, skill types with the capability each contributes (built 26 Oct); variables and states, equipment and product kinds (to do). Classes below CSS, aligned to VDI 2206, VDI 3682, IEC 61360, PackML | `supplementalSemanticId` |
+| Domain vocabulary (`ontologies/Vocabulary`) | What things mean: capabilities of two kinds (process: a product can require it; auxiliary: it serves other skills), properties, commands, skill types with the capability each contributes (built 26 Oct); variables and states, equipment and product kinds (to do). Classes below CSS, aligned to VDI 2206, VDI 3682, IEC 61360, PackML | `supplementalSemanticId` |
 | PPRL | Relations between individuals (`hasPart`, `hasSubProcess`, `requiresCapability`, `matches`, `isRealizedBySkill`, `usesSkill`, `boundTo`, `takesValueFrom`, ...) and rules (derived candidates, derived capabilities) | Made from the references the AASs hold, by the projection (section 4) |
 | APSO, AProSO, ARSO | What each element of an AAS is, one ontology per kind of AAS, with the restrictions it must satisfy | `semanticId`: a class names the semantic id of the elements it describes (`arso:semanticId`) |
 
@@ -156,7 +156,7 @@ for ARSO today), create an individual for each element with a `supplementalSeman
 (`pprl:describes`), turn the references into the relations above (rules kept in PPRL as data). One
 projection serves the checks, the matching and the derivation; the AAS generation project's
 converter and `modreg`'s check become one. **Built 26 Oct** for the resource AASs' Skills and
-Capability Description (`modreg/projection.py`, rules in `ontology/PPRL/projection`, `modreg graph`
+Capability Description (`modreg/projection.py`, rules in `ontologies/PPRL/projection`, `modreg graph`
 writes the graph); which skills are built it reads from each skill's `Deployment` since 27 Oct
 (from the Control Configuration before). The product side, Hierarchical Structures and the process
 AAS are still to do.
@@ -173,7 +173,7 @@ written into the Capability Description, not typed by hand:
 | Properties a step's constant sets | FlowRate 1.0 mL/s | The constant and its meaning |
 | Facts of the machine | ContainerType vial, GraspDiameter, AbsoluteFillError | Not from the skill: stated once per module (later its Technical Data); the vocabulary lists which a capability needs |
 
-**Built 26 Oct.** The rule is `ontology/PPRL/derivation/10-capabilities.rq`, run on the projection
+**Built 26 Oct.** The rule is `ontologies/PPRL/derivation/10-capabilities.rq`, run on the projection
 (`modreg/derive.py`). What a parameter means is stated on a primitive's parameter (the spec's
 `meaning`, written as its supplemental semantic id); a module level skill's parameter inherits it
 through the step it is handed to. Derived elements carry the qualifier `Derived`, so a derivation

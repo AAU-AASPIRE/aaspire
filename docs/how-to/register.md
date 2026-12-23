@@ -14,7 +14,7 @@ on your own PC, from the workspace folder.
 python deploy/aas.py up       # BaSyx (:8081), the web UI (:3000), the DMP, InfluxDB, Mosquitto
 ```
 
-The AAS environment keeps the AASs in memory: publish them again after a restart.
+BaSyx keeps the AASs in MongoDB (volume `lab-aas_aas-data`): they are still there after a restart.
 
 ## 2. The registration service
 
@@ -22,7 +22,8 @@ The AAS environment keeps the AASs in memory: publish them again after a restart
 python -m modreg serve --ontology ontologies/ARSO --basyx http://localhost:8081 --discover
 ```
 
-It listens on port 8090. With `--discover` it finds every module on the network whose FORTE announces
+The stack already runs one on port 8090 (the container `lab-skill-service`, without `--discover`): stop it
+first (`docker stop lab-skill-service`). Yours listens on port 8090. With `--discover` it finds every module on the network whose FORTE announces
 itself and registers it from the profiles the module serves.
 
 ## 3. A module by hand

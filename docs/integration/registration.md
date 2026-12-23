@@ -25,6 +25,14 @@ modules on the network by itself. A package of
 5. **Publish** to the AAS server, with the offered capabilities derived from the skills. A profile
    registered again unchanged is not published again.
 
+**Where it stands.** The lab's registration (`register.py` in the
+[deploy](https://github.com/AAU-AASPIRE/deploy) repository) also reads the network switch: each port belongs to a
+place at the table, so the port a module is plugged into gives its AAS the module's coordinates.
+
+A module is known by its asset. Unplugged, its AAS stays on the server, marked as disconnected; plugged in
+at another place, it is the same AAS with the new place. What the agents do meanwhile is on
+[Line agents](../execution/agents.md#a-module-unplugged-and-plugged-in-again).
+
 The service keeps each profile, its AAS and the integrator's record in its store folder (`--store`,
 `registry/` by default).
 

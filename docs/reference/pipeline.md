@@ -66,9 +66,9 @@ the paper).
 | --- | --- | --- | --- |
 | 1. Describe the module | `cell/modules/<module>.yaml` | Equipment with its IO points (Modbus register for the PC simulator, GPIO line or PWM channel for the Pi), skill primitives (one equipment command until a sensor or a time), module level skills (sequences of primitives with bound values), the Resetting and Stopping procedures, targets (PC, Pi) | Built: filling, stoppering |
 | 2. Generate the program | `python -m modgen` | One 4diac project per module (`cell/control/<Project>`): a block type per equipment item and per primitive, built from the module library (ModLib: occupation, PackML state manager, skill state machine, IO blocks); one application per target, mapped to that target's FORTE device. Laid out compactly; a layout arranged in the IDE is kept | Built |
-| 3. Check and export | `runtime/build-modules.ps1` | The 4diac IDE checks every type and system headless and exports the types to C++ | Built |
+| 3. Check and export | `forte-runtime/build-modules.ps1` | The 4diac IDE checks every type and system headless and exports the types to C++ | Built |
 | 4. Build the runtime | the same script; `-Config pi/modules-pi` for the Pi | FORTE with every module's types: Windows (PC, simulator), aarch64 (Raspberry Pi). A Pi can only run programs whose types its FORTE was built with | Built |
-| 5. Install on the Pi | `runtime/install.sh` on the Pi, or `python deploy/pi.py install` | FORTE in Docker with the Pi's GPIO lines and PWM channels | Built, on both Pi 5s (and the Pi 4 used until 22 Oct) |
+| 5. Install on the Pi | `forte-runtime/install.sh` on the Pi, or `python deploy/pi.py install` | FORTE in Docker with the Pi's GPIO lines and PWM channels | Built, on both Pi 5s (and the Pi 4 used until 22 Oct) |
 | 6. Deploy the program | `python deploy/pi.py module`, or `python -m modsync push` | A boot file with the application inside its container (`Filling_pi.Home`, as the 4diac IDE names it, so the IDE can monitor it); FORTE restarts and runs it. The resource's own START block starts the INIT chain; each IO block sets up the GPIO line or PWM channel its address names | Built |
 | 7. Describe it as an AAS | `modreg` (via `modsync describe` or `pull`) | The module's AAS and one per component (Section 3) | Built |
 | 8. Check and publish the AAS | `modreg serve` (registration service) | Checks the AAS against the resource ontology (ARSO) and publishes it to an AAS server (BaSyx). With `--discover` it finds a module by its FORTE's mDNS announcement and registers the manifest the Pi serves beside FORTE | Built (discovery 29 Oct); registration on the lab's server not done |
@@ -97,7 +97,7 @@ the change log, where the module is managed) is the integrator's record, kept ou
 
 ## 4. Operating the module from its AAS
 
-`modlink` (HMI repository, a submodule here) and the HMI read the module's AAS and nothing else:
+`modlink` (in aaspire-tools) and the HMI read the module's AAS and nothing else:
 the interface description gives the OPC UA node of each skill's Start, Stop, Abort and Reset and of
 its state and results; the skill's Start Operation gives its parameters with their limits. A
 capability is run by occupying the module, calling the skill that realizes it with the values,
@@ -196,7 +196,7 @@ limit or describe the new skill in the module's AAS with the skill editor, and r
 reconfigure`. Section 5 does the rest. Since 30 Oct the agents do it for a skill that is already
 described: a module's agent bids with a skill offered "after a reconfiguration" (F3), and when its
 bid is accepted it creates the skill online with `modsync` and runs it (the syringe's
-BottomUpFilling, `line-agents/tests/test_agents_live.py`, on FORTE on the PC). Not built: an agent
+BottomUpFilling, `aaspire-mas/tests/test_agents_live.py`, on FORTE on the PC). Not built: an agent
 that plans the missing skill itself (A3 in [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)), and the same on the Pis.
 
 ## 7. Back to the 4diac IDE
@@ -212,15 +212,15 @@ monitor or keep working on it. Built; tried live with a skill added online.
 
 ```powershell
 python -m modgen                                          # generate the 4diac projects from the specs
-runtime/build-modules.ps1                                 # IDE check + export, FORTE for the PC
-runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate   # FORTE for the Raspberry Pi
+forte-runtime/build-modules.ps1                                 # IDE check + export, FORTE for the PC
+forte-runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate   # FORTE for the Raspberry Pi
 python deploy/pi.py install; python deploy/pi.py module   # runtime and program on the Pi
-python -m modsync pull --host 192.168.0.203               # which module runs there, drift, its AAS
-python -m modsync verify aas --host 192.168.0.203         # is the module what its AAS describes?
-python -m modsync reconfigure aas --host 192.168.0.203 --dry-run   # what would change
-python -m modsync reconfigure aas --host 192.168.0.203 --user admin   # bring it to its AAS, keep it in the boot file, record it
-python -m modsync project --host 192.168.0.203            # a 4diac project of what runs
-modreg serve --ontology ontology/ARSO --basyx http://<host>:8081   # registration service
+python -m modsync pull --host <module host>               # which module runs there, drift, its AAS
+python -m modsync verify aas --host <module host>         # is the module what its AAS describes?
+python -m modsync reconfigure aas --host <module host> --dry-run   # what would change
+python -m modsync reconfigure aas --host <module host> --user admin   # bring it to its AAS, keep it in the boot file, record it
+python -m modsync project --host <module host>            # a 4diac project of what runs
+modreg serve --ontology ontologies/ARSO --basyx http://<host>:8081   # registration service
 ```
 
 ## 9. Built and missing, in one view

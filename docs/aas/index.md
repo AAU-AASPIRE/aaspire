@@ -7,6 +7,11 @@ or line.
 
 ## Three kinds of AAS
 
+<figure markdown="span">
+  [![Three AASs: the product's above a vial, a syringe and a cartridge; the process's above a vial being filled, stoppered and capped; the resource's above a module](../figures/ppr.svg)](../figures/ppr.svg)
+  <figcaption>What is made, how it is made on one line, and what makes it: each has an AAS of its own.</figcaption>
+</figure>
+
 The split follows ISA-88's recipe levels, which batch production already uses:
 
 | AAS | ISA-88 | One per | Holds | Changes when | Owner |

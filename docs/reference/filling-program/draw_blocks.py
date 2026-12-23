@@ -1,8 +1,8 @@
 """Pictures of a 4diac project's blocks, drawn from its files as the 4diac IDE shows them, for
-docs/filling-program.md.
+docs/reference/filling-program.md.
 
-    python docs/filling-program/draw_blocks.py              (from the repository's root: the filling module)
-    python docs/filling-program/draw_blocks.py --project cell/control/StopperingModule --app Stoppering_pi --out <folder>
+    python docs/reference/filling-program/draw_blocks.py    (from aaspire's root: the filling module)
+    python docs/reference/filling-program/draw_blocks.py --project cell/control/StopperingModule --app Stoppering_pi --out <folder>
 
 It writes, into the output folder:
 
@@ -31,7 +31,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]          # the folder the repositories are side by side in
 sys.path.insert(0, str(ROOT / "aaspire-tools"))
 from modgen import layout  # noqa: E402
 
@@ -557,7 +557,7 @@ def main():
     ap.add_argument("--app", default="Filling_pi")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent))
     args = ap.parse_args()
-    project = (ROOT / args.project).resolve()
+    project = (ROOT / "aseptic-line" / args.project).resolve()
     library = project / "Type Library"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
