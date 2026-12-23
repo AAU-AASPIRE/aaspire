@@ -1,6 +1,6 @@
 # The example line: its AASs
 
-25 AASs, the example line's reference models, to copy from when you describe a line of your own: the line, the planar table and its shuttles, the modules
+24 AASs, the example line's reference models, to copy from when you describe a line of your own: the line, the planar table and its shuttles, the modules
 (filling, stoppering, capping, inspection; loading and unloading are named but not described yet),
 the components of each module, three products (a 2 mL vial, a prefilled syringe of 1 mL, a
 cartridge of 3 mL) and the process of each on the line. A process AAS binds a product's recipe to
@@ -47,9 +47,8 @@ FillingLineAAS
     skill Abort()
     skill Clear()
     skill SetMode(Mode = 1)
-    StopperingLinearAxisAAS: Home(), MoveAxis(Position = 0.0 mm)
-    StopperingPistonAAS: PressStopper(), RetractPiston()
-    StopperingArmAAS: TurnArm(Angle = 0.0 deg, Settle = 1.0 s)
+    StopperingLinearAxisAAS: Home(), MoveAxis(Position = 0.0 mm), InsertStopper(Position = 50.0 mm)
+    StopperingArmAAS: LoadStopper(), TurnArm(Angle = 0.0 deg, Settle = 1.0 s)
   CappingModuleAAS at (1200, 480, 0), Yaw 180 relative to TableBase
     skill Capping()
     skill Occupy()
@@ -104,7 +103,6 @@ FillingLineAAS
 | `FillingPumpAAS` | component/fillingpump | CapabilityDescription, Skills |
 | `FillingScaleAAS` | component/scale | CapabilityDescription, Skills |
 | `StopperingLinearAxisAAS` | component/linearaxis | CapabilityDescription, Skills |
-| `StopperingPistonAAS` | component/stopperingpiston | CapabilityDescription, Skills |
 | `StopperingArmAAS` | component/stopperarm | CapabilityDescription, Skills |
 | `CappingLinearAxisAAS` | component/linearaxis | CapabilityDescription, Skills |
 | `CappingCrimperAAS` | component/capcrimper | CapabilityDescription, Skills |
@@ -571,12 +569,10 @@ flowchart BT
   subgraph StopperingLinearAxisAAS["StopperingLinearAxisAAS (component, LinearAxis)"]
     StopperingLinearAxisAASHome["Home"]
     StopperingLinearAxisAASMoveAxis["MoveAxis"]
-  end
-  subgraph StopperingPistonAAS["StopperingPistonAAS (component, StopperingPiston)"]
-    StopperingPistonAASPressStopper["PressStopper"]
-    StopperingPistonAASRetractPiston["RetractPiston"]
+    StopperingLinearAxisAASInsertStopper["InsertStopper"]
   end
   subgraph StopperingArmAAS["StopperingArmAAS (component, StopperArm)"]
+    StopperingArmAASLoadStopper["LoadStopper"]
     StopperingArmAASTurnArm["TurnArm"]
   end
   subgraph CO_StopperingModuleAAS["StopperingModuleAAS: module level skills"]
@@ -585,28 +581,27 @@ flowchart BT
   subgraph CA_StopperingModuleAAS["StopperingModuleAAS: capabilities (offered)"]
     StopperingModuleAAScapStoppering(["Stoppering"])
   end
-  StopperingModuleAASStoppering -- "1" --> StopperingArmAASTurnArm
+  StopperingModuleAASStoppering -- "1" --> StopperingArmAASLoadStopper
   StopperingModuleAASStoppering -- "2" --> StopperingLinearAxisAASMoveAxis
-  StopperingModuleAASStoppering -- "3" --> StopperingPistonAASPressStopper
+  StopperingModuleAASStoppering -- "3" --> StopperingLinearAxisAASInsertStopper
   StopperingModuleAASStoppering -- "4" --> StopperingLinearAxisAASHome
-  StopperingModuleAASStoppering -- "5" --> StopperingArmAASTurnArm
   StopperingModuleAAScapStoppering -- realized by --> StopperingModuleAASStoppering
 ```
 
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
-| Stoppering() | the module | Composite | TurnArm (Angle = 180.0, Settle = 15.0) → MoveAxis (Position = 50.0) → PressStopper → Home → TurnArm (Angle = 0.0, Settle = 15.0) | Home |
+| Stoppering() | the module | Composite | LoadStopper → MoveAxis (Position = 40.0) → InsertStopper (Position = 50.0) → Home | Home |
 | Home() | StopperingLinearAxisAAS | Primitive | – (Postcondition AtHome; Timeout 60s) | – |
 | MoveAxis(Position = 0.0 mm) | StopperingLinearAxisAAS | Primitive | – (Precondition Homed; Postcondition NOT Moving AND ABS(ActualPosition - Position) < 0.001; Timeout 30s) | – |
-| PressStopper() | StopperingPistonAAS | Primitive | – (After 3.0) | – |
-| RetractPiston() | StopperingPistonAAS | Primitive | – (After 3.0) | – |
+| InsertStopper(Position = 50.0 mm) | StopperingLinearAxisAAS | Primitive | – (Precondition Homed; Postcondition NOT Moving AND ABS(ActualPosition - Position) < 0.001; Timeout 30s) | – |
+| LoadStopper() | StopperingArmAAS | Primitive | – (After 5.0) | – |
 | TurnArm(Angle = 0.0 deg, Settle = 1.0 s) | StopperingArmAAS | Primitive | – (After Settle) | – |
 
 - **Capability Stoppering** (`https://smartproductionlab.aau.dk/semantics/Stoppering`), realized by Stoppering: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; StopperDiameter 6.0 to 20.0 mm; Pre ContentVolume > 0.0, Post Stoppered = true.
-- **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (RetractPiston → Home → TurnArm (Angle = 0.0, Settle = 2.0)), Start, Stop (Home), Abort, Clear, SetMode.
-- **Components:** LinearAxis → `StopperingLinearAxisAAS`, Piston → `StopperingPistonAAS`, Arm → `StopperingArmAAS`.
+- **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (Home → TurnArm (Angle = 0.0, Settle = 2.5)), Start, Stop (Home), Abort, Clear, SetMode.
+- **Components:** LinearAxis → `StopperingLinearAxisAAS`, Arm → `StopperingArmAAS`.
 - **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (480, 960, 0), Yaw -90 relative to TableBase; LinearAxisMount (Mount) at (300, 120, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisMount, Z = LinearAxis_ActualPosition; Press (ProcessingPoint) at (300, 120, 50) relative to ModuleBase.
-- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 32 actions and 49 properties; 41 time series with 145 fields (State/Module, State/Procedures, State/Stoppering, State/Home, State/MoveAxis, State/PressStopper, State/RetractPiston, State/TurnArm, Measurements/LinearAxis, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Stoppering_Start, Log/Stoppering_Stop, Log/Stoppering_Abort, Log/Stoppering_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/PressStopper_Start, Log/PressStopper_Stop, Log/PressStopper_Abort, Log/PressStopper_Reset, Log/RetractPiston_Start, Log/RetractPiston_Stop, Log/RetractPiston_Abort, Log/RetractPiston_Reset, Log/TurnArm_Start, Log/TurnArm_Stop, Log/TurnArm_Abort, Log/TurnArm_Reset); 41 mappings.
+- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 32 actions and 43 properties; 41 time series with 139 fields (State/Module, State/Procedures, State/Stoppering, State/Home, State/MoveAxis, State/LoadStopper, State/InsertStopper, State/TurnArm, Measurements/LinearAxis, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Stoppering_Start, Log/Stoppering_Stop, Log/Stoppering_Abort, Log/Stoppering_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/LoadStopper_Start, Log/LoadStopper_Stop, Log/LoadStopper_Abort, Log/LoadStopper_Reset, Log/InsertStopper_Start, Log/InsertStopper_Stop, Log/InsertStopper_Abort, Log/InsertStopper_Reset, Log/TurnArm_Start, Log/TurnArm_Stop, Log/TurnArm_Abort, Log/TurnArm_Reset); 41 mappings.
 - **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Stoppering built. Which block is which skill or step is the integrator's record, outside the AAS.
 
 ### CappingModuleAAS
