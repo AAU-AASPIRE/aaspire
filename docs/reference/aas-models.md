@@ -33,10 +33,10 @@ do not recognise. The overview is the [AAS pillar](../aas/index.md); a whole lin
 
     | What | Where it was read from |
     | --- | --- |
-    | Resource AASs: line, module, component | `modreg` in this repository and the AASs it builds for the example line; ARSO 0.14 (`ontology/ARSO`) |
+    | Resource AASs: line, module, component | `modreg` (aaspire-tools) and the AASs it builds for the example line; ARSO 0.14 (`ontologies/ARSO`) |
     | Product AAS, plan, stations of the planner | the demo data on the local AAS server (37 AASs, 31 sequences), which a newer planner than the pushed one wrote; and the planner's process sequence module (fork `basyx-aas-web-ui`, branch `feat/process-sequence-pharma`, commit `058a03e`) for its README and readers |
     | Product AAS and plan as built here | aas-model's `Product` and its templates (`templates/product`; `modreg/product.py` and `modreg/templates` until 28 Oct), and the three products of the example line (`cell/examples/products`) |
-    | Intended product and process models | APSO 0.2, AProSO 0.1 and PPRL 0.2 (`ontology/`), [aas-implementation-plan.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/archive/aas-implementation-plan.md) (30 Sep, the product and process parts). APSO and AProSO describe structures nothing builds and are to be remade (F5 in [next-steps.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/next-steps.md)) |
+    | Intended product and process models | APSO 0.2, AProSO 0.1 and PPRL 0.2 (`ontologies/`), [aas-implementation-plan.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/archive/aas-implementation-plan.md) (30 Sep, the product and process parts). APSO and AProSO describe structures nothing builds and are to be remade (F5 in [next-steps.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/next-steps.md)) |
     | Deviations of the generator's resource AAS from IDTA | [IDTA_CONFORMANCE.md](https://github.com/AAU-AASPIRE/ontologies/blob/main/ARSO/IDTA_CONFORMANCE.md) |
 
     Not seen: AASs on the lab's server, and the source of the planner version that is running locally.
@@ -328,7 +328,7 @@ recipe) and each part with a plan of its own are AASs.
   planner reads a missing value as empty).
 - **Meanings:** capabilities and their properties are named by supplemental semantic ids in the
   shared vocabulary (`https://smartproductionlab.aau.dk/semantics/<Name>`, kept in
-  `ontology/Vocabulary`), as the modules do.
+  `ontologies/Vocabulary`), as the modules do.
 - The Process Parameters semantic id is written `https://admin-shell-io/...` on purpose: that is
   the template's own spelling.
 
@@ -448,11 +448,11 @@ Inside the resource the chain continues with section 2.2: capability â†’ skill â
 6. **The interface terms aas-model writes that ARSO does not declare** (a property's key, type,
    title, observable and unit, an action's title, the browse path on a form: 299 elements of the
    filling module, 31 Oct). Skills and Control Configuration are declared in full.
-7. **Two forms of a skill, one ARSO.** This repository has ARSO 0.14; the AAS generation project's
+7. **Two forms of a skill, one ARSO.** `ontologies` has ARSO 0.14; the AAS generation project's
    pushed copy is still 0.7 (its update to 0.8 is in a working copy, not committed). It builds the
    short form of a skill, which both versions keep valid; its validation accepts both forms, and
-   tells a module, a component and a system apart by the asset type. `modlink` (HMI repository, a
-   submodule here since 19 Oct) reads the Skills as they are since 0.9 with aas-model's Variables,
+   tells a module, a component and a system apart by the asset type. `modlink` (in aaspire-tools)
+   reads the Skills as they are since 0.9 with aas-model's Variables,
    and 0.8, 0.7 and the short form. The HMI's own committed reader, its built-in module
    descriptions and its simulator are still those of the modules before 8 Oct (its reader's
    rewrite for 0.8 is not committed).

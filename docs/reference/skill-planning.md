@@ -66,7 +66,7 @@ one submodel as in 02020's painting-station example; that split each primitive f
 ARSO 0.11 (27 Oct) allows it: `CapabilityRealizedBy` may point to a skill of a component, in the
 words ARSO already uses for the skill of a step, "of the same AAS or of an AAS that is a part of it in
 HierarchicalStructures (downward only)". It also declares the constraint elements and the conventions
-of section 3 (`ontology/ARSO/Modules/capabilities.ttl`).
+of section 3 (`ontologies/ARSO/Modules/capabilities.ttl`).
 
 ## 3. Constraints and state
 
@@ -315,7 +315,7 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
    FillWeight (a result), ContentVolume, Weighed, Stoppered, Capped, Inspected (of the product);
    `lab:realizes` on every skill type; each capability's constraints as `pprl:pre`, `pprl:post` and
    `pprl:invariant` with the expression a BasicConstraint holds; the process capabilities defined by
-   what they do to the product. Checked by `aas61499-tools/tests/test_modplan_vocabulary.py`.
+   what they do to the product. Checked by `aaspire-tools/tests/test_modplan_vocabulary.py`.
    Dispense's parameter keeps its meaning FillVolume for the derivation; the capability's property of
    that name is a Volume.
 2. **ARSO 0.11**: `Conditions` and `Completion`; `CapabilityRealizedBy` to a component's skill; the
@@ -327,7 +327,7 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
 4. **modplan** (`read`, `check`): the domain from the AAS alone, the checker.
 5. **modplan** (`plan`, `lift`, `compose`, `discover`): GTPyhop, the lifting, the skill described in the
    AAS and created online by `modsync reconfigure` (on FORTE:
-   `aas61499-tools/tests/test_modplan_live.py`); discovery, with the offers modreg adds. The command
+   `aaspire-tools/tests/test_modplan_live.py`); discovery, with the offers modreg adds. The command
    line: `python -m modplan`.
 6. HDDL and PDDL generation; a planner of each kind and VAL, for the evaluation (built with ENHSP,
    Aries and unified-planning's validator in place of VAL: section 6).
@@ -352,7 +352,7 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
 ## 10. Test cases with the filling module
 
 The module's skills are the ground truth: Dispensing (the spec) and the test skills DoubleDose
-(`aas61499-tools/tests/test_modsync.py`), Checked and Ready (`aas61499-tools/tests/test_modsync_flow_live.py`).
+(`aaspire-tools/tests/test_modsync.py`), Checked and Ready (`aaspire-tools/tests/test_modsync_flow_live.py`).
 
 | Case | Given | Expected |
 | --- | --- | --- |
@@ -373,6 +373,6 @@ The module's skills are the ground truth: Dispensing (the spec) and the test ski
 
 Each case also runs through HDDL and PDDL where it fits, every plan through VAL, and the times are
 recorded. As built (28 and 29 Oct): T1 to T14 are tests of `modplan`, GTPyhop's plans and the
-checker's findings (`aas61499-tools/tests/test_modplan.py`, `test_modplan_discover.py`); four cases
+checker's findings (`aaspire-tools/tests/test_modplan.py`, `test_modplan_discover.py`); four cases
 also run through ENHSP and Aries, every plan validated by unified-planning, timed by
 `cell/eval/planners.py` (section 6).

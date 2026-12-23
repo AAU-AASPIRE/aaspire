@@ -348,9 +348,9 @@ Why: FORTE is a compiled program. Each block type becomes C++ code (the 4diac ID
 "export"), which is compiled into FORTE together with the library. FORTE also checks every block it
 is asked to create against the type's hash, and refuses a type it does not know or whose hash differs.
 
-What is needed on the PC: the 4diac IDE 3.3 (`runtime/validate.ps1` names its path), the 4diac FORTE
-Build Environment in `C:\4diac-fbe` (it brings the compilers, also the cross compiler for the Pi),
-and PowerShell.
+What is needed on the PC: the 4diac IDE 3.3 (`forte-runtime/validate.ps1` names its path), the 4diac
+FORTE Build Environment in `C:\4diac-fbe` (it brings the compilers, also the cross compiler for the
+Pi), and PowerShell.
 
 1. **Regenerate** the projects from the spec:
 
@@ -362,23 +362,23 @@ and PowerShell.
 2. **Export and build FORTE for the PC** (to test with the simulator):
 
    ```powershell
-   runtime/build-modules.ps1
+   forte-runtime/build-modules.ps1
    ```
 
-   This runs `modgen`, has the 4diac IDE export the library and every module's types as C++ (headless,
-   `runtime/validate.ps1`: it also checks that the IDE loads every type and the system), and builds one
-   FORTE with all modules (`runtime/build-runtime.ps1`: FORTE 3.3.0 with the repository's patches, in
-   the build environment). It prints where the new `forte.exe` is.
+   This runs `modgen`, has the 4diac IDE export the library and every module's types as C++
+   (headless, `forte-runtime/validate.ps1`: it also checks that the IDE loads every type and the
+   system), and builds one FORTE with all modules (`forte-runtime/build-runtime.ps1`: FORTE 3.3.0
+   with the repository's patches, in the build environment). It prints where the new `forte.exe` is.
 3. **Test on the PC**: start the simulator and that FORTE, deploy the PC application and run the
    tests (`cell/tests`).
 4. **Build FORTE for the Pi** (aarch64, cross-compiled; the exports of step 2 are reused):
 
    ```powershell
-   runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate
-   runtime/package-runtime.ps1          # puts it into runtime/bin/forte-aarch64 (stripped) with its checksum
+   forte-runtime/build-modules.ps1 -Config pi/modules-pi -SkipValidate
+   forte-runtime/package-runtime.ps1          # puts it into forte-runtime/bin/forte-aarch64 (stripped) with its checksum
    ```
 
-   Commit `runtime/bin/forte-aarch64` and `runtime/bin/forte-aarch64.sha256`: a Pi can only run a
+   Commit `forte-runtime/bin/forte-aarch64` and `forte-runtime/bin/forte-aarch64.sha256`: a Pi can only run a
    program whose types its FORTE was built with.
 5. **Install it on the Pi**, with someone at the module (the program starts and may move the axis):
 
@@ -397,4 +397,4 @@ and PowerShell.
 
 The export can also be done by hand in the 4diac IDE (*File > Export > 4diac FORTE*, choosing the
 types and a folder); the scripts do the same for every type, and the build takes the exported
-folders from `runtime/.cache/modules`.
+folders from `forte-runtime/.cache/modules`.
