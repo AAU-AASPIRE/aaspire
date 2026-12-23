@@ -116,6 +116,10 @@ the latest without asking.
 | reset | Stopped, Aborted | Resetting: every machine brought to Execute; from Aborted the units that were on the line go to quarantine; then Idle |
 | mode | Stopped, Aborted | every machine stopped and put in the mode (the module's `SetMode`), the line where it was |
 
+**An ordered abort:** each module is aborted under the session that runs its skill. Each shuttle ends the
+straight move it is in and nobody is sent on, and only a person's reset clears it. It is not a safety function:
+the emergency stop is.
+
 **One command at a time, but abort:** a command waits for the one under way; abort is taken at once, and
 neither the gateway nor an agent clears it with a reset, stop or mode change that was under way. **The stop is
 strict:** the line is Stopped only once every machine shows Stopped; a machine that refuses (a module already
@@ -130,8 +134,7 @@ reset brings the machines to Execute.
 **Faults while the line runs** are obstacles the agents work around rather than stops: a module out of
 Execute quotes Unavailable and the units plan without it (another module with the same skill takes over), a
 failed step is planned again elsewhere, a shuttle out of service stays where it is and the others route round
-it (its unit goes to quarantine). Which faults should abort the line is still to be decided; abort does not
-halt shuttles already moving yet.
+it (its unit goes to quarantine). Which faults should abort the line is still to be decided.
 
 **Stock:** what a module uses up or fills is counted by its resource agent (`--stock`, a file per line;
 the lab's is deploy `aas/stock.yaml`): a supply that runs out (the stoppers, the caps, the doses, the
@@ -162,8 +165,10 @@ and the benchmark (`planned_bench`).
 
 ### Docks, queue and waiting places
 
-With `--table auto` nobody draws where the shuttles stop: the agents make the table's route layout from the modules'
-AASs, in about a second.
+The agents of an AAS server's line run on the planar table with
+`python -m aaspire_mas --aas <server> --table auto` (`--driver pmc` on Planar Motor's controller; without it,
+the simulated table). With `--table auto` nobody draws where the shuttles stop: the agents make the table's
+route layout from the modules' AASs, in about a second.
 
 <figure markdown="span">
   [![The lab's table from above with its four modules, a dock in front of each, the Infeed's queue and two waiting
