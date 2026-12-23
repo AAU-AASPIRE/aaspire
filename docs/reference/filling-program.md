@@ -157,7 +157,7 @@ their hardware in [modules.md](modules.md).
 ## 1. The whole program in one picture
 
 The program runs in FORTE (the IEC 61499 runtime) on the filling module's Raspberry Pi 5
-(172.20.100.181). FORTE also runs an OPC UA server, `opc.tcp://172.20.100.181:4840`; everything of
+(`<filling Pi>` below stands for its address). FORTE also runs an OPC UA server, `opc.tcp://<filling Pi>:4840`; everything of
 the module is below `/Objects/Filling` there.
 
 ```
@@ -1546,8 +1546,15 @@ into one `FAILED` (section 7.8).
 
 ## 9. The stoppering and capping modules
 
-The stoppering module (the project `cell/control/StopperingModule`, its Pi 5 at 172.20.100.155) and
-the capping module (`cell/control/CappingModule`, its Pi at 172.20.100.152) are built in
+!!! note "The stoppering module has changed since"
+    The pictures and steps of sections 9 and 10 are of the stoppering module as it was until 17 December 2026: it
+    pressed the stopper in with a **piston** (`EQ_Piston`, `EC_Piston` ...). Today a servo arm loads the stopper and
+    the axis presses it in (`EQ_Arm`, `EC_Arm` ...; [the module today](modules.md#stoppering-module-stoppering-pi)).
+    How you make new equipment and a new primitive is the same. To follow section 10 word for word, take the project
+    from [the commit before the change](https://github.com/AAU-AASPIRE/aseptic-line/tree/53bb575/cell/control/StopperingModule).
+
+The stoppering module (the project `cell/control/StopperingModule`, on a Pi 5 of its own) and
+the capping module (`cell/control/CappingModule`, on its own Pi) are built in
 the same way as the filling module. Everything in section 7 is the same, block for block. Their own
 types, what section 8 describes for the filling module, are in their own packages, `stoppering::`
 and `capping::`: some are like the filling ones, others are new.
@@ -2333,19 +2340,19 @@ calls through the blocks.
 skill moves the head and the piston.
 
 1. In the IDE: the device `FORTE_PI` has the Pi's address in `MGR_ID` (the stoppering Pi
-   `"172.20.100.155:61499"`, the capping Pi `"172.20.100.152:61499"`), and `Stoppering_pi` is
+   `"<stoppering Pi>:61499"`, the capping Pi `"<capping Pi>:61499"`), and `Stoppering_pi` is
    mapped to it. Save.
 2. In PowerShell:
 
    ```powershell
-   .\deploy-pi.ps1 -Pi <login>@172.20.100.155 -Project C:\path\to\StopperingModule
+   .\deploy-pi.ps1 -Pi <login>@<stoppering Pi> -Project C:\path\to\StopperingModule
    ```
 
    It makes the Pi's program from `Stoppering_pi`, builds FORTE for the Pi with your types, and
    restarts FORTE on the Pi with both. It asks before it restarts FORTE.
 
 After this the module is Stopped and free: occupy, reset and start it as on the PC, at
-`opc.tcp://172.20.100.155:4840`. When only the application changed (section 11.3), *Deploy* from the
+`opc.tcp://<stoppering Pi>:4840`. When only the application changed (section 11.3), *Deploy* from the
 IDE, or `.\deploy-pi.ps1 ... -SkipBuild` to make it the program the Pi starts with. What went wrong,
 and what to do, is in the kit's README (section 6 there).
 
