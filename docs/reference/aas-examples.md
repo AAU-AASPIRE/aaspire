@@ -1,6 +1,6 @@
 # The example line: its AASs
 
-24 AASs, the example line's reference models, to copy from when you describe a line of your own: the line, the planar table and its shuttles, the modules
+23 AASs, the example line's reference models, to copy from when you describe a line of your own: the line, the planar table and its shuttles, the modules
 (filling, stoppering, capping, inspection, and the robots' loading and unloading),
 the components of each module, three products (a 2 mL vial, a prefilled syringe of 1 mL, a
 cartridge of 3 mL) and the process of each on the line. A process AAS binds a product's recipe to
@@ -11,7 +11,7 @@ process whose Validation says otherwise is refused. Every AAS is an instance of 
 What the submodels are and how they link is in [aas-models.md](aas-models.md).
 
 This file is written by `python cell/examples/describe.py`. The modules' and their components'
-AASs are built by `modreg` from the module specs (`cell/modules`, `cell/modules/planned`), the
+AASs are built by `modreg` from the module specs (`cell/modules`), the
 table's and the shuttles' from what the planar controller says; the products and the processes are
 written out in Python (`cell/examples/products`, `cell/examples/processes`).
 `python cell/examples/example_line.py --out <folder> --publish <server>` builds them all and puts
@@ -62,7 +62,9 @@ FillingLineAAS
     CappingLinearAxisAAS: Home(), MoveAxis(Position = 0.0 mm)
     CappingCrimperAAS: Crimp(Duration = 1.5 s)
   InspectionModuleAAS at (1200, 240, 0), Yaw 180 relative to TableBase
-    skill Inspection() → TopPassed, SidePassed
+    skill Inspection() → Passed, ImageNo, Forced
+    skill FailNext()
+    skill FailEvery(Vials = 0.0)
     skill Occupy()
     skill Release()
     skill Reset()
@@ -71,8 +73,7 @@ FillingLineAAS
     skill Abort()
     skill Clear()
     skill SetMode(Mode = 1)
-    InspectionTopCameraAAS: CaptureTop() → Passed
-    InspectionSideCameraAAS: CaptureSide() → Passed
+    InspectionSideCameraAAS: CaptureSide() → Passed, ImageNo, Forced, ArmFailure(), SetFailureRate(Vials = 0.0)
   UnloadingModule (not described yet)
   PlanarTableAAS
     skill Occupy()
@@ -106,7 +107,6 @@ FillingLineAAS
 | `StopperingArmAAS` | component/stopperarm | CapabilityDescription, Skills |
 | `CappingLinearAxisAAS` | component/linearaxis | CapabilityDescription, Skills |
 | `CappingCrimperAAS` | component/capcrimper | CapabilityDescription, Skills |
-| `InspectionTopCameraAAS` | component/camera | CapabilityDescription, Skills |
 | `InspectionSideCameraAAS` | component/camera | CapabilityDescription, Skills |
 | `Vial2mLAAS` | product | Nameplate, HierarchicalStructures, ProcessParameters, CapabilityDescription, ProductionSequence |
 | `PrefilledSyringe1mLAAS` | product | Nameplate, HierarchicalStructures, ProcessParameters, CapabilityDescription, ProductionSequence |
@@ -645,39 +645,44 @@ flowchart BT
 
 ### InspectionModuleAAS
 
-`https://smartproductionlab.aau.dk/aas/InspectionModuleAAS`, asset `https://smartproductionlab.aau.dk/assets/InspectionModule`. **Planned only:** described from a spec; there is no program and no hardware behind it yet.
+`https://smartproductionlab.aau.dk/aas/InspectionModuleAAS`, asset `https://smartproductionlab.aau.dk/assets/InspectionModule`. Built: its program is generated from its spec and runs on FORTE, on the PC against the simulator.
 
 ```mermaid
 flowchart BT
-  subgraph InspectionTopCameraAAS["InspectionTopCameraAAS (component, Camera)"]
-    InspectionTopCameraAASCaptureTop["CaptureTop"]
-  end
   subgraph InspectionSideCameraAAS["InspectionSideCameraAAS (component, Camera)"]
     InspectionSideCameraAASCaptureSide["CaptureSide"]
+    InspectionSideCameraAASArmFailure["ArmFailure"]
+    InspectionSideCameraAASSetFailureRate["SetFailureRate"]
   end
   subgraph CO_InspectionModuleAAS["InspectionModuleAAS: module level skills"]
     InspectionModuleAASInspection["Inspection"]
+    InspectionModuleAASFailNext["FailNext"]
+    InspectionModuleAASFailEvery["FailEvery"]
   end
   subgraph CA_InspectionModuleAAS["InspectionModuleAAS: capabilities (offered)"]
     InspectionModuleAAScapInspection(["Inspection"])
   end
-  InspectionModuleAASInspection -- "1" --> InspectionTopCameraAASCaptureTop
-  InspectionModuleAASInspection -- "2" --> InspectionSideCameraAASCaptureSide
+  InspectionModuleAASInspection -- "1" --> InspectionSideCameraAASCaptureSide
+  InspectionModuleAASFailNext -- "1" --> InspectionSideCameraAASArmFailure
+  InspectionModuleAASFailEvery -- "1" --> InspectionSideCameraAASSetFailureRate
   InspectionModuleAAScapInspection -- realized by --> InspectionModuleAASInspection
 ```
 
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
-| Inspection() → TopPassed, SidePassed | the module | Composite | CaptureTop (Passed → TopPassed) → CaptureSide (Passed → SidePassed) | – |
-| CaptureTop() → Passed | InspectionTopCameraAAS | Primitive | – (Postcondition Done; Timeout 3s) | – |
-| CaptureSide() → Passed | InspectionSideCameraAAS | Primitive | – (Postcondition Done; Timeout 3s) | – |
+| Inspection() → Passed, ImageNo, Forced | the module | Composite | CaptureSide (Passed → Passed, ImageNo → ImageNo, Forced → Forced) | – |
+| FailNext() | the module | Composite | ArmFailure | – |
+| FailEvery(Vials = 0.0) | the module | Composite | SetFailureRate (Vials ← Vials) | – |
+| CaptureSide() → Passed, ImageNo, Forced | InspectionSideCameraAAS | Primitive | – (Precondition Ready AND NOT Done; Postcondition Done; Timeout 5s) | – |
+| ArmFailure() | InspectionSideCameraAAS | Primitive | – (Postcondition Armed; Timeout 2s) | – |
+| SetFailureRate(Vials = 0.0) | InspectionSideCameraAAS | Primitive | – (Postcondition ABS(FailingEvery - Vials) <= 0.5 AND NOT Armed; Timeout 2s) | – |
 
 - **Capability Inspection** (`https://smartproductionlab.aau.dk/semantics/Inspection`), realized by Inspection: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; InspectionMethod vision; Post Inspected = true.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode.
-- **Components:** TopCamera → `InspectionTopCameraAAS`, SideCamera → `InspectionSideCameraAAS`.
+- **Components:** SideCamera → `InspectionSideCameraAAS`.
 - **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (1200, 240, 0), Yaw 180 relative to TableBase; Inspect (ProcessingPoint) at (360, 120, 0) relative to ModuleBase.
-- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 20 actions and 23 properties; 26 time series with 83 fields (State/Module, State/Inspection, State/CaptureTop, State/CaptureSide, Measurements/TopCamera, Measurements/SideCamera, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Inspection_Start, Log/Inspection_Stop, Log/Inspection_Abort, Log/Inspection_Reset, Log/CaptureTop_Start, Log/CaptureTop_Stop, Log/CaptureTop_Abort, Log/CaptureTop_Reset, Log/CaptureSide_Start, Log/CaptureSide_Stop, Log/CaptureSide_Abort, Log/CaptureSide_Reset); 26 mappings.
-- **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Inspection built. Which block is which skill or step is the integrator's record, outside the AAS.
+- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 32 actions and 40 properties; 40 time series with 136 fields (State/Module, State/Inspection, State/FailNext, State/FailEvery, State/CaptureSide, State/ArmFailure, State/SetFailureRate, Measurements/SideCamera, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Inspection_Start, Log/Inspection_Stop, Log/Inspection_Abort, Log/Inspection_Reset, Log/FailNext_Start, Log/FailNext_Stop, Log/FailNext_Abort, Log/FailNext_Reset, Log/FailEvery_Start, Log/FailEvery_Stop, Log/FailEvery_Abort, Log/FailEvery_Reset, Log/CaptureSide_Start, Log/CaptureSide_Stop, Log/CaptureSide_Abort, Log/CaptureSide_Reset, Log/ArmFailure_Start, Log/ArmFailure_Stop, Log/ArmFailure_Abort, Log/ArmFailure_Reset, Log/SetFailureRate_Start, Log/SetFailureRate_Stop, Log/SetFailureRate_Abort, Log/SetFailureRate_Reset); 40 mappings.
+- **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Inspection built, FailNext built, FailEvery built. Which block is which skill or step is the integrator's record, outside the AAS.
 
 ## The products and their processes
 

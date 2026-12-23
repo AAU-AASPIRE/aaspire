@@ -23,13 +23,13 @@ state is in the lab's network notes):
 | Stoppering | servo arm, linear axis | generated, runs on FORTE on its Pi and with the simulator |
 | Stoppering 2 | as Stoppering (`cell/modules/stoppering-2.yaml`) | generated (11 Dec), runs on FORTE on its Pi |
 | Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Inspection | top camera, side camera | planned: `cell/modules/planned/inspection.yaml`, no program; the cameras in a Python service, the images to a store ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Inspection | side camera (USB) | generated (23 Dec), runs with the simulator; its Pi and camera are not set up yet. A camera service beside FORTE takes and judges the image and sends it to an image store over HTTP; `cell/modules/inspection.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Unloading | KUKA robot (KUKA4), gripper | run in Python: as loading, `cell/modules/python/unloading.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Scrapping | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/scrapping.yaml`; takes a rejected vial off its shuttle into a bin, and offers no capability a product requires ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Scrapping | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/scrapping.yaml`; takes a rejected vial off its shuttle into a bin; it offers `Rejecting`, which the agents look for when a vial did not pass ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 
 <figure markdown="span">
   [![The kinds of module side by side: filling, stoppering, capping, inspection and a robot](../figures/modules.svg)](../figures/modules.svg)
-  <figcaption>The kinds of module on the line. Inspection is planned.</figcaption>
+  <figcaption>The kinds of module on the line.</figcaption>
 </figure>
 
 The vials ride between them on the shuttles of the planar table (`planar-controller/`, Python over

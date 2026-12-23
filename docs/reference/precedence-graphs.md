@@ -210,7 +210,7 @@ The process AAS's Validation reports rules 2, 3 and 5, and that every step is bo
 - **The vial's Assembly sequence:**
   - Filling has no joint, since it incorporates the liquid.
   - Stoppering makes J_Stopper (press fit) and Capping makes J_Seal (crimp).
-  - Inspection outputs TopPassed and SidePassed.
+  - Inspection outputs Passed, with the image's number and whether the failure was forced.
 - **The flip-off seal** is bought: it has an AAS with a bill of material and no sequence.
 
 **The example models** are in `cell/examples/precedence/`, one Python file per AAS:
