@@ -66,7 +66,12 @@ A skill primitive is a block type. It is the unit a module level skill is built 
    and `R_<result>` per result.
 4. It publishes `State`, `ErrorID`, `Parameters/<p>` and `Results/<r>` below `UaRoot` + `UaPath`
    when `UaEnable` is set, and offers the methods `Start`, `Stop`, `Abort` and `Reset` there when
-   `Methods` is set. A client's `Start` is refused with 9 WrongMode when the module's unit mode is
+   `Methods` is set. `Start` answers `[Accepted, ErrorID, results...]`: at once when it refuses, else
+   when the run it started has ended (an action, D9: ErrorID 0 when it succeeded, why it failed,
+   Interrupted when it was stopped or aborted), with the run's results. Stop, Abort and Reset answer
+   `[Accepted, ErrorID]` at once. (`SKILL_Core` holds the answer in its `Answer`, a
+   `SKILL_StartAnswer`; FORTE keeps the call open meanwhile, forte-runtime's patch 0011.)
+   A client's `Start` is refused with 9 WrongMode when the module's unit mode is
    not in `Modes`, a sum of 1 Production, 2 Maintenance and 4 Manual. A step its parent starts is
    not asked: the parent was.
 5. It takes its equipment under the name `Holder` and gives it up with its last command when it
@@ -123,8 +128,9 @@ In the IDE they are shown in four groups: Core (`Control`), Start (`UaStart`, th
 ### Connections
 
 1. Start method: `Control.StartMethodId` → `UaStart.ID`; `UaStart.RD_1` → `Control.Session`;
-   `Control.START_RSP` → `UaStart.RSP` with `Control.Accepted` → `UaStart.SD_1` and
-   `Control.StartError` → `UaStart.SD_2`.
+   `Control.START_RSP` → `UaStart.RSP` with `Control.Accepted` → `UaStart.SD_1`,
+   `Control.StartError` → `UaStart.SD_2` and each result, in declared order, → `UaStart.SD_<k+2>`
+   (`Execute.<r>`; in a primitive `Contract.R_<r>`). `UaStart` is a `SERVER_<2 + results>_<1 + parameters>`.
 2. Parameters, in declared order. Check: `UaStart.IND` → first `.CHECK`; each `.CHECKED` → the
    next `.CHECK` with `.AllInRange` → `.PreviousInRange`; the last `.CHECKED` → `Control.START_REQ`
    with `.AllInRange` → `Control.ParamsInRange`. Latch: `Control.RUN` → first `.LATCH`; each

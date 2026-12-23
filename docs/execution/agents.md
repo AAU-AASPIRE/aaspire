@@ -164,8 +164,8 @@ In simulation, `--reject-every N` does the same.
 python -m aaspire_mas.gateway --connect tcp/localhost:7447 --http 8096
 curl.exe http://localhost:8096/line                                         # state, mode, machines, last commands
 curl.exe -X POST http://localhost:8096/line/command -H "Content-Type: application/json" -d '{\"command\": \"stop\", \"by\": \"me\", \"why\": \"BCO\"}'
-curl.exe -X POST http://localhost:8096/line/stock -H "Content-Type: application/json" -d '{\"agent\": \"stopperingmoduleaas\", \"action\": \"refill\", \"arguments\": {\"count\": 7}, \"by\": \"me\", \"why\": \"a new bag\"}'
-curl.exe -X POST http://localhost:8096/line/skill -H "Content-Type: application/json" -d '{\"agent\": \"inspectionmoduleaas\", \"skill\": \"FailNext\", \"arguments\": {}, \"by\": \"me\", \"why\": \"showcase\"}'
+curl.exe -X POST http://localhost:8096/line/stock -H "Content-Type: application/json" -d '{\"agent\": \"stopperingmodule\", \"action\": \"refill\", \"arguments\": {\"count\": 7}, \"by\": \"me\", \"why\": \"a new bag\"}'
+curl.exe -X POST http://localhost:8096/line/skill -H "Content-Type: application/json" -d '{\"agent\": \"inspectionmodule\", \"skill\": \"FailNext\", \"arguments\": {}, \"by\": \"me\", \"why\": \"showcase\"}'
 ```
 
 ## On the planar table

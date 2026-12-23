@@ -253,14 +253,18 @@ stoppering module's blocks use `loc[Stoppering/...]` and the two never mix, even
 ## 3. What a client can see and call
 
 Every method takes the caller's session id (`Session`, a text the client chose when it occupied the
-module) and answers at once with `[Accepted, ErrorID]`. Whether a skill then succeeds is seen in its
-`State`.
+module) and answers with `[Accepted, ErrorID]`. A skill's `Start` answers at once only when it
+refuses; when it accepts, it answers when the run has ended: `ErrorID` 0 when the skill succeeded,
+else why it failed (Interrupted when it was stopped or aborted), and the skill's results after them
+(Dispensing: `[TRUE, 0, FillWeight, ContentVolume]`). Every other method answers at once. While a
+Start waits, the module serves everything else: its `State` shows the run, and `Stop` and `Abort` end it.
 
 | OPC UA node below `/Objects/Filling` | Kind | Served by the block | What it does |
 | --- | --- | --- | --- |
 | `Occupation/Occupy(Session)` | method | `Occupation.Occupy` | Occupy the module with this session id (when it is free, or again by the owner) |
 | `Occupation/Release(Session)` | method | `Occupation.Release` | Give the module up (only the owner) |
-| `Occupation/Occupied` | variable | `Occupation.PubUa` | Whether it is occupied (the session id is never shown) |
+| `Occupation/Occupied` | variable | `Occupation.PubUa` | Whether it is occupied |
+| `Occupation/OccupiedBy` | variable | `Occupation.PubOwnerUa` | The occupant's session (the unit's uuid), empty when free |
 | `Module/Reset`, `Start`, `Stop`, `Abort`, `Clear` (Session) | methods | `Module.Reset` ... `Module.Clear` | Change the PackML state (only the owner, only where PackML allows it) |
 | `Module/State` | variable | `Module.PubUa` | The PackML state |
 | `Module/SetMode(Session, Mode)` | method | `Module.SetMode` | Change the unit mode (only the owner, only while Stopped) |
@@ -306,7 +310,7 @@ the module's unit mode).
 3. `Occupation.Logic` accepts if nobody occupies the module (or `hmi-1` already does) and answers
    `[TRUE, 0]` through `Occupation.Occupy` back to the client; otherwise `[FALSE, 5]`.
 4. `Occupation.PubOwner` writes `hmi-1` on `loc[Filling/owner]`; every skill and `Module` keep it
-   (their `Owner` blocks). `Occupation.PubUa` sets `Occupation/Occupied` to TRUE.
+   (their `Owner` blocks). `Occupation.PubUa` sets `Occupation/Occupied` to TRUE and `Occupation.PubOwnerUa` `Occupation/OccupiedBy` to the session.
 
 From now on every command must carry `hmi-1`; any other session gets error 5.
 
@@ -336,9 +340,10 @@ The client calls `Skills/Dispensing/Start(hmi-1, 2.0)`: fill 2 mL.
    values were in range.
 3. **The start is checked.** `Dispensing.Control` (`SKILL_Core`) accepts only if `hmi-1` occupies
    the module (it knows the owner from `loc[Filling/owner]`), the module is in Execute (from
-   `loc[Filling/state]`), Dispensing is not running, and the value was in range. Its answer goes
-   back through `Dispensing.UaStart` to the client: `[TRUE, 0]`, or `[FALSE, <code>]` and nothing
-   happens.
+   `loc[Filling/state]`), Dispensing is not running, and the value was in range. A refusal goes
+   back through `Dispensing.UaStart` to the client at once, `[FALSE, <code>]`, and nothing happens.
+   An acceptance is held by `Dispensing.Control`'s `Answer` (a `SKILL_StartAnswer`) until the
+   run ends (step 12).
 4. **The run begins.** `Dispensing.Control` sets `State` to Running (1), says +1 on
    `loc[Filling/activity]` (the module counts running skills), and fires `RUN`.
    `Dispensing.Volume` now holds 2.0 for the whole run; `Dispensing.PubParams` writes it to
@@ -376,6 +381,8 @@ The client calls `Skills/Dispensing/Start(hmi-1, 2.0)`: fill 2 mL.
     `Skills/Dispensing/Results/Weight`, and `Dispensing.Control` sets Succeeded (3). It says on
     `loc[Filling/release]` that `Dispensing` gives up its equipment, so every equipment block it held
     switches off and is free; it says -1 on the activity channel; after 1.5 s it is Idle (0) again.
+    With Succeeded, `Answer` answers the client's call through `Dispensing.UaStart`: `[TRUE, 0]`
+    and the results.
 
 If a step fails (a timeout, the axis not homed, ...), the step's `FAILURE` goes through the
 `Dispensing.Execute.Fail1` to `Fail3` blocks (which join the four steps' failures into one) to
@@ -717,7 +724,7 @@ waits until it is handed back. The key here is a session id, a text the client m
 Its inputs are the module's name (`Module`, `"Filling"`), its OPC UA folder (`UaRoot`,
 `"/Objects/Filling"`) and whether to use OPC UA at all (`UaEnable`). It offers the methods
 `Occupation/Occupy(Session)` and `Occupation/Release(Session)`, remembers the owner, publishes
-`Occupation/Occupied` (never the session id itself: it works like a password) and tells every block
+`Occupation/Occupied` and `Occupation/OccupiedBy` (the owner's session id, the uuid of the unit it serves; empty when free) and tells every block
 of the module who the owner is, on `loc[Filling/owner]`.
 
 ![Inside MOD_Occupation](figures/4diac_figs/occupation.png)
@@ -730,19 +737,20 @@ of the module who the owner is, on `loc[Filling/owner]`.
 | `PubOwner` | `PUBLISH_1` | Tells every block the owner, on `loc[Filling/owner]` |
 | `SubQuery` | `SUBSCRIBE_0` | Hears a block that asks for the owner (on `loc[Filling/owner/query]`) |
 | `PubUa` | `PUBLISH_1` | Writes `Occupation/Occupied` |
+| `PubOwnerUa` | `PUBLISH_1` | Writes `Occupation/OccupiedBy` |
 
 How it runs: at start-up `Ids` builds the addresses, the methods are created and `Occupied` is
 written once (FALSE). A call of `Occupy` goes `Occupy.IND → Logic.OCCUPY_REQ`; `Logic` answers on
 `OCCUPY_RSP → Occupy.RSP` (back to the client) and, when something changed, fires `CHG`:
-`PubOwner` and `PubUa` send the new owner and `Occupied`. When a block that starts later asks
+`PubOwner`, `PubUa` and `PubOwnerUa` send the new owner, `Occupied` and `OccupiedBy`. When a block that starts later asks
 (`SubQuery.IND → Logic.QUERY_REQ`), `CHG` fires once more, so the owner is sent again.
 
 #### `MOD_OccupationIds` (simple)
 
 ![MOD_OccupationIds](filling-program/type-MOD_OccupationIds.svg)
 
-Builds the five addresses once, at start-up: `opc_ua[CREATE_METHOD;/Objects/Filling/Occupation/Occupy]`,
-the same for `Release`, `opc_ua[WRITE;/Objects/Filling/Occupation/Occupied]`, `loc[Filling/owner]`
+Builds the six addresses once, at start-up: `opc_ua[CREATE_METHOD;/Objects/Filling/Occupation/Occupy]`,
+the same for `Release`, `opc_ua[WRITE;/Objects/Filling/Occupation/Occupied]`, the same for `OccupiedBy`, `loc[Filling/owner]`
 and `loc[Filling/owner/query]`. Because they are built from `Module` and `UaRoot`, the same block
 works in every module.
 

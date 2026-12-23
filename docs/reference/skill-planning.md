@@ -48,7 +48,7 @@ components, each capability beside the skill that realizes it (since 23 Nov):
 | AAS | CapabilitySet | Capabilities | Role | Realized by |
 | --- | --- | --- | --- | --- |
 | The module's | `OfferedCapabilities` | Process capabilities: Filling | Offered | A composite skill of the module, if one exists; `ComposedOf` the components' capabilities its steps' primitives realize |
-| Each component's (`FillingLinearAxisAAS`, ...) | One, named after the component (`LinearAxis`, `Pump`, `Scale`) | The component's capabilities: Referencing, Positioning; Dosing; Taring, Weighing | NotAssigned (neither offered nor required) | The component's primitive, in its own Skills submodel |
+| Each component's (`FillingLinearAxis`, ...) | One, named after the component (`LinearAxis`, `Pump`, `Scale`) | The component's capabilities: Referencing, Positioning; Dosing; Taring, Weighing | NotAssigned (neither offered nor required) | The component's primitive, in its own Skills submodel |
 
 A component capability is a part of module capabilities, never offered to a product. A component's
 AAS holds its primitives and the capabilities they realize, so it is whole on its own and goes with

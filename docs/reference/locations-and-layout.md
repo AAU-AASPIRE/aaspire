@@ -22,14 +22,14 @@ another. The references make a tree, as ROS's tf does. Its root is the planar ta
 above the table is modelled (no building, no hall, no IDTA 02045).
 
 ```
-PlanarTableAAS   TableBase                                   the root
+PlanarTable   TableBase                                   the root
                  Flyway_<c>_<r>       relative to TableBase
-FillingModuleAAS ModuleBase           relative to TableBase (where the module stands, turned with it)
+FillingModule    ModuleBase           relative to TableBase (where the module stands, turned with it)
                  LinearAxisMount      relative to ModuleBase (fixed: Z along the stroke)
                  LinearAxis           relative to LinearAxisMount; Z follows LinearAxis_ActualPosition
                  Fill                 relative to ModuleBase (a translation)
-PlanarShuttle1AAS Xbot                relative to TableBase; X, Y, Yaw follow Xbot_X, Xbot_Y, Xbot_Rz
-FillingLineAAS   Infeed, Outfeed      relative to TableBase
+PlanarShuttle1    Xbot                relative to TableBase; X, Y, Yaw follow Xbot_X, Xbot_Y, Xbot_Rz
+FillingLine      Infeed, Outfeed      relative to TableBase
 ```
 
 - **Values:** X, Y, Z in mm and Roll, Pitch, Yaw in degrees, about the parent's fixed X, then Y, then
@@ -53,8 +53,8 @@ FillingLineAAS   Infeed, Outfeed      relative to TableBase
 
 ```python
 from modreg.frames import place, relative, where
-where(envs, "FillingModuleAAS", "Fill")                                 # in the root's frame
-relative(envs, ("PlanarTableAAS", "TableBase"), ("FillingModuleAAS", "Fill"))
+where(envs, "FillingModule", "Fill")                                 # in the root's frame
+relative(envs, ("PlanarTable", "TableBase"), ("FillingModule", "Fill"))
 place(env, "ModuleBase", (table_aas_id, "TableBase"), Location(x=-240.0, y=240.0, rz=0.0))   # west of flyway 1
 ```
 
@@ -125,8 +125,8 @@ it makes in code. It departs from the table above in one point: in the controlle
 module of its own (its root, occupation and state), and a client such as `modlink` reaches one root
 per AAS. So each shuttle's AAS is a module's, `PlanarShuttle<N>AAS`, which holds `MoveToPosition`
 itself: the shuttle is its xbot, so the xbot has no AAS of its own (until 28 Oct it was a component,
-`PlanarShuttle<N>XbotAAS`); the table's AAS,
-`PlanarTableAAS`, has the PMC as a part, the shuttles as parts found by their asset ids, and the
+`PlanarShuttle<N>Xbot`); the table's AAS,
+`PlanarTable`, has the PMC as a part, the shuttles as parts found by their asset ids, and the
 flyways (`Flyway_<column>_<row>`, co-managed, meaning `lab:Flyway`), each with a coordinate at its
 centre relative to the table's base. What differs from a FORTE module: the browse paths are in the controller's namespace (index
 2), there is no rule set, the errors include the controller's own (20 to 30), a skill has no
