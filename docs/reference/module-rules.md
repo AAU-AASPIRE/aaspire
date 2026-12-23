@@ -70,7 +70,7 @@ A skill primitive is a block type. It is the unit a module level skill is built 
    when the run it started has ended (an action, D9: ErrorID 0 when it succeeded, why it failed,
    Interrupted when it was stopped or aborted), with the run's results. Stop, Abort and Reset answer
    `[Accepted, ErrorID]` at once. (`SKILL_Core` holds the answer in its `Answer`, a
-   `SKILL_StartAnswer`; FORTE keeps the call open meanwhile, forte-runtime's patch 0010.)
+   `SKILL_StartAnswer`; FORTE keeps the call open meanwhile, forte-runtime's patch 0011.)
    A client's `Start` is refused with 9 WrongMode when the module's unit mode is
    not in `Modes`, a sum of 1 Production, 2 Maintenance and 4 Manual. A step its parent starts is
    not asked: the parent was.

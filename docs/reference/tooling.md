@@ -300,7 +300,7 @@ python deploy/aas.py up                  # start it (the first time: secrets to 
 python deploy/aas.py up --agents         # ... with the line's agents
 python deploy/aas.py status              # the containers, and every DMP mapping that does not run, with why
 python deploy/aas.py rows FillingModule   # the latest value of each field of the module's series
-python -m pytest cell/tests/test_dmp_live.py --module-forte-exe <forte.exe>   # a skill through the AAS, the rows in InfluxDB
+python -m pytest cell/tests/test_dmp_live.py --stack --module-forte-exe <forte.exe>   # a skill through the AAS, the rows in InfluxDB
 ```
 
 Two things the DMP needs (design log, 28 Oct): a module's components are published before the
