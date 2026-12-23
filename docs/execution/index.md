@@ -7,7 +7,7 @@ change your mind later.
 
 | Orchestrator | How it decides | In AASPIRE |
 | --- | --- | --- |
-| **Centralized** | A planner makes a policy for the order (PDDL, from the AASs); a behaviour tree runs it | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) and [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) (`main`: FOND; branch `execution-model`: ENHSP for the plan, CP-SAT for the schedule), or your own |
+| **Centralized** | A planner makes the process graph for the order (PDDL, from the AASs); it is scheduled and run as a behaviour tree per unit | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) and [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) (ENHSP for the plan, CP-SAT for the schedule), or your own |
 | **Multi-agent** | A product agent per unit asks for one step at a time; the resources' agents bid; the product agent chooses | [line agents](agents.md) (`aaspire_mas`) |
 
 <figure markdown="span">
