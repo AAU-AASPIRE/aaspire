@@ -308,7 +308,7 @@ module (its AIMC refers to their Operations; `modreg` and `example_line.py` do s
 keeps its OPC UA address, so the DMP reconnects when it restarts (a call made while it reconnects
 waits for it). After a republish the DMP takes up to about a minute to converge; if it still
 reports `degraded` or `stale` after that, `docker restart lab-dmp` reads everything anew.
-The DMP is built from aas-camel-dmp's branch `lab-modules` (six changes it needed for our modules).
+The DMP is built from aas-camel-dmp's `main`.
 The example line (`example_line.py --publish`) describes every module for its `pc` target
 (`localhost`, which in the DMP's container is the container itself), so its mappings run but reach
 no module: an Operation invoked on it fails rather than moving an axis. A module on its Pi is
