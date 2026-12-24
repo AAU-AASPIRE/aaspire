@@ -141,6 +141,12 @@ Execute quotes Unavailable and the units plan without it (another module with th
 failed step is planned again elsewhere, a shuttle out of service stays where it is and the others route round
 it (its unit goes to quarantine). Which faults should abort the line is still to be decided.
 
+**A shuttle taken off for maintenance** goes to the line's service point (a coordinate of the line's AAS that means
+`ServicePoint`; the layout keeps the free place nearest to it clear). On the order `to service` (`POST /line/shuttle` with
+`"to": "service"`) a shuttle that carries a vial finishes that vial first and is given no other; at the place it is out of
+service, the others drive round it, and a person can lift it off. Put back on the table, it takes work again after `back in
+service`. One stands there at a time; the next waits until it is taken off.
+
 **Stock:** what a module uses up or fills is counted by its resource agent (`--stock`, a file per line;
 the lab's is deploy `aas/stock.yaml`): a supply that runs out (the stoppers, the caps, the doses, the
 infeed robot's nest) or a collection that fills (the outfeed robot's nest), one unit per run that ended
