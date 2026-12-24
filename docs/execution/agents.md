@@ -199,7 +199,9 @@ route layout from the modules' AASs, in about a second.
 </figure>
 
 - **Docks** are the points where the modules work on the product, the shuttle turned towards the module. Where a
-  robot's point is not on the table, the end is where the line's AAS has its Infeed or Outfeed.
+  robot's point is not on the table, the end is where the line's AAS has its Infeed or Outfeed. No shuttle drives over
+  another module's dock, so a module can close the one beside it in. Of the two, the one that was there first is served;
+  the other is not, and the agents say why.
 - **The waiting places** are shared: any shuttle stands on any of them, a full one while its next module is taken, an
   empty one until it is loaded, and they leave in any order. They are chosen so that a shuttle gets from every dock to
   every other, and away from every waiting place, while shuttles stand on all the rest. The Infeed gets a queue of its own only where there is no room for enough of them.
