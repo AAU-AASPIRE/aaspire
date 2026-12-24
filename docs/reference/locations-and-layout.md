@@ -71,11 +71,11 @@ X 240, Y 120, and a filling module's fill point at X 300, Y 120, 60 mm past its 
 was the middle of the module's front (until 15 Dec); for part of 15 Dec it had the table's axes, with the
 points turned for each side.
 
-A robot module's base is its robot's base (KUKA's `$ROBROOT`, the middle of its plate), fixed where the
-robot is bolted whatever switch port its host is on (deploy's `places.yaml`, `fixed`). The lab's KUKAs stand
-turned 90° from the table's axes, their plates square to the table's slots and X towards the table, so a
-robot module's place or pick point is given in that turned base: Loading's `Place` at X 245, Y −245 from
-KUKA1 at (−125, −125) is (120, 120) on the table.
+A robot module's base means the same (since 22 Dec 2026): the back right corner of its square, which lies
+outside one of the table's corners. It is fixed there whatever switch port its host is on (deploy's
+`places.yaml`, `fixed`), with X along the table: Loading at (0, −240), yaw 90. Its place or pick point is given from that base: Loading's `Place` at
+X 360, Y −120 is (120, 120) on the table. The robot's own base (KUKA's `$ROBROOT`, the middle of its plate) is
+a frame of its own in the module's, `lab:RobotBase`: KUKA1's at X 115, Y 125, which is (−125, −125) on the table.
 
 ## 2. Points
 
