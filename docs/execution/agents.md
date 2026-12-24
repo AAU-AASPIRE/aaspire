@@ -197,7 +197,7 @@ route layout from the modules' AASs, in about a second.
 - **The waiting places** are shared: any shuttle stands on any of them, a full one while its next module is taken, an
   empty one until it is loaded, and they leave in any order. They are chosen so that a shuttle gets from every dock to
   every other, and away from every waiting place, while shuttles stand on all the rest. The Infeed gets a queue of its own only where there is no room for enough of them.
-  In simulation, 5 of 50 random lines (five modules, 2 to 6 shuttles) got stuck this way, against 17 with a queue for every shuttle.
+  In simulation, 3 of 50 random lines (five modules, 2 to 6 shuttles) got stuck this way, against 17 with a queue for every shuttle.
 - **What falls short is said in words:** "from Infeed to any station a shuttle waits until Stoppering is free", or
   "Capping is not served: its point is not on the table".
 - **A module at a new place** gets its dock while the line runs: the steps at the docks end, the shuttles stop for a
