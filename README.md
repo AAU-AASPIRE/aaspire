@@ -51,7 +51,8 @@ git clone https://github.com/AAU-AASPIRE/aaspire.git
 .\aaspire\workspace\clone.ps1 -Install          # every other repository beside it, the Python parts installed
 ```
 
-(`workspace/clone.sh --install` on Linux and macOS.) Each repository finds the others beside it:
+(`workspace/clone.sh --install` on Linux and macOS.) It needs Python 3.11 or newer, and installs the packages the parts
+and their tests need from PyPI as well (`workspace/dependencies.py` lists them). Each repository finds the others beside it:
 the tools find the ontologies in `../ontologies`, modgen the line's specs in `../aseptic-line/cell`,
 the Pi tooling FORTE in `../forte-runtime`.
 
