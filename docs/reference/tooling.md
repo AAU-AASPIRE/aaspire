@@ -172,12 +172,12 @@ section 3); without `--live` their robots and grippers are simulated, `--speed` 
 
 ```powershell
 python -m modpy serve cell/modules/python/loading.yaml cell/modules/python/unloading.yaml --port 4842
-python -m modreg manifest cell/modules/python/loading.yaml --with cell/modules/python/unloading.yaml --out manifest.json   # their profiles, one manifest
+python -m modreg package cell/modules/python/loading.yaml --with cell/modules/python/unloading.yaml --out packages   # Loading.aasx, Unloading.aasx
 ```
 
 Both modules are then below `opc.tcp://localhost:4842` (`/Objects/Loading`, `/Objects/Unloading`),
-laid out as a FORTE module's. `--announce` announces the server by mDNS, `--manifest` serves a
-manifest at `:8088/manifest.json`, as on a module's Pi. `--live Robot` drives each spec's `Robot` item
+laid out as a FORTE module's. `--announce` announces the server by mDNS, `--packages packages` serves
+the AASX files at `:8088/<Module>.aasx`, as on a module's Pi. `--live Robot` drives each spec's `Robot` item
 by its `device` (the KUKA's C3 Bridge) and leaves the rest simulated; `--service-port 8000` serves the
 modules' service as a Pi's (`/modules/<Module>/health`, `/position`).
 
@@ -191,6 +191,7 @@ GPIO chip, the PWM overlay, `fake-hwclock`). Then from this PC, with this PC's S
 ```powershell
 python deploy/pi.py install --spec aseptic-line/cell/modules/stoppering.yaml --forte forte-runtime/bin/forte-aarch64   # new FORTE into ~/forte, container rebuilt
 python deploy/pi.py module --spec aseptic-line/cell/modules/stoppering.yaml   # the program as boot file, container restarted
+python deploy/pi.py aas --spec aseptic-line/cell/modules/stoppering.yaml      # only its AASX file; FORTE runs on
 python deploy/pi.py status | log | stop | start --spec ...       # the container
 python -m modsync pull --host <module host>                      # check what runs
 ```
@@ -211,23 +212,23 @@ python -m modsync pull --host <module host>                      # check what ru
   (forte-runtime's `pi/compose.yaml`; FORTE segfaults when it is stopped).
 - sudo on a Pi needs a password the user gives when needed; it is never written to a file.
 - **Discovery.** FORTE announces its OPC UA server by mDNS (the container uses the host's network).
-  `pi.py module` also writes the module's manifest (its profiles) to `~/forte/manifest` and starts the
+  `pi.py module` also writes the module's AASX file (its AASs, pictures and CAD) to `~/forte/manifest` and starts the
   container `manifest` (busybox httpd), so `modreg serve --discover` finds the module and registers it
-  from `http://<Pi>:8088/manifest.json`. A Pi installed before 30 Oct needs `pi.py install` once for
+  from `http://<Pi>:8088/<Module>.aasx`. A Pi installed before 30 Oct needs `pi.py install` once for
   that container.
 
 **The robot modules** run no FORTE: they run in Python (`deploy/modpy/`), the lab's three together on
 the research server (`deploy/modpy/robots.compose.yaml`, its header says how). On a Pi instead, with
-Docker, in a clone of the repository (it is public), and the manifest made on this PC:
+Docker, in a clone of the repository (it is public), and the AASX file made on this PC:
 
 ```bash
-python -m modreg manifest cell/modules/python/loading.yaml --out manifest.json   # on this PC; copy it to
-                                                                                # deploy/modpy/manifest/ on the Pi
-docker compose -f deploy/modpy/compose.yaml up -d --build                       # on the Pi
+python -m modreg package cell/modules/python/loading.yaml --out packages   # on this PC; copy Loading.aasx to
+                                                                          # deploy/modpy/manifest/ on the Pi
+docker compose -f deploy/modpy/compose.yaml up -d --build                 # on the Pi
 ```
 
 The container (host network) serves the module on port 4840, announces it by mDNS and serves the
-manifest on 8088, so `modreg serve --discover` registers it as it registers a FORTE module. Which
+AASX file on 8088, so `modreg serve --discover` registers it as it registers a FORTE module. Which
 modules and port: `command:` in `deploy/modpy/compose.yaml` (beside the planar controller, which has
 4840, another `--port`). Without `--live` the robots are simulated.
 
@@ -326,7 +327,7 @@ python -m modreg serve --ontology ontologies/ARSO --basyx http://localhost:8081 
 python -m modsync pull --host <module host> --register http://localhost:8090    # a running module's AAS through it
 python -m modreg serve ... --discover                                            # also find the modules on the network and register them
 curl http://localhost:8090/discovered                                            # what it found
-python -m modreg manifest filling --target pi --out manifest.json                # what a module serves for that
+python -m modreg package filling --target pi --out packages                      # what a module serves for that: Filling.aasx
 ```
 
 `modsync reconfigure http://localhost:8081 ...` writes the changed submodels back to the server once

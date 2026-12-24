@@ -13,14 +13,14 @@ ways in which a client then reaches the module.
 </figure>
 
 1. A module starts: FORTE runs its program and announces its OPC UA server on the network (mDNS).
-2. The [registration service](registration.md) finds it, fetches the module's manifest (the profiles of
-   its AAS and its components' AASs, served beside FORTE), builds the AASs, checks them against ARSO
-   and publishes them on the AAS server.
+2. The [registration service](registration.md) finds it, fetches the module's AASX file (its AAS and its
+   components' AASs, with their pictures and CAD, served beside FORTE), checks the AASs against ARSO and
+   publishes them on the AAS server.
 3. The AAS server announces the new shell over MQTT. The [DMP](dmp.md) maps the module's interface; the
    agent manager starts the module's [resource agent](../execution/agents.md).
 
 Nothing in these steps is specific to one module: a module plugs in by itself as long as it serves its
-manifest. You can also register a module by hand, sending its profiles to the service
+AASX file. You can also register a module by hand, sending that file to the service
 ([register a module](../how-to/register.md)).
 
 ## Two ways to call a module

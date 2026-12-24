@@ -8,9 +8,9 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 
 <figure markdown="span">
   [![The server stack's containers on the left with the processes beside it; an edge device with its
-  FORTE container, ports and manifest server on the right, reached from a workstation over SSH](../figures/deploy.png)](../figures/deploy.png)
+  FORTE container, ports and file server on the right, reached from a workstation over SSH](../figures/deploy.png)](../figures/deploy.png)
   <figcaption>The stack runs the AAS server, the DMP, the time series, the brokers and the web UI; a
-  device runs FORTE in a container and serves its module's profiles; the registration service finds it.</figcaption>
+  device runs FORTE in a container and serves its module's AASX file; the registration service finds it.</figcaption>
 </figure>
 
 <figure markdown="span">
@@ -78,7 +78,7 @@ clock). Running it again updates FORTE and keeps the program.
 | `~/forte/boot/forte.fboot` | The module's program, loaded at every start |
 | port 61499 | FORTE's management protocol: no login, keep it on a trusted network |
 | port 4840 | The module's OPC UA server, announced by mDNS |
-| port 8088 | The manifest: the profiles of the module's AASs, for discovery |
+| port 8088 | `<Module>.aasx`: the module's AASs with their pictures and CAD, for discovery |
 
 From a workstation, over SSH (the device's address and login come from the module spec's `pi` target,
 or `--host` and `--user`):
@@ -96,7 +96,7 @@ in the spec's target. Step by step: [deploy a module to an edge device](../how-t
 ## A module's service and its place
 
 Each module's device also runs a small HTTP service of its own on port 8000 (`deploy/module_service`,
-`pi.py service`): `GET /` (which module, the device's MAC), `/aas` (its AASs' profiles), `/position` (where
+`pi.py service`): `GET /` (which module, the device's MAC), `/aas` (its AASX file), `/position` (where
 it stands, also `PUT`) and `/health` (its containers, its program, the module's state, the device). The
 registration (`deploy/register.py`) finds the services, reads from the network switch which port each device
 is plugged into, and writes the place that port stands for (`deploy/places.yaml`) to the module and to its
@@ -116,6 +116,6 @@ vial's own AAS holds; only the camera's key can write. The images of vials that 
 A module whose skills are a device's own programs, such as a robot's jobs, runs in Python instead of FORTE
 ([modpy](https://github.com/AAU-AASPIRE/aaspire-tools)), with the same OPC UA interface. The lab's three
 KUKA robot modules (Loading, Unloading, Scrapping) run in one container on the lab's server
-(`deploy/modpy/robots.compose.yaml`): one OPC UA server on port 4840, one manifest on 8088, and the module
+(`deploy/modpy/robots.compose.yaml`): one OPC UA server on port 4840, the three AASX files on 8088, and the module
 service for the three on 8000, each module at `/modules/<Module>/`. A robot module stands where its robot is
 bolted, whatever port its host is on: its place is fixed in `places.yaml` (`fixed`).

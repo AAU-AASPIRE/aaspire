@@ -83,16 +83,18 @@ The models of the table, the modules and the robots are not in the public reposi
 
 ## Pictures of the things
 
-Modules, robots, products, shuttles and the table have a picture each, the same in every app. The web UI has them built
-in; `modreg pictures` also stores them on the AAS server as the AASs' default thumbnails, so BaSyx's own views show
-them:
+Modules, robots, products, shuttles and the table have a picture each. The apps have drawings built in. On the AAS
+server each AAS has its picture as the shell's thumbnail, and its 3D models in the submodel *Provision of 3D Models*,
+which the AAS viewer shows and turns. An AAS gets them when it is published or
+[registered](../integration/registration.md#the-aasx-file). `modreg pictures` gives them to the AASs that are on a
+server already:
 
 ```powershell
 python -m modreg pictures --basyx http://localhost:8081 --say   # only say what would be sent
 python -m modreg pictures --basyx http://localhost:8081         # send those that are missing (--again: all)
 ```
 
-The registration service keeps an AAS's thumbnail when it registers the AAS again.
+The registration service keeps an AAS's thumbnail and models when it registers the AAS again without them.
 
 ## Running it
 

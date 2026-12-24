@@ -71,7 +71,7 @@ the paper).
 | 5. Install on the Pi | `forte-runtime/install.sh` on the Pi, or `python deploy/pi.py install` | FORTE in Docker with the Pi's GPIO lines and PWM channels | Built, on both Pi 5s (and the Pi 4 used until 22 Oct) |
 | 6. Deploy the program | `python deploy/pi.py module`, or `python -m modsync push` | A boot file with the application inside its container (`Filling_pi.Home`, as the 4diac IDE names it, so the IDE can monitor it); FORTE restarts and runs it. The resource's own START block starts the INIT chain; each IO block sets up the GPIO line or PWM channel its address names | Built |
 | 7. Describe it as an AAS | `modreg` (via `modsync describe` or `pull`) | The module's AAS and one per component (Section 3) | Built |
-| 8. Check and publish the AAS | `modreg serve` (registration service) | Checks the AAS against the resource ontology (ARSO) and publishes it to an AAS server (BaSyx). With `--discover` it finds a module by its FORTE's mDNS announcement and registers the manifest the Pi serves beside FORTE | Built (discovery 29 Oct); registration on the lab's server not done |
+| 8. Check and publish the AAS | `modreg serve` (registration service) | Checks the AAS against the resource ontology (ARSO) and publishes it to an AAS server (BaSyx). With `--discover` it finds a module by its FORTE's mDNS announcement and registers the AASX file the Pi serves beside FORTE | Built (discovery 29 Oct); registration on the lab's server not done |
 
 The program follows fixed rules ([module-rules.md](module-rules.md)): one application per module,
 equipment reached over local channels, every skill the same state machine and the same OPC UA

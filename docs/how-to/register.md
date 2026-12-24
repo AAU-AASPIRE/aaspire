@@ -24,7 +24,7 @@ python -m modreg serve --ontology ontologies/ARSO --basyx http://localhost:8081 
 
 The stack already runs one on port 8090 (the container `lab-skill-service`, without `--discover`): stop it
 first (`docker stop lab-skill-service`). Yours listens on port 8090. With `--discover` it finds every module on the network whose FORTE announces
-itself and registers it from the profiles the module serves.
+itself and registers it from the [AASX file](../integration/registration.md#the-aasx-file) the module serves.
 
 ## 3. A module by hand
 
@@ -34,8 +34,8 @@ python -m modreg register <module-spec.yaml> --service http://localhost:8090    
 python -m modsync pull --host <module host> --register http://localhost:8090          # what runs, registered
 ```
 
-`register` takes a module spec or a profile (`.json`). A profile that breaks a restriction of ARSO is
-refused, with the reasons.
+`register` takes a module spec, an AASX file (`python -m modreg package <module-spec.yaml> --out packages`
+writes one) or a profile (`.json`). An AAS that breaks a restriction of ARSO is refused, with the reasons.
 
 ## 4. The whole line
 
