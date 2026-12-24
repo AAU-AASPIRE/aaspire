@@ -32,6 +32,7 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | Mosquitto | 1883, 9001 | The AAS server's events (a shell or submodel created, changed, deleted) and the planar table's state; 9001 over WebSockets, for the web UI |
 | The skill service | 8090 | Registration and capability matching (`modreg serve`) |
 | The simulation service | 8097 | Runs the web UI's [simulated lines](../interfaces/web-ui.md#the-line-simulated) on the agents' own code (`python -m aaspire_mas.simulation`); apart from the line |
+| The scheduler's simulation service (with `--scheduler`) | 8099 | Runs the same simulated lines under the lab's own scheduler and behaviour trees (`python -m modsim` in aaspire-tools): bt-controller itself in simulated time; reads the lab's AASs and changes nothing. Its image is built on bt-controller's (`docker build -t bt-controller:main bt-controller`) |
 | The registration (on the lab's server only, `aas/server.yaml`) | | Finds the modules on the network, takes their places from the switch ports and keeps their AASs in step (`register.py`) |
 | Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
 | The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP; each module's stock from `aas/stock.yaml` |
