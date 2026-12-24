@@ -43,8 +43,8 @@ The DMP is built into the stack's `dmp` image and starts with BaSyx, InfluxDB an
 
 ```powershell
 python deploy/aas.py up                          # the stack, the DMP on :8085
-python deploy/aas.py status <Module>AAS          # what the DMP made of a module's mappings, and why one does not run
-python deploy/aas.py rows <Module>AAS            # the latest row of each of the module's series
+python deploy/aas.py status FillingModule        # what the DMP made of a module's mappings, and why one does not run
+python deploy/aas.py rows FillingModule          # the latest row of each of the module's series
 ```
 
 Its own README describes every mapping it can run.
