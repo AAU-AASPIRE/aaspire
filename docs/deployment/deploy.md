@@ -36,7 +36,8 @@ module's device, turned into an IEC 61499 module that runs FORTE. Repository
 | The registration (on the lab's server only, `aas/server.yaml`) | | Finds the modules on the network, takes their places from the switch ports and keeps their AASs in step (`register.py`) |
 | Zenoh router, Zenoh for the browser | 7447, 10000 | The [agents](../execution/agents.md) in other processes; the web UI reads their keys over WebSockets |
 | The agents (with `--agents`) | 8095 | The agents in a container of their own; orders over HTTP; each module's stock from `aas/stock.yaml` |
-| The gateway (with `--agents`) | 8096 | The line's state, its unit mode and its commands, and the modules' stock refilled, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)) |
+| The order manager (with `--orders`) | 8098 | Plans the web UI's orders and runs them on bt-controller (`modorder` in aaspire-tools) |
+| The gateway (with `--agents` or `--orders`) | 8096 | The line's state, its unit mode and its commands, and the modules' stock refilled, for the web UI's line controls ([line agents](../execution/agents.md#the-lines-state-and-its-modes)). With `--orders` alone the [behaviour tree](../execution/agents.md#under-the-behaviour-tree) is in charge at the first start |
 
 From the workspace folder:
 

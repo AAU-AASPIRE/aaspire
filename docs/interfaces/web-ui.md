@@ -20,7 +20,7 @@ the AASs on the server, so whatever you do in an app is visible to every other t
 | **Planner** | A product's recipe (its Production Sequence) as a graph, also in BPMN; each step's required capability matched against the resources' offered capabilities; a step bound to a resource, a skill and its inputs. Saving has the registration service write the process AAS | `src/pages/modules/ProcessSequence`, `ProcessSequenceBpmn` |
 | **Skill Editor** | A module's composite skill as a flow of its components' primitives: sequences, parallel blocks, decisions; values within the primitives' limits; a new skill from an existing one. It asks the registration service to check a skill and to plan one, and saves it to the Skills submodel as `Described` | `ProcessSequence/skills` |
 | **Configurator** | Products assembled from their parts; a line laid out on its transport's grid (read from the transport's AAS, e.g. a planar table's); the shuttles' routing kept in the line's AAS; a process AAS written for a product on the line | `src/pages/modules/Configurator` |
-| **Production** | One module with a sidebar for running the line. *Live*: [the real line in 3D](#the-line-live) as its own data has it (or drawn from above, *Plan*), with the cycle time, the vials made, the slowest step and what needs a look, and the last steps of every module; nothing can be moved here, and a click on a module, robot or shuttle opens a window with how it is. Over it the line's controls from its gateway: the commands (Start, Hold, Unhold, Stop, Abort, Reset, each asked why) enabled as the line takes them, the unit mode (Production, Maintenance, Manual; changed while the line is Stopped or Aborted), and the choice of orchestrator; beside it the modules, the shuttles and a stock card with each module's stock (left or free, the call to replenish or take away) and its Refilled, Emptied and settings (capacity, call,
+| **Production** | One module with a sidebar for running the line. *Live*: [the real line in 3D](#the-line-live) as its own data has it (or drawn from above, *Plan*), with the cycle time, the vials made, the slowest step and what needs a look, and the last steps of every module; nothing can be moved here, and a click on a module, robot or shuttle opens a window with how it is. Over it the line's controls from its gateway: the commands (Start, Hold, Unhold, Stop, Abort, Reset, each asked why) enabled as the line takes them, the unit mode (Production, Maintenance, Manual; changed while the line is Stopped or Aborted), and the choice of orchestrator (under the [behaviour tree](../execution/agents.md#under-the-behaviour-tree) *Start* asks which checked order, and there is no unit mode); beside it the modules, the shuttles and a stock card with each module's stock (left or free, the call to replenish or take away) and its Refilled, Emptied and settings (capacity, call,
 nest, off), each asked why. *Agents* and *BT orchestrator*: what each orchestrator does; Agents live, or [step by step](#the-agents-step-by-step). *Health*: the lab's network as a tree, each module's own service asked for its health, for the work on the modules' computers. *Configure*: products, the process sequence, the production line, its [simulation](#the-line-simulated), the process AASs and orders. The table comes over MQTT from the planar controller, the agents over Zenoh (WebSockets), the line's state from the gateway (HTTP, port 8096), the modules' health and places from their module services | `src/pages/modules/Production` |
 | **HMI** (to come) | The modules operated from their AAS, as the Python HMI does today with [modlink](../integration/modlink.md) | |
 
@@ -41,7 +41,7 @@ step*): what each agent sends over Zenoh, what is in the message, and where its 
 
 | Part | Shows |
 | --- | --- |
-| *One vial, two stations* | A shuttle takes a vial to filling and to stoppering: the product agent asks for quotes, books, rides and has its step done, with two resource agents and the transport agent |
+| *One vial, two modules* | A shuttle takes a vial to filling and to stoppering: the product agent asks for quotes, books, rides and has its step done, with two resource agents and the transport agent |
 | *The negotiation* | Two vials and two stoppering modules: the quotes side by side, and why one is chosen |
 | *Inside the agents* | What a product agent, a resource agent and the transport agent each do between two messages, and which value comes from an AAS, from a message or from the agent's own state |
 
@@ -90,7 +90,7 @@ with real modules), who it is *run by*, and what it is *computed by* (the real c
 
 | Part | Does |
 | --- | --- |
-| *Parameters* | All that can be set, in one place under the picture. Each station in a row: its place, what it is in a live run, its time per vial and spread, its faults. Then the batch, the table and robots (speed, acceleration, what each move adds, loading), and the agents' ways (choice of station, who goes first, look-ahead, how long messages take). Where a real module was seen to take another time, or a real shuttle to go at another speed, that measured value is offered |
+| *Parameters* | All that can be set, in one place under the picture. Each module in a row: its place, what it is in a live run, its time per vial and spread, its faults. Then the batch, the table and robots (speed, acceleration, what each move adds, loading), and the agents' ways (choice of station, who goes first, look-ahead, how long messages take). Where a real module was seen to take another time, or a real shuttle to go at another speed, that measured value is offered |
 | The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages. *Lab* or *Isolator* over the picture: the line as it stands in the lab, or the same line in stainless steel in a gloveless isolator with rapid transfer ports; only the look changes |
 | *Run live* | The agents run the line while it is watched, at 1/4 to 16 times the real speed. Meanwhile modules are dragged off the table (unplugged) and onto a place (plugged in again, or a new one); one that was plugged in starts up, waits for a person's *Reset*, homes and joins. The agents find out by themselves and plan again |
 | Full screen | Only the picture and its player |
@@ -108,7 +108,7 @@ passed on the line, and a call takes as long as measured in the lab. A batch tha
 
 What the scheduler does not run yet: a vial without one of the four steps (the lab's process has them all), and modules with
 faults (it leaves the vial on its shuttle for an operator, and no operator is simulated). The page then says so. Under every
-control the shuttles stay levitated at the stations. Under the scheduler a rejected vial leaves at the rejecting module, as in the
+control the shuttles stay levitated at the docks. Under the scheduler a rejected vial leaves at the rejecting module, as in the
 lab; under the agents at the rejecting module's place. As the solver's computing time counts on the line, a busy computer makes the
 scheduler's batches somewhat longer.
 
@@ -123,8 +123,8 @@ The same view goes from a line that is only a model to one with real modules in 
 | A live run with shadows | A simulated batch. A module that follows a real one is ready only while the real one is in Execute, is unplugged when that is, and takes as long as its steps were last seen to take (from three on) | Nothing |
 | A live run with real modules | The same, and a module set to be the real one runs each step itself, without a vial | It is occupied, reset, and its skill is started: **its axis moves** |
 
-Each station is chosen for by itself (*Parameters*, *In a live run it is*), so real modules run beside ones that are not
-built yet. *Mixed* has every station follow the real module at its place, as far as one answers. *Simulate this line* in *Live* makes a line of the real modules that answer; the others are
+Each module is chosen for by itself (*Parameters*, *In a live run it is*), so real modules run beside ones that are not
+built yet. *Mixed* has every module follow the real one at its place, as far as one answers. *Simulate this line* in *Live* makes a line of the real modules that answer; the others are
 simulated only. With real modules in it a run keeps to the real time.
 
 The simulation service follows the real modules when it is started with `--aas <AAS server>`; it then reads and subscribes
