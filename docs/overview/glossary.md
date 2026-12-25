@@ -1,7 +1,9 @@
 # Glossary
 
-One word for one thing. The words in the left column are the ones this site uses; the right column
-lists what the same thing is often called elsewhere, in papers, standards and code.
+One word for one thing. The words in the left column are the ones this site uses, and the code, the AASs and the
+ontologies with it; the right column lists what the same thing is often called elsewhere, in papers and standards.
+*Station* in particular is not used here, as it is said of both: the resource is a **module**, the place where a carrier
+stops at it a **transfer point** (on the planar table, a dock).
 
 ## The line and its parts
 

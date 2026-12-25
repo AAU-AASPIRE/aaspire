@@ -29,7 +29,7 @@ Today's Production Sequence (3.0, [aas-models.md](aas-models.md) section 4) is a
   either waits for the busbars or for the cover; both lose freedom the product has.
 - **The agents ask for one step at a time**, the next in `Order`
   (`aaspire_mas/line/aas.py`, `steps`). With a partial order, a product agent calls for
-  proposals on every step that is ready and takes the station that is free.
+  proposals on every step that is ready and takes the module that is free.
 - **Nothing says what holds a product together.** Disassembly and remanufacturing are planned on
   joints: the literature uses liaison graphs and disassembly precedence graphs, and the colleagues
   model products so. Our bill of material only says what is part of what.
@@ -157,7 +157,7 @@ disassembly.
   - Binds each step to a resource, a skill and the skill's inputs, as today.
   - `Recipe` names the sequence of the archetype the line runs.
   - The fixed resource and skill per step in the product's sequence (open point F6) leave the
-    product AAS. When the agents choose a station at run time, the binding is theirs.
+    product AAS. When the agents choose a module at run time, the binding is theirs.
 
 ## 6. The rules
 
@@ -185,8 +185,8 @@ The process AAS's Validation reports rules 2, 3 and 5, and that every step is bo
   steps are all done.
   - It calls for proposals on each of them and takes the offers that come.
   - A `call` starts an agent for the subassembly. The four modules of a pack are taken apart at
-    the same time on different stations.
-  - Since one workpiece is at one station at a time, real parallelism comes from the
+    the same time on different modules.
+  - Since one workpiece is at one module at a time, real parallelism comes from the
     subassemblies. For a single workpiece, the gain is in the choice of order.
 - **Centralized orchestrator:** the policy (FOND, run as a behaviour tree) is generated from the
   graph and the bindings. Any order that respects `After` is valid.
@@ -249,7 +249,7 @@ Some choices made in them:
   module's state of health is its own. The cell is one type AAS, counted twelve times.
 - **The vial's cap** is the flip-off seal, a bought subassembly with an AAS of its own.
 - **The battery process AAS** binds only the Disassembly sequence. Which cell closes the pack is still
-  open, and the stations of the disassembly cell are not modelled yet.
+  open, and the modules of the disassembly cell are not modelled yet.
 
 ## 9. From 3.0 to 4.0
 

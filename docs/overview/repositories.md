@@ -26,7 +26,7 @@ AASPIRE is a set of repositories in the GitHub organization
 | Execution | [aaspire-mas](https://github.com/AAU-AASPIRE/aaspire-mas) | The multi-agent orchestrator and its runtime (package `aaspire_mas`) | [Line agents](../execution/agents.md) |
 | Planning | [pddl-planner](https://github.com/AAU-AASPIRE/pddl-planner) | The production planner of the centralized orchestrator, on a fork of Unified Planning | [Planning](../planning/index.md) |
 | Execution | [bt-controller](https://github.com/AAU-AASPIRE/bt-controller) | The behaviour-tree controller that runs a process's tree | [Execution](../execution/index.md) |
-| Execution | [station-simulator](https://github.com/AAU-AASPIRE/station-simulator) | Simulated PackML stations (MQTT, OPC UA) | |
+| Execution | [station-simulator](https://github.com/AAU-AASPIRE/station-simulator) | Simulated PackML modules (MQTT, OPC UA) | |
 | Execution | [planar-controller](https://github.com/AAU-AASPIRE/planar-controller) | A planar motor table offered as modules | [Planar controller](../execution/planar-controller.md) |
 | Execution | [aaspire-tools](https://github.com/AAU-AASPIRE/aaspire-tools): modpy | A module run in Python, for controllers that do not run IEC 61499: the KUKA robots over the C3 Bridge | [Deployment](../deployment/deploy.md) |
 | Interfaces | [basyx-aas-web-ui](https://github.com/AAU-AASPIRE/basyx-aas-web-ui) | The BaSyx web UI with AASPIRE's apps: the Planner, the Skill Editor, the Configurator, Production (the line live, its health) | [Web UI](../interfaces/web-ui.md) |

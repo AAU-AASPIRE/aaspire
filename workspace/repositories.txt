@@ -16,4 +16,4 @@ basyx-aas-web-ui       # the BaSyx web UI fork: skill editor, Configurator, AIMC
 state-store            # the state store (Oxigraph) and its vocabulary loader
 pddl-planner           # the production planner (ENHSP, through Unified Planning; the older FOND pipeline beside it)
 bt-controller          # the behaviour-tree controller
-station-simulator      # simulated PackML stations and packml_runtime
+station-simulator      # simulated PackML modules and packml_runtime

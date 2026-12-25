@@ -34,7 +34,7 @@ do not recognise. The overview is the [AAS pillar](../aas/index.md); a whole lin
     | What | Where it was read from |
     | --- | --- |
     | Resource AASs: line, module, component | `modreg` (aaspire-tools) and the AASs it builds for the example line; ARSO 0.14 (`ontologies/ARSO`) |
-    | Product AAS, plan, stations of the planner | the demo data on the local AAS server (37 AASs, 31 sequences), which a newer planner than the pushed one wrote; and the planner's process sequence module (fork `basyx-aas-web-ui`, branch `feat/process-sequence-pharma`, commit `058a03e`) for its README and readers |
+    | Product AAS, plan, modules of the planner | the demo data on the local AAS server (37 AASs, 31 sequences), which a newer planner than the pushed one wrote; and the planner's process sequence module (fork `basyx-aas-web-ui`, branch `feat/process-sequence-pharma`, commit `058a03e`) for its README and readers |
     | Product AAS and plan as built here | aas-model's `Product` and its templates (`templates/product`; `modreg/product.py` and `modreg/templates` until 28 Oct), and the three products of the example line (`cell/examples/products`) |
     | Intended product and process models | APSO 0.2, AProSO 0.1 and PPRL 0.2 (`ontologies/`), [aas-implementation-plan.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/archive/aas-implementation-plan.md) (30 Sep, the product and process parts). APSO and AProSO describe structures nothing builds and are to be remade (F5 in [next-steps.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/next-steps.md)) |
     | Deviations of the generator's resource AAS from IDTA | [IDTA_CONFORMANCE.md](https://github.com/AAU-AASPIRE/ontologies/blob/main/ARSO/IDTA_CONFORMANCE.md) |
@@ -131,7 +131,7 @@ submodels (the Control Configuration left the AAS on 27 Oct):
 | Asset Interfaces Mapping Configuration | IDTA 02027 (2/0) | Which interface properties make a row of which time series (one mapping per series), and which action each command's Operation calls | Extended |
 | Capability Description | IDTA 02020 | The capabilities the module offers, with values or ranges and units, each realized by a skill; derived from the skills since 26 Oct (qualifiers `Derived`, and `Availability` for a skill not built yet; [ppr-model.md](ppr-model.md), section 5). Since ARSO 0.11 also its components' capabilities (role NotAssigned) with their constraints, which the planner reads | One change |
 | Skills | ours (ARSO 0.14, `Modules/skills.ttl`); began from IDTA 02015 Control Component Type and is no longer that template | The skills the module composes and the module's own commands (Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode), each as its commands, directly in the submodel; the error codes (`Errors`, a property each); the rule set the program is built by (`RuleSet`) and, per module level skill, whether the program carries it out (`Deployment`: `Built` or `Described`) | Custom |
-| Variables (Operational Data until 28 Oct) | aas-model's (ARSO 0.14) | No values: a time series (IDTA 02008 as an SMC) per group of published variables that change together, `State/Module`, `State/<Skill>`, `State/Procedures`, `Measurements/<Item>`, each a Record of decimal fields (but `State/Module`'s `PackMLState` and `PackMLMode`, strings by name in capitals, `EXECUTE`, `MANUAL`, as aas-model's stations write theirs, in a measurement of their own, `module_state`; since 17 Dec) and a segment naming its InfluxDB measurement; a call log per command (`Log/<action>`, 29 Oct); in `Measurements/Coordinates`, the coordinates | Custom |
+| Variables (Operational Data until 28 Oct) | aas-model's (ARSO 0.14) | No values: a time series (IDTA 02008 as an SMC) per group of published variables that change together, `State/Module`, `State/<Skill>`, `State/Procedures`, `Measurements/<Item>`, each a Record of decimal fields (but `State/Module`'s `PackMLState` and `PackMLMode`, strings by name in capitals, `EXECUTE`, `MANUAL`, as aas-model's modules write theirs, in a measurement of their own, `module_state`; since 17 Dec) and a segment naming its InfluxDB measurement; a call log per command (`Log/<action>`, 29 Oct); in `Measurements/Coordinates`, the coordinates | Custom |
 
 A component's AAS holds one submodel, Skills, with its primitives. Its interface is the module's:
 the module carries the skills out.
@@ -267,7 +267,7 @@ Skills, against IDTA 02015 Control Component Type:
 - Changed with 0.10 and 0.11 (27 Oct): `RuleSet` and, per skill, `Deployment` take the place of
   the Control Configuration in the AAS; a primitive's `Contract` becomes `Conditions` and
   `Completion`.
-- Still valid, for the AAS generator's MQTT stations: the short form of a skill (`SemanticId`, one
+- Still valid, for the AAS generator's MQTT modules: the short form of a skill (`SemanticId`, one
   Operation and one `InterfaceReference` directly in the skill).
 - Gone with 0.7: `Kind`, `Parameters`, `RealizesProperty`, `Uses`, `Execute` and `Stop` lists,
   `Occupies`, `StateReference`, `Implementation`, `BuildingBlocks`, and the unofficial `Methods`,
@@ -276,7 +276,7 @@ Skills, against IDTA 02015 Control Component Type:
 
 ### 2.4 Four descriptions of a resource
 
-| | Modules here | Planner's stations | Generator's resource AAS | Lab's MQTT stations |
+| | Modules here | Planner's modules | Generator's resource AAS | Lab's MQTT modules |
 | --- | --- | --- | --- | --- |
 | Built with | `modreg` on aas-model | demo data in the planner | the AAS generator's builder | aas-model's `Resource`, authored in Python (since 16 Oct) |
 | Interface | OPC UA | none | MQTT, OPC UA, Modbus | MQTT (aas-model's AID extension also describes OPC UA, Modbus, HTTP and others) |
@@ -284,12 +284,12 @@ Skills, against IDTA 02015 Control Component Type:
 | Capabilities | IDTA 02020, meaning as supplemental id | IDTA 02020, meaning as supplemental id | IDTA 02020, meaning as the main id | IDTA 02020 (in the type since 16 Oct; content not compared yet) |
 | Live values | aas-model's Variables, time series only (the values in InfluxDB) | none | Operational Data | Variables |
 
-The lab's MQTT stations are AP2030-UNS's PackML stations over MQTT, which are no longer used
+The lab's MQTT modules are AP2030-UNS's PackML modules over MQTT, which are no longer used
 ([decisions.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/decisions.md), 31 Oct).
 
 The first two agree on capabilities down to the semantic ids, the role qualifier and the shape of
 `RealizedBy` (compared element by element against the planner's reader; not run in the planner), so
-a module should already show as a station there. They differ on skills (section 7).
+a module should already show as a module there. They differ on skills (section 7).
 
 ## 3. Product AAS
 
@@ -362,9 +362,9 @@ ProductionSequence
      └─ Step                   Kind = step | call | parallel | conditional; NodeId, Name, Order
           ├─ ProcessOwner, ProcessReference   the process it runs (→ Process Parameters)
           ├─ RequiredCapabilities             only if they differ from the process's own
-          ├─ Resource                         the station (→ resource AAS)
+          ├─ Resource                         the module (→ resource AAS)
           ├─ SkillId, Skill                   the skill that runs it (→ the resource's skills)
-          ├─ ExecutionMode                    station or manual
+          ├─ ExecutionMode                    module or manual
           └─ Bindings
                └─ Binding                     Name, Value, and the process parameter it comes
                                               from (SourceAas, SourceElement)
@@ -399,8 +399,8 @@ built since 28 Oct is aas-model's `Process`, with Process Information, Bindings 
 | 1 | Part of a product | product BoM entity (global asset id); a call step names the part's sequence | the part's AAS | Built in the planner |
 | 2 | Process needs a capability | process in Process Parameters (`RequiredCapability`) | Required capability in the product's Capability Description | Built in the planner |
 | 3 | Required matches offered | Required capability of the product | Offered capability of a resource | Built in the planner and in `modlink` as code: same meaning, values within range, same unit. As an ontology check: planned |
-| 4 | Step assigned to a station | step `Resource` | resource AAS | Built in the planner |
-| 5 | Step assigned to a skill | step `Skill`, found through the capability's `RealizedBy` | skill of the resource | Built, for the planner's stations and (since the web UI fork's `ac9eb64`) for a module's ARSO skills |
+| 4 | Step assigned to a module | step `Resource` | resource AAS | Built in the planner |
+| 5 | Step assigned to a skill | step `Skill`, found through the capability's `RealizedBy` | skill of the resource | Built, for the planner's modules and (since the web UI fork's `ac9eb64`) for a module's ARSO skills |
 | 6 | Value handed to the skill | step `Binding` (source: a process parameter); since 28 Oct the process AAS's `InputBinding` | an input variable of the skill's Start | Built in the planner's model and in the process AAS; nothing executes a binding yet: the agents hand a skill the product's values by meaning (30 Oct) |
 | 7 | Line consists of modules | line's Hierarchical Structures (asset ids) | module AASs | Built for the example line (`FillingLine`) |
 | 8 | Module consists of components | module's Hierarchical Structures (asset ids) | component AASs | Built |
@@ -464,7 +464,7 @@ Inside the resource the chain continues with section 2.2: capability → skill �
    (Skills, Operational Data, Control Configuration) are added to it, and what they replace
    (Control Component Instance, Variables) is left out. Built the same day (`modreg/model.py`).
    The registration service is `modreg serve`; it takes these types and a plain `Resource` export
-   of the lab's stations. Operational Data may become a Time Series Data submodel later.
+   of the lab's modules. Operational Data may become a Time Series Data submodel later.
    **Since then:** the Control Configuration left the AAS (27 Oct, ARSO 0.10); aas-model's Variables,
    with time series, replace Operational Data (28 Oct, ARSO 0.14); the types are aas-model's
    `Module`, `Component` and `ProductionSystem`.
