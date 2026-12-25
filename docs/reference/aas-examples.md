@@ -62,7 +62,7 @@ FillingLine
     CappingLinearAxis: Home(), MoveAxis(Position = 0.0 mm)
     CappingCrimper: Crimp(Duration = 1.5 s)
   InspectionModule at (1200, 240, 0), Yaw 180 relative to TableBase
-    skill Inspection() → Passed, ImageNo, Forced
+    skill Inspection() → Passed, ImageNo, Forced, InspectionResult
     skill FailNext()
     skill FailEvery(Vials = 0.0)
     skill Occupy()
@@ -99,7 +99,7 @@ FillingLine
 | `FillingModule` | module/fillingmodule | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
 | `StopperingModule` | module/stopperingmodule | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
 | `CappingModule` | module/cappingmodule | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
-| `InspectionModule` | module | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
+| `InspectionModule` | module/inspectionmodule | Nameplate, AssetInterfacesDescription, Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration, HierarchicalStructures |
 | `FillingLinearAxis` | component/linearaxis | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
 | `FillingPump` | component/fillingpump | Skills, CapabilityDescription |
 | `FillingScale` | component/scale | Skills, CapabilityDescription, Variables, AssetInterfacesMappingConfiguration |
@@ -678,14 +678,14 @@ flowchart BT
 
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
-| Inspection() → Passed, ImageNo, Forced | the module | Composite | CaptureSide (Passed → Passed, ImageNo → ImageNo, Forced → Forced) | – |
+| Inspection() → Passed, ImageNo, Forced, InspectionResult | the module | Composite | CaptureSide (Passed → Passed, ImageNo → ImageNo, Forced → Forced) | – |
 | FailNext() | the module | Composite | ArmFailure | – |
 | FailEvery(Vials = 0.0) | the module | Composite | SetFailureRate (Vials ← Vials) | – |
 | CaptureSide() → Passed, ImageNo, Forced | InspectionSideCamera | Primitive | – (Pre Ready = TRUE AND Done = FALSE; Post Done = TRUE; Timeout 5.0 s) | – |
 | ArmFailure() | InspectionSideCamera | Primitive | – (Post Armed = TRUE; Timeout 2.0 s) | – |
 | SetFailureRate(Vials = 0.0) | InspectionSideCamera | Primitive | – (Post FailingEvery >= Vials - 0.5 AND FailingEvery <= Vials + 0.5 AND Armed = FALSE; Timeout 2.0 s) | – |
 
-- **Capability Inspection** (`https://smartproductionlab.aau.dk/semantics/Inspection`), realized by Inspection: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; InspectionMethod vision; Invariant OccupiedBy = ?, End Inspected of the unit = true.
+- **Capability Inspection** (`https://smartproductionlab.aau.dk/semantics/Inspection`), realized by Inspection: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; InspectionMethod vision; Invariant OccupiedBy = ?, End Inspected of the unit = true, End InspectionResult of the unit = InspectionResult, End a decision.
 - **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: ModuleControl's Occupying (Occupy): Pre HeldBy of unit received = ?, Pre a disjunction, Pre UnitMode = https://smartproductionlab.aau.dk/semantics/ProductionMode, End OccupiedBy = ?, Duration 2.0; ModuleControl's Releasing (Release): Pre HeldBy of unit released = ?, Pre OccupiedBy = ?, End OccupiedBy clear, Duration 2.0; SideCamera's Imaging (CaptureSide): End Inspected of the unit = true.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode.
 - **Components:** SideCamera → `InspectionSideCamera`.
@@ -697,7 +697,7 @@ flowchart BT
 
 ### Vial2mL
 
-`https://smartproductionlab.aau.dk/aas/Vial2mL`, asset `https://smartproductionlab.aau.dk/assets/Vial2mL`; on the line by `Vial2mLOnFillingLine`.
+`https://smartproductionlab.aau.dk/aas/Vial2mL`, asset `https://smartproductionlab.aau.dk/aas/Vial2mL`; on the line by `Vial2mLOnFillingLine`.
 
 ```mermaid
 flowchart LR
@@ -751,7 +751,7 @@ The recipe (Production Sequence, `production-sequence/2.0`) and its binding to t
 
 ### PrefilledSyringe1mL
 
-`https://smartproductionlab.aau.dk/aas/PrefilledSyringe1mL`, asset `https://smartproductionlab.aau.dk/assets/PrefilledSyringe1mL`; on the line by `PrefilledSyringe1mLOnFillingLine`.
+`https://smartproductionlab.aau.dk/aas/PrefilledSyringe1mL`, asset `https://smartproductionlab.aau.dk/aas/PrefilledSyringe1mL`; on the line by `PrefilledSyringe1mLOnFillingLine`.
 
 ```mermaid
 flowchart LR
@@ -797,7 +797,7 @@ The recipe (Production Sequence, `production-sequence/2.0`) and its binding to t
 
 ### Cartridge3mL
 
-`https://smartproductionlab.aau.dk/aas/Cartridge3mL`, asset `https://smartproductionlab.aau.dk/assets/Cartridge3mL`; on the line by `Cartridge3mLOnFillingLine`.
+`https://smartproductionlab.aau.dk/aas/Cartridge3mL`, asset `https://smartproductionlab.aau.dk/aas/Cartridge3mL`; on the line by `Cartridge3mLOnFillingLine`.
 
 ```mermaid
 flowchart LR

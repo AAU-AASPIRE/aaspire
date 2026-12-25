@@ -120,7 +120,7 @@ type and so the same skills. A part is found from its parent by its asset id.
 
 ### The module
 
-Shell `FillingModule`, asset `https://smartproductionlab.aau.dk/assets/FillingModule`. Seven
+Shell `FillingModule`, asset `https://smartproductionlab.aau.dk/aas/FillingModule`. Seven
 submodels (the Control Configuration left the AAS on 27 Oct):
 
 | Submodel | Template | What it holds | Status |
