@@ -20,7 +20,7 @@ the AASs on the server, so whatever you do in an app is visible to every other t
 | **Planner** | A product's recipe (its Production Sequence) as a graph, also in BPMN; each step's required capability matched against the resources' offered capabilities; a step bound to a resource, a skill and its inputs. Saving has the registration service write the process AAS | `src/pages/modules/ProcessSequence`, `ProcessSequenceBpmn` |
 | **Skill Editor** | A module's composite skill as a flow of its components' primitives: sequences, parallel blocks, decisions; values within the primitives' limits; a new skill from an existing one. It asks the registration service to check a skill and to plan one, and saves it to the Skills submodel as `Described` | `ProcessSequence/skills` |
 | **Configurator** | Products assembled from their parts; a line laid out on its transport's grid (read from the transport's AAS, e.g. a planar table's); the shuttles' routing kept in the line's AAS; a process AAS written for a product on the line | `src/pages/modules/Configurator` |
-| **Production** | One module with a sidebar for running the line. *Live*: [the real line in 3D](#the-line-live) as its own data has it (or drawn from above, *Plan*), with the cycle time, the vials made, the slowest step and what needs a look, and the last steps of every station; nothing can be moved here, and a click on a station, robot or shuttle opens a window with how it is. Over it the line's controls from its gateway: the commands (Start, Hold, Unhold, Stop, Abort, Reset, each asked why) enabled as the line takes them, the unit mode (Production, Maintenance, Manual; changed while the line is Stopped or Aborted), and the choice of orchestrator; beside it the stations, the shuttles and a stock card with each module's stock (left or free, the call to replenish or take away) and its Refilled, Emptied and settings (capacity, call,
+| **Production** | One module with a sidebar for running the line. *Live*: [the real line in 3D](#the-line-live) as its own data has it (or drawn from above, *Plan*), with the cycle time, the vials made, the slowest step and what needs a look, and the last steps of every module; nothing can be moved here, and a click on a module, robot or shuttle opens a window with how it is. Over it the line's controls from its gateway: the commands (Start, Hold, Unhold, Stop, Abort, Reset, each asked why) enabled as the line takes them, the unit mode (Production, Maintenance, Manual; changed while the line is Stopped or Aborted), and the choice of orchestrator; beside it the modules, the shuttles and a stock card with each module's stock (left or free, the call to replenish or take away) and its Refilled, Emptied and settings (capacity, call,
 nest, off), each asked why. *Agents* and *BT orchestrator*: what each orchestrator does; Agents live, or [step by step](#the-agents-step-by-step). *Health*: the lab's network as a tree, each module's own service asked for its health, for the work on the modules' computers. *Configure*: products, the process sequence, the production line, its [simulation](#the-line-simulated), the process AASs and orders. The table comes over MQTT from the planar controller, the agents over Zenoh (WebSockets), the line's state from the gateway (HTTP, port 8096), the modules' health and places from their module services | `src/pages/modules/Production` |
 | **HMI** (to come) | The modules operated from their AAS, as the Python HMI does today with [modlink](../integration/modlink.md) | |
 
@@ -52,14 +52,14 @@ change to the agents, run `python -m aaspire_mas.line.story --out story.json` (i
 ## The line, live
 
 *Production, Live* and *Production, Simulation* are one view of the line with other tools round it: going from one to the other keeps
-the picture where it was, and a simulation that runs. *Live* only shows. A click on a station or a robot, in the picture or in the
+the picture where it was, and a simulation that runs. *Live* only shows. A click on a module or a robot, in the picture or in the
 list, opens a window over the picture with its state, its running step, how long its steps take, what it measures, and its health
 (program, skills, ports, containers, computer). Several can be open, and are moved by their heads. A shuttle's window has its state,
 its product and where it stands.
 
-The cycle time is the middle one of the times between the last few vials out of the last station that is seen, so a pause between two
+The cycle time is the middle one of the times between the last few vials out of the last module that is seen, so a pause between two
 batches does not count. It needs the simulation service, which follows the modules over OPC UA; without it the states come from the
-modules' own services every 3 s, and no times are shown. *Simulate this line* takes the line over to the simulation, its stations
+modules' own services every 3 s, and no times are shown. *Simulate this line* takes the line over to the simulation, its modules
 following the real ones.
 
 ## The line, simulated
