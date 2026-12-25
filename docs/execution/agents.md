@@ -177,7 +177,7 @@ curl.exe -X POST http://localhost:8096/line/skill -H "Content-Type: application/
 ## On the planar table
 
 The planned line (`aaspire_mas.baby.planned_line`) runs the same negotiation on the lab's planar table: the
-product agents choose their stations from the resource agents' quotes and book them by priority, and a
+product agents choose the station of their next step from the resource agents' quotes and book it by priority, and a
 transport agent has the table route every unit's shuttle at once (the [planar controller](planar-controller.md)'s
 planner), on Planar Motor's controller or its simulator. One resource agent per module holds its module while
 it is ready and runs its skills over OPC UA. Each unit has a minimal AAS of its own, derived from its product
@@ -206,6 +206,9 @@ route layout from the modules' AASs, in about a second.
   empty one until it is loaded, and they leave in any order. They are chosen so that a shuttle gets from every dock to
   every other, and away from every waiting place, while shuttles stand on all the rest. The Infeed gets a queue of its own only where there is no room for enough of them.
   In simulation, 3 of 50 random lines (five modules, 2 to 6 shuttles) got stuck this way, against 17 with a queue for every shuttle.
+- **The next shuttle waits beside its dock:** each dock has a ready place, the waiting place its shuttle gets in from
+  soonest. The first shuttle for a module stands there, already turned as the dock wants it, and drives in as the one before
+  leaves; the others wait further off. With 5 and 6 shuttles a batch of 12 vials takes 18 s less this way (of some 240 s, in simulation).
 - **What falls short is said in words:** "from Infeed to any station a shuttle waits until Stoppering is free", or
   "Capping is not served: its point is not on the table".
 - **A module at a new place** gets its dock while the line runs: the steps at the docks end, the shuttles stop for a
