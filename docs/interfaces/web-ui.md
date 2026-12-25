@@ -69,7 +69,7 @@ Three engines do this, and the page says which one a result comes from:
 
 | Part | Does |
 | --- | --- |
-| The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages |
+| The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages. *Lab* or *Isolator* over the picture: the line as it stands in the lab, or the same line in stainless steel in a gloveless isolator with rapid transfer ports; only the look changes |
 | *From the AASs* | Reads the line from the AAS server: its modules at their places, and its shuttles |
 | *Result* | From ten batches: vials an hour, the time of the batch, what each module and vial waited for, what the agents decided (plans made, bookings given up or missed), and vials given up or batches that got stuck, with the reason |
 | *Compare* | Lines side by side on the same random times, each under its own real control; all on the quick model where one of them can only run there |
