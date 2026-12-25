@@ -68,6 +68,10 @@ Three engines do this, and the page says which one a result comes from:
   control's runs arrive, and when its service is not there. It knows the agents and a simplified central controller; for the
   scheduler, that controller is a rough estimate.
 
+Opening the page runs nothing: it shows the line as it stands. *Run 10 batches* runs it, and *Stop* ends the runs. A change of the
+line puts its result away until the button is pressed again; with the quick model chosen, each change is run at once. The picture is
+drawn only while something in it moves, so a page left open costs next to nothing.
+
 One bar over the page holds the three choices that every run and result below follows: what *the line is* (*Simulation*, *Mixed*
 with real modules, or *Digital shadow*), who it is *run by*, and what it is *computed by* (the real code or the quick model).
 
@@ -79,7 +83,7 @@ with real modules, or *Digital shadow*), who it is *run by*, and what it is *com
 | Full screen | Only the picture and its player |
 | *From the AASs* | Reads the line from the AAS server: its modules at their places, and its shuttles |
 | *Result* | From ten batches: vials an hour, the time of the batch, what each module and vial waited for, what the agents decided (plans made, bookings given up or missed), and vials given up or batches that got stuck, with the reason |
-| *Compare* | Lines side by side on the same random times, each under its own real control; all on the quick model where one of them can only run there |
+| *Compare* | Lines side by side on the same random times, each under its own real control; all on the quick model where one of them can only run there. Lines kept on an earlier visit are run again with a button |
 | *Find the best* | Tries many lines on the quick model, then runs the best on the real agents or the real scheduler and orders them by that; those that got stuck there are left out |
 
 On the lab's line the agents' runs take 300 s for the batch that took 302 s on the real table on 22 December 2026 with
