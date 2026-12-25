@@ -48,7 +48,7 @@ their hardware in [modules.md](modules.md).
 - [4. Following a call through the blocks](#4-following-a-call-through-the-blocks)
   - [4.1 Occupying the module](#41-occupying-the-module)
   - [4.2 Resetting and starting the module](#42-resetting-and-starting-the-module)
-  - [4.3 Starting Dispensing](#43-starting-dispensing)
+  - [4.3 Starting Filling](#43-starting-dispensing)
   - [4.4 A primitive on its own](#44-a-primitive-on-its-own)
   - [4.5 Stopping, aborting, releasing](#45-stopping-aborting-releasing)
   - [4.6 Start-up](#46-start-up)
@@ -119,12 +119,12 @@ their hardware in [modules.md](modules.md).
   - [8.6 The five filling primitives](#86-the-five-filling-primitives)
     - [`SK_Home`, `SC_Home`: needle up to the switch](#sk_home-sc_home-needle-up-to-the-switch)
     - [`SK_MoveAxis`, `SC_MoveAxis`: needle to a position](#sk_moveaxis-sc_moveaxis-needle-to-a-position)
-    - [`SK_Dispense`, `SC_Dispense`: dispense a volume](#sk_dispense-sc_dispense-dispense-a-volume)
+    - [`SK_Dispensing`, `SC_Dispensing`: dispense a volume](#sk_dispensing-sc_dispensing-dispense-a-volume)
     - [`SK_Tare`, `SC_Tare`: tare the scale](#sk_tare-sc_tare-tare-the-scale)
     - [`SK_Weigh`, `SC_Weigh`: read the weight](#sk_weigh-sc_weigh-read-the-weight)
   - [8.7 The subapplications: procedures and the module level skill](#87-the-subapplications-procedures-and-the-module-level-skill)
     - [`Resetting` and `Stopping`: the procedures](#resetting-and-stopping-the-procedures)
-    - [`Dispensing`: the module level skill](#dispensing-the-module-level-skill)
+    - [`Filling`: the module level skill](#filling-the-module-level-skill)
 - [9. The stoppering and capping modules](#9-the-stoppering-and-capping-modules)
   - [9.1 The same name is not the same type](#91-the-same-name-is-not-the-same-type)
   - [9.2 The piston instead of the pump and the scale](#92-the-piston-instead-of-the-pump-and-the-scale)
@@ -170,7 +170,7 @@ the module is below `/Objects/Filling` there.
  │  Occupation ── who may command            Module ── PackML state, procedures     │
  │        │ owner                                   │ state                         │
  │        ▼  (local channels, not drawn)            ▼                               │
- │  Skills: Dispensing (made of steps), Home, MoveAxis, Dispense, Tare, Weigh       │
+ │  Skills: Filling (made of steps), Home, MoveAxis, Dispensing, Tare, Weigh       │
  │        │ "switch these outputs" (loc[Filling/<Item>/cmd])                         │
  │        ▼                         ▲ "this is what the inputs say" (.../state)      │
  │  Equipment: LinearAxis, Pump, Scale  ── the only blocks that touch pins           │
@@ -188,7 +188,7 @@ Four layers, top to bottom:
 1. **Module level**: `Occupation` decides who may give commands; `Module` holds the module's
    PackML state (Stopped, Idle, Execute, ...).
 2. **Skills**: what the module can do. A *skill primitive* is one action of one piece of equipment
-   (move the needle, run the pump, weigh). A *module level skill* (Dispensing) is a sequence of
+   (move the needle, run the pump, weigh). A *module level skill* (Filling) is a sequence of
    primitives. *Procedures* (Resetting, Stopping) are sequences the module runs by itself.
 3. **Equipment**: one block per piece of hardware (the axis, the pump, the scale). Only it touches
    the hardware's pins; it does what the skill holding it says.
@@ -214,7 +214,7 @@ added while the program runs needs no wiring to the equipment or to the occupati
 links are not drawn in the IDE. This map draws them, from the program: each channel is a bar, each
 block of the application that uses one is a column, an arrow down onto a bar writes on that channel
 and an arrow up from it reads. The 13 primitives (5 offered on their own, 8 as steps of Resetting,
-Stopping and Dispensing) are grouped by type.
+Stopping and Filling) are grouped by type.
 
 ![The local channels of the filling module: who writes and who reads](filling-program/channels-Filling_pi.svg)
 
@@ -225,10 +225,10 @@ Stopping and Dispensing) are grouped by type.
 | `loc[Filling/state]` | `Module` (its `PubState`) | every skill (the `Mode` in its `SKILL_Core`: 14) and every equipment block (its `Mode`: 3) | The PackML state (a number, see section 3) |
 | `loc[Filling/state/query]` | those same 17, once at start-up (their `Mode`'s `Query`) | `Module` (its `SubQuery`) | "Tell me the state": `Module` answers on `state` |
 | `loc[Filling/activity]` | every skill (the `Act` in its `SKILL_Core`: 14) | `Module` (its `SubAct`) | +1 when a skill starts, -1 when it ends (Stopping waits until no skill runs) |
-| `loc[Filling/release]` | `Dispensing` (the `PubRelease` in its `Control`), when its run ends | every equipment block (its `SubRelease`: 3) | "The holder Dispensing gives up": what it holds switches off and is free. A primitive's `PubRelease` is switched off (`ReleaseAll` FALSE): it gives its equipment up with its last command instead |
+| `loc[Filling/release]` | `Filling` (the `PubRelease` in its `Control`), when its run ends | every equipment block (its `SubRelease`: 3) | "The holder Filling gives up": what it holds switches off and is free. A primitive's `PubRelease` is switched off (`ReleaseAll` FALSE): it gives its equipment up with its last command instead |
 | `loc[Filling/LinearAxis/cmd]` | the skills that move the axis (the `EqCmd` in their port: Home ×5, MoveAxis ×2) | `LinearAxis` (its `SubCmd`) | The holder's name, the release, and the output values to switch (Enable, Down, Step), or a move to a position |
 | `loc[Filling/LinearAxis/state]` | `LinearAxis` (its `PubState`) | the same 7 skills (the `EqState` in their port) | AtHome, ActualPosition, Homed, Moving and the holder |
-| `loc[Filling/Pump/cmd]`, `.../state` | Dispense ×2 / `Pump` | `Pump` / Dispense ×2 | The holder and the command; the holder |
+| `loc[Filling/Pump/cmd]`, `.../state` | Dispensing ×2 / `Pump` | `Pump` / Dispensing ×2 | The holder and the command; the holder |
 | `loc[Filling/Scale/cmd]`, `.../state` | Tare ×2, Weigh ×2 / `Scale` | `Scale` / Tare ×2, Weigh ×2 | The holder and the command; Weight and the holder |
 
 Three things to notice in the map:
@@ -251,7 +251,7 @@ Every method takes the caller's session id (`Session`, a text the client chose w
 module) and answers with `[Accepted, ErrorID]`. A skill's `Start` answers at once only when it
 refuses; when it accepts, it answers when the run has ended: `ErrorID` 0 when the skill succeeded,
 else why it failed (Interrupted when it was stopped or aborted), and the skill's results after them
-(Dispensing: `[TRUE, 0, FillWeight, ContentVolume]`). Every other method answers at once. While a
+(Filling: `[TRUE, 0, FillWeight]`). Every other method answers at once. While a
 Start waits, the module serves everything else: its `State` shows the run, and `Stop` and `Abort` end it.
 
 | OPC UA node below `/Objects/Filling` | Kind | Served by the block | What it does |
@@ -264,13 +264,13 @@ Start waits, the module serves everything else: its `State` shows the run, and `
 | `Module/State` | variable | `Module.PubUa` | The PackML state |
 | `Module/SetMode(Session, Mode)` | method | `Module.SetMode` | Change the unit mode (only the owner, only while Stopped) |
 | `Module/Mode` | variable | `Module.PubModeUa` | The PackML unit mode |
-| `Skills/Dispensing/Start(Session, Volume)` | method | `Dispensing.UaStart` | Start Dispensing with this volume (mL) |
-| `Skills/Dispensing/Stop`, `Abort`, `Reset` (Session) | methods | `Dispensing.Control` (its `UaStop`, `UaAbort`, `UaReset`) | Stop, abort or reset Dispensing |
-| `Skills/Dispensing/State`, `ErrorID` | variables | `Dispensing.Control` (its `PubState`) | Where Dispensing is, why it last failed |
-| `Skills/Dispensing/Parameters/Volume`, `Results/Weight` | variables | `Dispensing.PubParams`, `Dispensing.PubResults` | The volume of the current or last run; the weight it measured |
-| `Skills/Dispensing/Execute/<step>/State`, `ErrorID`, `Parameters/...` | variables | each step (e.g. `Dispensing.Execute.NeedleDown`) | Where each step of Dispensing is |
-| `Skills/Dispensing/Stopping/Home/...` | variables | `Dispensing.Stop.Home` | The step Dispensing runs when it is stopped |
-| `Skills/<primitive>/Start(Session, parameters)`, `Stop`, `Abort`, `Reset` | methods | the primitive's block (`Home`, `MoveAxis`, `Dispense`, `Tare`, `Weigh`), inside it `UaStart` and `Control` | Run one primitive on its own: `MoveAxis(Position)`, `Dispense(Volume, FlowRate)`, `Home`, `Tare`, `Weigh` |
+| `Skills/Filling/Start(Session, Volume, InsertPosition)` | method | `Filling.UaStart` | Start Filling with this volume (mL), the needle going to this position (mm) |
+| `Skills/Filling/Stop`, `Abort`, `Reset` (Session) | methods | `Filling.Control` (its `UaStop`, `UaAbort`, `UaReset`) | Stop, abort or reset Filling |
+| `Skills/Filling/State`, `ErrorID` | variables | `Filling.Control` (its `PubState`) | Where Filling is, why it last failed |
+| `Skills/Filling/Parameters/Volume`, `Parameters/InsertPosition`, `Results/FillWeight` | variables | `Filling.PubParams`, `Filling.PubResults` | The volume and the needle's position of the current or last run; the weight it measured |
+| `Skills/Filling/Execute/<step>/State`, `ErrorID`, `Parameters/...` | variables | each step (e.g. `Filling.Execute.NeedleDown`) | Where each step of Filling is |
+| `Skills/Filling/Stopping/Home/...` | variables | `Filling.Stop.Home` | The step Filling runs when it is stopped |
+| `Skills/<primitive>/Start(Session, parameters)`, `Stop`, `Abort`, `Reset` | methods | the primitive's block (`Home`, `MoveAxis`, `Dispensing`, `Tare`, `Weigh`), inside it `UaStart` and `Control` | Run one primitive on its own: `MoveAxis(Position)`, `Dispensing(Volume, FlowRate)`, `Home`, `Tare`, `Weigh` |
 | `Skills/<primitive>/State`, `ErrorID`, `Parameters/...`, `Results/...` | variables | the primitive's block | Its state, error, parameters and results (`Weigh`: `Results/Weight`) |
 | `Procedures/Resetting/Home`, `.../Tare`, `Procedures/Stopping/Home` (`State`, `ErrorID`) | variables | `Resetting.Home`, `Resetting.Tare`, `Stopping.Home` | Where the procedures are |
 | `Equipment/LinearAxis/AtHome`, `ActualPosition`, `Homed`, `Moving` | variables | `LinearAxis` (its `PubUa`) | The axis: at the switch, where it is (mm), whether that is known, whether it moves |
@@ -324,79 +324,83 @@ From now on every command must carry `hmi-1`; any other session gets error 5.
    Aborted (9), and needs Clear and Reset again.
 5. `Module/Start(hmi-1)` → Execute (6). Only now may a client start skills.
 
-### 4.3 Starting Dispensing
+### 4.3 Starting Filling
 
-The client calls `Skills/Dispensing/Start(hmi-1, 2.0)`: fill 2 mL.
+The client calls `Skills/Filling/Start(hmi-1, 2.0, 40.0)`: fill 2 mL with the needle at 40 mm.
 
-1. **The call arrives** at `Dispensing.UaStart` (a `SERVER_2_2` block: the method's two inputs are
-   the session and the volume). It hands the volume to `Dispensing.Volume` to be checked.
-2. **The value is checked.** `Dispensing.Volume` (a parameter block) compares 2.0 with its limits
-   (0.5 to 10 mL). Then `Dispensing.Control` gets the start request with the session and whether all
+1. **The call arrives** at `Filling.UaStart` (a `SERVER_3_3` block: the method's three inputs
+   are the session, the volume and the needle's position). It hands the two values to
+   `Filling.Volume` and `Filling.InsertPosition` to be checked.
+2. **The values are checked.** `Filling.Volume` (a parameter block) compares 2.0 with its limits
+   (0.5 to 10 mL), `Filling.InsertPosition` 40.0 with its own (0 to 60 mm). Then `Filling.Control` gets the start request with the session and whether all
    values were in range.
-3. **The start is checked.** `Dispensing.Control` (`SKILL_Core`) accepts only if `hmi-1` occupies
+3. **The start is checked.** `Filling.Control` (`SKILL_Core`) accepts only if `hmi-1` occupies
    the module (it knows the owner from `loc[Filling/owner]`), the module is in Execute (from
-   `loc[Filling/state]`), Dispensing is not running, and the value was in range. A refusal goes
-   back through `Dispensing.UaStart` to the client at once, `[FALSE, <code>]`, and nothing happens.
-   An acceptance is held by `Dispensing.Control`'s `Answer` (a `SKILL_StartAnswer`) until the
-   run ends (step 12).
-4. **The run begins.** `Dispensing.Control` sets `State` to Running (1), says +1 on
+   `loc[Filling/state]`), Filling is not running, and the values were in range. A refusal goes
+   back through `Filling.UaStart` to the client at once, `[FALSE, <code>]`, and nothing happens.
+   An acceptance is held by `Filling.Control`'s `Answer` (a `SKILL_StartAnswer`) until the
+   run ends (step 13).
+4. **The run begins.** `Filling.Control` sets `State` to Running (1), says +1 on
    `loc[Filling/activity]` (the module counts running skills), and fires `RUN`.
-   `Dispensing.Volume` now holds 2.0 for the whole run; `Dispensing.PubParams` writes it to
-   `Skills/Dispensing/Parameters/Volume`; and `Dispensing.Execute` (the sequence) starts.
-5. **Step 1, `Dispensing.Execute.NeedleDown`** (a `MoveAxis` with the constant Position 40 mm):
+   `Filling.Volume` and `Filling.InsertPosition` now hold their values for the whole run;
+   `Filling.PubParams` writes them to `Skills/Filling/Parameters/...`; and `Filling.Execute` (the sequence) starts.
+5. **Step 1, `Filling.Execute.Tare`**: `Tare` to the scale, for 2 s. The empty vial stands on it, so
+   the weight at the end is the liquid's.
+6. **Step 2, `Filling.Execute.NeedleDown`** (a `MoveAxis` whose Position is Filling's
+   InsertPosition, 40 mm):
    - its `Contract` says what to do: command 3 (`MoveTo`) with the argument 40, and whether it
      may start: the axis is homed (`Homed`, which its `Port` hears on
      `loc[Filling/LinearAxis/state]`);
-   - its `Run` waits until the axis is free or already held by `Dispensing`;
-   - it sends "move to 40 mm, holder Dispensing" on `loc[Filling/LinearAxis/cmd]` (in its `Port`,
+   - its `Run` waits until the axis is free or already held by `Filling`;
+   - it sends "move to 40 mm, holder Filling" on `loc[Filling/LinearAxis/cmd]` (in its `Port`,
      `Driver` turns the command into the values and `EqCmd` publishes them).
-6. **The equipment moves.** The `LinearAxis` block hears the command (`SubCmd`). Its `Logic`
+7. **The equipment moves.** The `LinearAxis` block hears the command (`SubCmd`). Its `Logic`
    checks the holder, switches the old outputs off first ("break before make"), works out the
    direction (40 mm is further down than 0) and switches Enable on, Down on and Step to 50 %. Its IO
    blocks write the pins: `Out_Enable` pulls GPIO17 low (the driver's enable is active low),
    `Out_Down` sets GPIO27 high, `Out_Step` puts 2 kHz pulses on GPIO18. The TB6600 turns the motor.
    `MoveT` times the move: 40 mm at 12.5 mm/s is 3.2 s.
-7. **The equipment reports.** Every cycle `LinearAxis.Cycle` has `In_AtHome` read GPIO23, and the
+8. **The equipment reports.** Every cycle `LinearAxis.Cycle` has `In_AtHome` read GPIO23, and the
    axis' `Logic` counts its position on. Changes go out on `loc[Filling/LinearAxis/state]`
    (`PubState`) and to `Equipment/LinearAxis/...` over OPC UA (`PubUa`).
-8. **The step ends.** When `MoveT` runs out, the axis switches the outputs off, is no longer
+9. **The step ends.** When `MoveT` runs out, the axis switches the outputs off, is no longer
    Moving and is at 40 mm. `NeedleDown` sees that on the state channel (its `Port`): its
    `Contract`'s end condition (not moving and at the position) holds, so it succeeds (State 3) and starts the
-   next step. It keeps the axis held: within Dispensing, the steps share the equipment under the
-   name `Dispensing`.
-9. **Step 2, `Dispensing.Execute.Dispense`**, gets Dispensing's Volume (2.0) through a connection
-   and has the constant FlowRate 1.0 mL/s: it sends `Run` to `Pump` and ends after Volume / FlowRate
-   = 2 s (the `Timer` in its `Run`). The pump has no pins yet, so dispensing is only a time.
-10. **Step 3, `Dispensing.Execute.Home`**: `Up` to the axis until `AtHome` (GPIO23) is on; the
+   next step. It keeps the axis held: within Filling, the steps share the equipment under the
+   name `Filling`.
+10. **Step 3, `Filling.Execute.Dispensing`**, gets Filling's Volume (2.0) through a connection
+    and has the constant FlowRate 1.0 mL/s: it sends `Run` to `Pump` and ends after Volume / FlowRate
+    = 2 s (the `Timer` in its `Run`). The pump has no pins yet, so dispensing is only a time.
+11. **Step 4, `Filling.Execute.Home`**: `Up` to the axis until `AtHome` (GPIO23) is on; the
     position is then 0 and known again.
-11. **Step 4, `Dispensing.Execute.Weigh`**: `Measure` to the scale for 0.2 s; its result `Weight`
-    (from `loc[Filling/Scale/state]`; simulated, 2.0 g) goes out of the sequence as Dispensing's
+12. **Step 5, `Filling.Execute.Weigh`**: `Measure` to the scale for 0.2 s; its result `Weight`
+    (from `loc[Filling/Scale/state]`; simulated, 2.0 g) goes out of the sequence as Filling's
     result.
-12. **The run ends.** `Dispensing.Execute.DONE` → `Dispensing.PubResults` writes
-    `Skills/Dispensing/Results/Weight`, and `Dispensing.Control` sets Succeeded (3). It says on
-    `loc[Filling/release]` that `Dispensing` gives up its equipment, so every equipment block it held
+13. **The run ends.** `Filling.Execute.DONE` → `Filling.PubResults` writes
+    `Skills/Filling/Results/FillWeight`, and `Filling.Control` sets Succeeded (3). It says on
+    `loc[Filling/release]` that `Filling` gives up its equipment, so every equipment block it held
     switches off and is free; it says -1 on the activity channel; after 1.5 s it is Idle (0) again.
-    With Succeeded, `Answer` answers the client's call through `Dispensing.UaStart`: `[TRUE, 0]`
-    and the results.
+    With Succeeded, `Answer` answers the client's call through `Filling.UaStart`: `[TRUE, 0]`
+    and the result.
 
 If a step fails (a timeout, the axis not homed, ...), the step's `FAILURE` goes through the
-`Dispensing.Execute.Fail1` to `Fail3` blocks (which join the four steps' failures into one) to
-`Dispensing.Control`: Dispensing is Failed (4) with that step's error code, and its equipment is
+`Filling.Execute.Fail1` to `Fail4` blocks (which join the five steps' failures into one) to
+`Filling.Control`: Filling is Failed (4) with that step's error code, and its equipment is
 released.
 
 ### 4.4 A primitive on its own
 
 `Skills/MoveAxis/Start(hmi-1, 30.0)` reaches the block `MoveAxis` (type `SK_MoveAxis`). Inside it
-the same happens as for Dispensing, in one block: `UaStart` takes the call, `Par_Position` checks
+the same happens as for Filling, in one block: `UaStart` takes the call, `Par_Position` checks
 30.0 against 0 to 60 mm, `Control` checks the session, the module state, that it is not running and
 that the axis is free (`Logic.EquipmentFree`), answers, and starts `Logic`. `Logic` moves the axis as
-in 4.3, steps 5 to 8, holding it under the name `MoveAxis`; when it is done, the axis is released
+in 4.3, steps 6 to 9, holding it under the name `MoveAxis`; when it is done, the axis is released
 (`ReleaseAfter` is TRUE for a primitive on its own).
 
 ### 4.5 Stopping, aborting, releasing
 
-- **`Skills/Dispensing/Stop`**: `Dispensing.Control` halts the running step (its `HALT`), goes to
-  Stopping (2), runs the stop sequence `Dispensing.Stop` (Home: the needle back up), and ends Failed
+- **`Skills/Filling/Stop`**: `Filling.Control` halts the running step (its `HALT`), goes to
+  Stopping (2), runs the stop sequence `Filling.Stop` (Home: the needle back up), and ends Failed
   with error 7 Interrupted.
 - **`Module/Stop`**: the module goes to Stopping (7). Every skill a client started stops as above;
   `Module` waits until no skill runs (the activity count is 0), then runs the Stopping procedure
@@ -414,7 +418,7 @@ in 4.3, steps 5 to 8, holding it under the name `MoveAxis`; when it is done, the
 When FORTE starts (or the program is deployed), the resource's own `START` block fires and every
 block initialises in a chain, each `INITO` to the next `INIT`: `Occupation`, `Module`, the equipment
 (which set up their pins and start reading), the offered primitives, the procedures, then
-Dispensing. Initialising is when the blocks create their OPC UA methods and variables. A skill added
+Filling. Initialising is when the blocks create their OPC UA methods and variables. A skill added
 while the program runs is appended to the end of this chain.
 
 ## 5. Every block of the application
@@ -431,21 +435,22 @@ IO on the Modbus simulator).
 | `Scale` | `EQ_Scale` | The scale: its Weight is simulated (`'sim'`) |
 | `Home` | `SK_Home` | Primitive: the needle up until the limit switch (`Up` until `AtHome`; timeout 60 s) |
 | `MoveAxis` | `SK_MoveAxis` | Primitive: the needle to `Position` (0 to 60 mm); needs `Homed`; timeout 30 s |
-| `Dispense` | `SK_Dispense` | Primitive: run the pump for `Volume` / `FlowRate` seconds |
+| `Dispensing` | `SK_Dispensing` | Primitive: run the pump for `Volume` / `FlowRate` seconds |
 | `Tare` | `SK_Tare` | Primitive: tare the scale (2 s) |
 | `Weigh` | `SK_Weigh` | Primitive: read the weight (0.2 s); result `Weight` |
 | `Resetting` (subapplication) | | The procedure run on Reset: `Resetting.Home`, `Resetting.Tare`, `Resetting.Fail1` |
 | `Stopping` (subapplication) | | The procedure run on Stop: `Stopping.Home` |
-| `Dispensing` (subapplication) | | The module level skill: |
-| `Dispensing.Control` | `SKILL_Core` | Its state machine, Stop/Abort/Reset methods, State and ErrorID (4.3) |
-| `Dispensing.UaStart` | `SERVER_2_2` | The method `Skills/Dispensing/Start(Session, Volume)` |
-| `Dispensing.Volume` | `SKILL_Param_LREAL` | The parameter Volume: default 1.0, limits 0.5 to 10 mL |
-| `Dispensing.PubParams` | `PUBLISH_1` | Writes `Parameters/Volume` |
-| `Dispensing.PubResults` | `PUBLISH_1` | Writes `Results/Weight` |
-| `Dispensing.Execute` (subapplication) | | The steps, in order: `NeedleDown` (MoveAxis, Position 40), `Dispense` (FlowRate 1.0, Volume from Dispensing), `Home`, `Weigh` (its Weight is Dispensing's result); `Fail1` to `Fail3` join their failures |
-| `Dispensing.Stop` (subapplication) | | What Dispensing runs when it is stopped: `Home` |
+| `Filling` (subapplication) | | The module level skill: |
+| `Filling.Control` | `SKILL_Core` | Its state machine, Stop/Abort/Reset methods, State and ErrorID (4.3) |
+| `Filling.UaStart` | `SERVER_3_3` | The method `Skills/Filling/Start(Session, Volume, InsertPosition)` |
+| `Filling.Volume` | `SKILL_Param_LREAL` | The parameter Volume: default 1.0, limits 0.5 to 10 mL |
+| `Filling.InsertPosition` | `SKILL_Param_LREAL` | The parameter InsertPosition, where the needle goes: default 40.0, limits 0 to 60 mm |
+| `Filling.PubParams` | `PUBLISH_2` | Writes `Parameters/Volume` and `Parameters/InsertPosition` |
+| `Filling.PubResults` | `PUBLISH_1` | Writes `Results/FillWeight` |
+| `Filling.Execute` (subapplication) | | The steps, in order: `Tare`, `NeedleDown` (MoveAxis, Position from Filling's InsertPosition), `Dispensing` (FlowRate 1.0, Volume from Filling), `Home`, `Weigh` (its Weight is Filling's result FillWeight); `Fail1` to `Fail4` join their failures |
+| `Filling.Stop` (subapplication) | | What Filling runs when it is stopped: `Home` |
 
-The steps inside Dispensing and the procedures are blocks of the same primitive types as the
+The steps inside Filling and the procedures are blocks of the same primitive types as the
 offered ones, each with its own name, OPC UA variables and constants: a primitive can be used in
 several places at once.
 
@@ -459,8 +464,8 @@ Each of these blocks, its type and the blocks inside it are explained with pictu
 A **block type** is like a cookie cutter, and a **block** (also called an instance) is one cookie
 made with it. The type says what pins the block has and what it does; each block has its own name,
 its own values and its own memory. `SK_Home` is a type. The filling program has five blocks of that
-type: `Home` (offered on its own), `Resetting.Home`, `Stopping.Home`, `Dispensing.Execute.Home` and
-`Dispensing.Stop.Home`. Each of them runs on its own and has its own OPC UA folder.
+type: `Home` (offered on its own), `Resetting.Home`, `Stopping.Home`, `Filling.Execute.Home` and
+`Filling.Stop.Home`. Each of them runs on its own and has its own OPC UA folder.
 
 There are five kinds of type, and you meet all of them in this program:
 
@@ -470,7 +475,7 @@ There are five kinds of type, and you meet all of them in this program:
 | **Simple** | One small program per event, no states | A calculator: values in, values out | `EV_LinearAxis`, `SKILL_Param_LREAL`, `MOD_ActivityCount` |
 | **Composite** | A network of other blocks, closed into one block | A box of parts with plugs on the outside | `SK_Home`, `EQ_LinearAxis`, `SKILL_Core`, `IO_DO` |
 | **Service** | Built into FORTE in C++: talks to the world outside the program (the network, OPC UA, the pins, the clock) | A socket in the wall | `E_DELAY`, `PUBLISH_1`, `SERVER_2_1`, `QX`, `GPIOChip` |
-| **Subapplication** | A network of blocks in the application that is drawn as one block, but has no type of its own | A folder | `Dispensing`, `Resetting`, `Stopping` |
+| **Subapplication** | A network of blocks in the application that is drawn as one block, but has no type of its own | A folder | `Filling`, `Resetting`, `Stopping` |
 
 ### 6.2 Events and data
 
@@ -495,8 +500,8 @@ Every block must be set up once before it works: told its name, its addresses, a
 chance to create its OPC UA nodes and open its channels. The program does that like a row of
 dominoes: each block's `INITO` ("I am set up") is wired to the next block's `INIT`. The first domino
 is the resource's `START` block (section 7.1). In `Filling_pi` the order is `Occupation`, `Module`,
-`LinearAxis`, `Pump`, `Scale`, `Home`, `MoveAxis`, `Dispense`, `Tare`, `Weigh`, `Resetting`,
-`Stopping`, `Dispensing`. Inside a composite block the chain goes on through its parts the same way.
+`LinearAxis`, `Pump`, `Scale`, `Home`, `MoveAxis`, `Dispensing`, `Tare`, `Weigh`, `Resetting`,
+`Stopping`, `Filling`. Inside a composite block the chain goes on through its parts the same way.
 A skill added while the module runs is put at the end of the chain.
 
 ### 6.4 How the IDE shows the program, and so the pictures
@@ -656,7 +661,8 @@ call's arguments on `RD_1` to `RD_n`. In this program `RD_1` is always the calle
 the others are the skill's parameters. The program decides, then sends `RSP` with `SD_1` (Accepted)
 and `SD_2` (ErrorID): that is the answer the client gets back. The 2 is the number of answers, `n`
 the number of inputs: `SERVER_2_1` (the session only), `SERVER_2_2` (one parameter), `SERVER_2_3`
-(two).
+(two). A skill with results answers with them as well: `SERVER_3_1` (Weigh: its weight), `SERVER_3_3`
+(Filling: two parameters and its result).
 
 #### `CLIENT_1_0` and `CLIENT_0_1`: Modbus
 
@@ -881,7 +887,7 @@ primitive as `Control` inside its `SK_` block, and each module level skill as it
 ![SKILL_Core](filling-program/type-SKILL_Core.svg)
 
 The inputs set once at start-up: `Module`, `UaRoot`, `UaPath` (the skill's folder below `UaRoot`,
-such as `/Skills/Dispensing`), `UaEnable`, `Methods` (offer Start, Stop, Abort and Reset over OPC UA:
+such as `/Skills/Filling`), `UaEnable`, `Methods` (offer Start, Stop, Abort and Reset over OPC UA:
 TRUE when the skill is offered on its own, FALSE for a step that its parent runs), `Holder` (the name
 the equipment is held under) and `ReleaseAll` (TRUE for a module level skill: give up everything held
 under `Holder` when a run ends).
@@ -1061,7 +1067,7 @@ and then remembers it for the whole run:
   is TRUE only if this one and all checked before it (`PreviousInRange`) are.
 - `LATCH`: take the value for this run. If a client started the skill (`CalledByClient`), its value;
   if a parent did, `Default`. A step gets its value from its parent through `Default`: a constant
-  (`NeedleDown`'s Position 40) or a wire from the parent's own parameter (`Dispense`'s Volume).
+  (`Dispensing`'s FlowRate 1.0) or a wire from the parent's own parameter (`Dispensing`'s Volume).
 
 With several parameters the blocks are chained: `CHECKED → next CHECK`, `AllInRange → next
 PreviousInRange`, and the last one's `AllInRange` goes to `Control.ParamsInRange`; then `LATCHED →
@@ -1072,9 +1078,10 @@ next LATCH`, and the last `LATCHED` publishes the values and starts the work. `_
 ![SKILL_FailMerge](filling-program/type-SKILL_FailMerge.svg)
 
 Joins two failures into one: `FAIL_1` (with `Error1`) or `FAIL_2` (with `Error2`) gives `FAIL` with
-that error code. It is needed because a data input can take only one wire: four steps cannot all
-wire their `ErrorID` to one pin. In `Dispensing.Execute`, `Fail1` joins `NeedleDown` and
-`Dispense`, `Fail2` joins `Fail1` and `Home`, `Fail3` joins `Fail2` and `Weigh`; in `Resetting`,
+that error code. It is needed because a data input can take only one wire: five steps cannot all
+wire their `ErrorID` to one pin. In `Filling.Execute`, `Fail1` joins `Tare` and `NeedleDown`,
+`Fail2` joins `Fail1` and `Dispensing`, `Fail3` joins `Fail2` and `Home`, `Fail4` joins `Fail3` and
+`Weigh`; in `Resetting`,
 `Fail1` joins `Home` and `Tare`.
 
 #### `SKILL_Join2` to `SKILL_Join4`, `SKILL_Merge`, `SKILL_Condition_LREAL`, `SKILL_Condition_BOOL`: for later
@@ -1151,9 +1158,9 @@ These are the filling module's own types, in the package `filling::`. They come 
 - **a piece of equipment** gets five types: `EQ_<Item>`, `EL_<Item>`, `EC_<Item>`, `EV_<Item>`,
   `EP_<Item>` (the axis, the pump, the scale: sections 8.1 to 8.4);
 - **a skill primitive** gets two: `SK_<Skill>` and its contract `SC_<Skill>` (Home, MoveAxis,
-  Dispense, Tare, Weigh: sections 8.5 and 8.6).
+  Dispensing, Tare, Weigh: sections 8.5 and 8.6).
 
-The module level skill (Dispensing) and the procedures (Resetting, Stopping) have no types of their
+The module level skill (Filling) and the procedures (Resetting, Stopping) have no types of their
 own: they are subapplications of blocks of these types (section 8.7).
 
 ### 8.1 Equipment: five types for each piece
@@ -1202,7 +1209,7 @@ How a skill and its equipment talk, here `MoveAxis` and the axis:
 ```
 
 **Holding.** One skill at a time holds a piece of equipment, under a name (its `Holder`): `MoveAxis`
-when it runs on its own, `Dispensing` for every step of Dispensing, `Procedures/Resetting` for the
+when it runs on its own, `Filling` for every step of Filling, `Procedures/Resetting` for the
 steps of Resetting. The equipment takes commands only from its holder, or from anyone when it is
 free; it reports the holder on its state channel, so the other skills can see it is taken. It is
 free again when the holder's last command says so (`release`), when a module level skill says so on
@@ -1322,7 +1329,7 @@ starts listening.
 
 ### 8.3 The pump
 
-No pump is wired yet, so the pump has no pins. It is there all the same, so that `Dispense` can hold
+No pump is wired yet, so the pump has no pins. It is there all the same, so that `Dispensing` can hold
 it while it "dispenses" (by time).
 
 ![EQ_Pump](filling-program/type-EQ_Pump.svg)
@@ -1338,7 +1345,7 @@ it while it "dispenses" (by time).
 
 `EL_Pump` only keeps the holder. `EC_Pump` has two commands, 0 `Idle` and 1 `Run`, with no outputs
 to switch. `EV_Pump` gives only `Holder`, and so `EP_Pump`'s `STATE` gives only `EqHolder`. When a pump is wired, its outputs go into
-its five types (section 10 shows how, for a feeder); `SK_Dispense` and its contract stay as they are.
+its five types (section 10 shows how, for a feeder); `SK_Dispensing` and its contract stay as they are.
 
 ### 8.4 The scale
 
@@ -1442,7 +1449,7 @@ The *precondition* must hold for the skill to start; the *postcondition* says wh
 | --- | --- | --- | --- | --- | --- | --- |
 | `Home` | – | `Up` (LinearAxis) | `AtHome` (sensor) | 60 s | – | – |
 | `MoveAxis` | `Homed` | `MoveTo(Position)` (LinearAxis) | not `Moving` and at `Position` (sensor, the axis' own count) | 30 s | Position 0 to 60 mm | – |
-| `Dispense` | – | `Run` (Pump) | after Volume / FlowRate s (time) | – | Volume 0.5 to 10 mL, FlowRate 0.1 to 5 mL/s | – |
+| `Dispensing` | – | `Run` (Pump) | after Volume / FlowRate s (time) | – | Volume 0.5 to 10 mL, FlowRate 0.1 to 5 mL/s | – |
 | `Tare` | – | `Tare` (Scale) | after 2 s (time) | – | – | – |
 | `Weigh` | – | `Measure` (Scale) | after 0.2 s (time) | – | – | Weight (the scale's input) |
 
@@ -1454,8 +1461,8 @@ number of parameters and results.
 The pictures are in section 8.5. It drives the axis `Up` until the limit switch closes; then the
 position is 0 and known (`Homed`). If the needle is at the switch already, it is done at once. If the
 switch never closes, the timeout (60 s) stops the motor and the skill fails with 3. It is used five
-times: on its own, as the first step of Resetting, as Stopping, as the third step of Dispensing, and
-as Dispensing's stop sequence.
+times: on its own, as the first step of Resetting, as Stopping, as the fourth step of Filling, and
+as Filling's stop sequence.
 
 #### `SK_MoveAxis`, `SC_MoveAxis`: needle to a position
 
@@ -1467,19 +1474,19 @@ It needs the axis homed (otherwise it fails at once with 1, PreconditionViolated
 with the position (0 to 60 mm, measured down from the switch); the axis itself times the move, and
 the skill only waits until the axis reports that it no longer moves and is within 0.001 mm of the
 position. Timeout 30 s. It has one parameter, so `UaStart` is a `SERVER_2_2`, with `Par_Position` and
-`PubParams` (`PUBLISH_1`). In Dispensing it is the step `NeedleDown`, with the constant Position 40.
+`PubParams` (`PUBLISH_1`). In Filling it is the step `NeedleDown`, with Position from Filling's InsertPosition.
 
-#### `SK_Dispense`, `SC_Dispense`: dispense a volume
+#### `SK_Dispensing`, `SC_Dispensing`: dispense a volume
 
-![SK_Dispense](filling-program/type-SK_Dispense.svg) ![SC_Dispense](filling-program/type-SC_Dispense.svg)
+![SK_Dispensing](filling-program/type-SK_Dispensing.svg) ![SC_Dispensing](filling-program/type-SC_Dispensing.svg)
 
-![Inside SK_Dispense](filling-program/inside-SK_Dispense.svg)
+![Inside SK_Dispensing](filling-program/inside-SK_Dispensing.svg)
 
 It holds the pump with `Run` for Volume / FlowRate seconds (2 mL at 1 mL/s: 2 s), then sends `Idle`:
 `Run.Timed := TRUE; Run.RunTime := MUL_TIME(T#1s, Volume / FlowRate);`. Two parameters, so `SERVER_2_3`,
 `Par_Volume` and `Par_FlowRate` (checked one after the other) and `PubParams` (`PUBLISH_2`). It has
-no timeout: the time ends it. In Dispensing, FlowRate is the constant 1.0 and Volume comes from
-Dispensing's own parameter.
+no timeout: the time ends it. In Filling, FlowRate is the constant 1.0 and Volume comes from
+Filling's own parameter.
 
 #### `SK_Tare`, `SC_Tare`: tare the scale
 
@@ -1497,8 +1504,8 @@ It holds the scale with `Tare` for 2 s. No parameters, no results. The second st
 
 It holds the scale with `Measure` for 0.2 s; its contract takes the weight the scale reports as its
 result (`R_Weight := Weight;`), and when the run is done `PubResults` writes the last one to
-`Results/Weight`. The block's `SUCCESS` carries it to a parent: in Dispensing it becomes
-Dispensing's result.
+`Results/Weight`. The block's `SUCCESS` carries it to a parent: in Filling it becomes
+Filling's result `FillWeight`.
 
 ### 8.7 The subapplications: procedures and the module level skill
 
@@ -1517,40 +1524,41 @@ published, at `/Procedures/Resetting/Home` and `.../Tare`), the holder `Procedur
 
 `Stopping` is one step, `Home`: after a stop, the needle goes back up to the switch.
 
-#### `Dispensing`: the module level skill
+#### `Filling`: the module level skill
 
-![Inside Dispensing](filling-program/app-Dispensing.svg)
+![Inside Filling](filling-program/app-Filling.svg)
 
 | Block | Type | What it does here |
 | --- | --- | --- |
-| `Control` | `SKILL_Core` | The front desk of Dispensing: `UaPath "/Skills/Dispensing"`, `Holder "Dispensing"`, `ReleaseAll` TRUE (when a run ends, every piece of equipment its steps held is released) |
-| `UaStart` | `SERVER_2_2` | The method `Skills/Dispensing/Start(Session, Volume)` |
-| `Volume` | `SKILL_Param_LREAL` | The parameter: default 1.0, limits 0.5 to 10 mL |
-| `PubParams` | `PUBLISH_1` | Writes `Skills/Dispensing/Parameters/Volume` |
+| `Control` | `SKILL_Core` | The front desk of Filling: `UaPath "/Skills/Filling"`, `Holder "Filling"`, `ReleaseAll` TRUE (when a run ends, every piece of equipment its steps held is released) |
+| `UaStart` | `SERVER_3_3` | The method `Skills/Filling/Start(Session, Volume, InsertPosition)`, whose answer carries the result |
+| `Volume` | `SKILL_Param_LREAL` | The parameter Volume: default 1.0, limits 0.5 to 10 mL |
+| `InsertPosition` | `SKILL_Param_LREAL` | The parameter InsertPosition: default 40.0, limits 0 to 60 mm |
+| `PubParams` | `PUBLISH_2` | Writes `Skills/Filling/Parameters/Volume` and `InsertPosition` |
 | `Execute` | subapplication | The steps (below) |
-| `Stop` | subapplication | What runs when Dispensing is stopped: `Home` |
-| `PubResults` | `PUBLISH_1` | Writes `Skills/Dispensing/Results/Weight` when Execute is done |
+| `Stop` | subapplication | What runs when Filling is stopped: `Home` |
+| `PubResults` | `PUBLISH_1` | Writes `Skills/Filling/Results/FillWeight` when Execute is done |
 
 The wiring, in words: the call goes `UaStart.IND → Volume.CHECK`, the check `Volume.CHECKED →
 Control.START_REQ`, the answer `Control.START_RSP → UaStart.RSP`. When accepted, `Control.RUN →
 Volume.LATCH`, and `Volume.LATCHED` both publishes the volume and starts `Execute`, with the volume
 on `Execute.Volume`. `Execute.DONE` tells `Control` and `PubResults`; `Execute.FAILED` with its
-`ErrorID` tells `Control`. When Dispensing is stopped, `Control.HALT_SEQ` halts `Execute`, then
+`ErrorID` tells `Control`. When Filling is stopped, `Control.HALT_SEQ` halts `Execute`, then
 `Control.RUN_STOPPING` starts `Stop`, whose end comes back on `Control.STOPPING_DONE`.
 
-![Inside Dispensing.Execute](filling-program/app-Dispensing.Execute.svg)
+![Inside Filling.Execute](filling-program/app-Filling.Execute.svg)
 
-`Execute` holds the four steps, each a block of a primitive type with `Methods` FALSE,
-`Holder "Dispensing"` and `ReleaseAfter` FALSE (the next step keeps the equipment):
-`NeedleDown` (`SK_MoveAxis`, Position 40), `Dispense` (`SK_Dispense`, FlowRate 1.0, Volume from
-`Execute.Volume`), `Home` (`SK_Home`) and `Weigh` (`SK_Weigh`, its `R_Weight` is `Execute.Weight`).
-The chain: `START → NeedleDown.START`, each step's `SUCCESS` to the next step's `START`, `Weigh.SUCCESS →
-DONE`. `HALT`, `ABORT` and `RESET` go to every step. `Fail1` to `Fail3` join the four steps' failures
+`Execute` holds the five steps, each a block of a primitive type with `Methods` FALSE,
+`Holder "Filling"` and `ReleaseAfter` FALSE (the next step keeps the equipment):
+`Tare` (`SK_Tare`), `NeedleDown` (`SK_MoveAxis`, Position from `Execute.InsertPosition`), `Dispensing`
+(`SK_Dispensing`, FlowRate 1.0, Volume from `Execute.Volume`), `Home` (`SK_Home`) and `Weigh`
+(`SK_Weigh`, its `R_Weight` is `Execute.FillWeight`). The chain: `START → Tare.START`, each step's `SUCCESS` to the next step's `START`, `Weigh.SUCCESS →
+DONE`. `HALT`, `ABORT` and `RESET` go to every step. `Fail1` to `Fail4` join the five steps' failures
 into one `FAILED` (section 7.8).
 
-![Inside Dispensing.Stop](filling-program/app-Dispensing.Stop.svg)
+![Inside Filling.Stop](filling-program/app-Filling.Stop.svg)
 
-`Stop` holds one step, `Home`, with the holder `Dispensing`.
+`Stop` holds one step, `Home`, with the holder `Filling`.
 
 ## 9. The stoppering and capping modules
 
@@ -1572,8 +1580,8 @@ and `capping::`: some are like the filling ones, others are new.
 | Module name, OPC UA folder | `Filling`, `/Objects/Filling` | `Stoppering`, `/Objects/Stoppering` | `Capping`, `/Objects/Capping` |
 | Equipment | `LinearAxis` (the needle), `Pump`, `Scale` | `LinearAxis` (the head), `Piston` | `LinearAxis` (the crimping head), `Crimper` |
 | The axis | 12.5 mm/s, PWM 2 kHz | 20 mm/s (assumed until measured), PWM 1 kHz | 12.5 mm/s, PWM 2 kHz |
-| Primitives | `Home` (60 s), `MoveAxis` (30 s), `Dispense`, `Tare`, `Weigh` | `Home` (8 s), `MoveAxis` (8 s), `PressStopper`, `RetractPiston` | `Home` (60 s), `MoveAxis` (30 s), `Crimp` |
-| Module level skill | `Dispensing`: NeedleDown (40 mm), Dispense, Home, Weigh; parameter Volume, result Weight | `Stoppering`: HeadDown (40 mm), PressStopper, Home; no parameters, no results | `Capping`: HeadDown (40 mm), Crimp, Home; no parameters, no results |
+| Primitives | `Home` (60 s), `MoveAxis` (30 s), `Dispensing`, `Tare`, `Weigh` | `Home` (8 s), `MoveAxis` (8 s), `PressStopper`, `RetractPiston` | `Home` (60 s), `MoveAxis` (30 s), `Crimp` |
+| Module level skill | `Filling`: Tare, NeedleDown (InsertPosition), Dispensing, Home, Weigh; parameters Volume and InsertPosition, result FillWeight | `Stoppering`: HeadDown (40 mm), PressStopper, Home; no parameters, no results | `Capping`: HeadDown (40 mm), Crimp, Home; no parameters, no results |
 | Resetting | Home, Tare | RetractPiston, Home (the piston in before the head moves) | Home |
 | Stopping | Home | Home | Home |
 | Not real yet | The pump has no pins; the scale is simulated | The piston has no sensor (only times); the axis's speed is assumed | The crimper has no pin yet (`'sim'` on the Pi) |
@@ -1644,7 +1652,7 @@ release, Close) and `PubState` a `PUBLISH_1` (the holder). Its command table, `E
 ![SK_Crimp](filling-program/capping-type-SK_Crimp.svg)
 
 `Crimp` closes the crimper for `Duration` seconds (a parameter, 0 to 5 s, default 1.5) and then
-opens it: a timed primitive like `Dispense`, with `Run.Timed := TRUE;
+opens it: a timed primitive like `Dispensing`, with `Run.Timed := TRUE;
 Run.RunTime := MUL_TIME(T#1s, Duration);` and `Run.Command := 1;` in its contract `SC_Crimp`. With
 one parameter, `SK_Crimp` has `UaStart` as a `SERVER_2_2`, `Par_Duration` and `PubParams`, as
 `SK_MoveAxis` has. When the crimper gets its pin, only `Close_Address` in `Capping_pi` changes; a
@@ -2094,7 +2102,7 @@ Alg_Evaluate:  Run.Pre := TRUE;             (it may always start)
 `Alg_Start` is the same as Home's: Home's `Up` is command 1 of the axis, as `Advance` is of the
 feeder. Only `Run.Post := AtHome;` becomes `Run.Post := Advanced;`. One more algorithm is the same
 in every contract: `Alg_Sample`, `Run.EqHolder := EqHolder;` (who holds the equipment now, for the
-run). A timed primitive (like `Dispense`, or capping's `Crimp`) has `Run.Timed := TRUE;
+run). A timed primitive (like `Dispensing`, or capping's `Crimp`) has `Run.Timed := TRUE;
 Run.RunTime := MUL_TIME(T#1s, <seconds>);` and `Run.Post := FALSE;`, and no `Timeout` input. A
 result is one more line in `Alg_Evaluate` (`R_Weight := Weight;`). A primitive that must end with
 another command than the safe one sets `Run.StopCommand` to it (stoppering's `PressStopper`: 3,
@@ -2183,7 +2191,7 @@ The two adapter connections replace 16 single wires: the eight values and two ev
 contract to the run, and the command (its values and its two events) and the holder between the run
 and the port.
 
-**With parameters**, copy a primitive with as many (`SK_MoveAxis` has one, filling's `SK_Dispense`
+**With parameters**, copy a primitive with as many (`SK_MoveAxis` has one, filling's `SK_Dispensing`
 two, capping's `SK_Crimp` one). There is more between `UaStart` and the contract: `UaStart.IND`
 goes to the first `Par_<p>.CHECK` instead of `Control.START_REQ`; each `Par_` hands on to the next
 (`CHECKED` → `CHECK`, `AllInRange` → `PreviousInRange`, `LATCHED` → `LATCH`); the last one's
@@ -2241,7 +2249,7 @@ Both applications get the two new blocks: `Stoppering` (the PC, `FORTE_PC`) and 
 No other wire: the primitive finds the equipment, the owner and the module state over the channels
 (section 2). To use the feeder in the module's sequence, add a `FeedStopper` block as a step of
 `Stoppering.Execute`, with `Methods FALSE`, `Holder "Stoppering"` and `ReleaseAfter FALSE`, and
-chain it as the other steps are (section 8.7 shows the same for Dispensing). A second primitive,
+chain it as the other steps are (section 8.7 shows the same for Filling). A second primitive,
 `RetractFeeder` (`Run.Command := 2;`, timed, `after` 0.5 s), would pull it back at the end.
 
 ### 10.11 Other equipment: what changes

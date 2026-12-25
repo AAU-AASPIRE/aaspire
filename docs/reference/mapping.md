@@ -59,13 +59,13 @@ program back and gets the flow it started from.
 
 | AAS (Skills submodel, ARSO 0.14) | IEC 61499 program (module rules 2) | OPC UA (below `/Objects/<Module>`) |
 | --- | --- | --- |
-| A skill of the kind Composite, `Dispensing` | Subapplication `Dispensing`; `Dispensing.Control` (`SKILL_Core`), `UaStart` (`SERVER_2_<1+n>`), the publishers | `Skills/Dispensing/{Start,Stop,Abort,Reset}`, `State`, `ErrorID` |
-| `Deployment = Built` | `Dispensing.Control` exists | – |
-| An input variable of the Start Operation, `Volume`, with limits and default | Latch `Dispensing.Volume` (`SKILL_Param_LREAL`): `Lower`, `Upper`, `Default` as values; argument k + 1 of the Start method | Argument of `Start`; `Parameters/Volume` |
+| A skill of the kind Composite, `Filling` | Subapplication `Filling`; `Filling.Control` (`SKILL_Core`), `UaStart` (`SERVER_2_<1+n>`), the publishers | `Skills/Filling/{Start,Stop,Abort,Reset}`, `State`, `ErrorID` |
+| `Deployment = Built` | `Filling.Control` exists | – |
+| An input variable of the Start Operation, `Volume`, with limits and default | Latch `Filling.Volume` (`SKILL_Param_LREAL`): `Lower`, `Upper`, `Default` as values; argument k + 1 of the Start method | Argument of `Start`; `Parameters/Volume` |
 | An output variable, `Weight` | `PubResults.SD_k`, connected from the step's `R_Weight` | `Results/Weight` |
-| A step, `NodeId NeedleDown`, `Skill` → `MoveAxis` of the axis | Instance `Dispensing.Execute.NeedleDown` of `filling::SK_MoveAxis` | `Execute/NeedleDown/State`, `Parameters`, `Results` |
+| A step, `NodeId NeedleDown`, `Skill` → `MoveAxis` of the axis | Instance `Filling.Execute.NeedleDown` of `filling::SK_MoveAxis` | `Execute/NeedleDown/State`, `Parameters`, `Results` |
 | A binding with `Value 40.0` | The input `NeedleDown.Position` written 40.0 | – |
-| A binding with `SourceElement` → `Start/Volume` | A data connection `Dispensing.Volume.Value` → `Dispense.Volume` | – |
+| A binding with `SourceElement` → `Start/Volume` | A data connection `Filling.Volume.Value` → `Dispensing.Volume` | – |
 | `Order` of the steps | The chain `SUCCESS` → `START` | – |
 | A step of the kind `parallel`, `Both`, with `Branches` | `SKILL_Join<n>` named `Both`; the start fans out to it first, then to every branch; branch i's end to `DONE_<i>` | – |
 | `decision` / `conditional` `Light` with a `Condition` | `SKILL_Merge` named `Light`; comparisons `Light_C1`, … (`SKILL_Condition_<type>`) with `Operator` and `Expected` as values | – |
@@ -110,7 +110,7 @@ state and results, data points and mappings) is written by the same rules modreg
 by. A client that follows the AAS's references finds and runs the new skill without a change.
 
 **Meanings, not names, between product and module.** A parameter carries the meaning of the capability
-property it sets (`FillVolume`), a skill type the capability it contributes (`Dispense` contributes
+property it sets (`FillVolume`), a skill type the capability it contributes (`Dispensing` contributes
 `Filling`). So the capabilities a module offers are derived from its skills, a described but not built
 skill offers its capability "after a reconfiguration", and a product's requirement is matched by
 meaning. The same flow language describes a product's recipe and a module's skill, so one editor serves
@@ -120,7 +120,7 @@ both.
 
 | Skill | Flow | Instances | Connections | Commands to create it online |
 | --- | --- | --- | --- | --- |
-| Dispensing | 4 steps | 13 | 63 | 142 |
+| Filling | 4 steps | 13 | 63 | 142 |
 | DoubleDose | 5 steps | 15 | 73 | 165 |
 | Checked | 6 steps, two decisions, a group of comparisons | 23 | 98 | 224 |
 | Ready | a parallel block of two steps | 5 | 31 | 64 |

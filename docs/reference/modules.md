@@ -51,7 +51,7 @@ The ESP32 code has three layers. Only the bottom one is module-specific.
 | Each motion with its stop condition (`moveToBottom`, `moveDCDown`, `runServo`, ...), with its H-bridge direction bits, PWM duty, boost and brake pulses or servo angle | Skill primitives, each with the command table of its equipment (`EC_<Equipment>`) | One command on one equipment item until a sensor, a timer or a timeout |
 | Pins | Equipment IO CFBs | They own the pins and write what their one holder sends; they know nothing about what the pins mean |
 
-## Filling module ("Dispensing", filling Pi)
+## Filling module (filling Pi)
 
 <figure markdown="span">
   [![The filling module closed, and taken apart: case, stepper motor, home switch, carriage, ball screw, head, needle, Raspberry Pi 5, stepper driver, pump and scale](../figures/module-parts.svg)](../figures/module-parts.svg)
@@ -105,29 +105,33 @@ again. A blocked axis is noticed only when it is to find the switch: nothing mea
 | --- | --- | --- | --- |
 | `Home` | LinearAxis `Up` | `AtHome` | 60 s |
 | `MoveAxis(Position = 0..60 mm)` | LinearAxis `MoveTo`; needs `Homed` | it is there | 30 s |
-| `Dispense(Volume, FlowRate = 1 mL/s)` | Pump `Run` | time: Volume / FlowRate | – |
+| `Dispensing(Volume, FlowRate = 1 mL/s)` | Pump `Run` | time: Volume / FlowRate | – |
 | `Tare` | Scale | after 2 s | – |
 | `Weigh` | Scale, publishes `Weight` | after 0.2 s | – |
 
 **Module level skills and procedures**
 
+`Filling` is the whole operation, a composite of the primitives above; `Dispensing` is one of its
+steps, the pump's own skill. (Until 21 Dec 2026 the composite was called `Dispensing` and the pump's
+skill `Dispense`; a module that has not had its program loaded since still answers to those names.)
+
 | Skill | Sequence |
 | --- | --- |
-| `Dispensing(Volume = 1 mL)` | MoveAxis(40 mm) → Dispense(Volume) → Home → Weigh; when stopped: Home |
+| `Filling(Volume = 1 mL, InsertPosition = 40 mm)` | Tare → MoveAxis(InsertPosition) → Dispensing(Volume) → Home → Weigh; when stopped: Home |
 | Module procedure Resetting | Home → Tare |
 | Module procedure Stopping | Home |
 
 <figure markdown="span">
   [![The filling module in four steps: needle down, dose, needle up, weigh](../figures/steps-filling.svg)](../figures/steps-filling.svg)
-  <figcaption>Dispensing, step by step: each step is one primitive.</figcaption>
+  <figcaption>Filling, step by step: each step is one primitive.</figcaption>
 </figure>
 
 The needle goes back up by homing, after every operation: a position that is counted, not
 measured, drifts a little with every move, and the switch takes that out again. Where `MoveAxis`
-goes (the step `NeedleDown`) is a constant of the step that reconfiguration can change, like the
-flow rate of `Dispense`. The speed in the description (12.5 mm/s) follows from the screw, the
+goes (the step `NeedleDown`) is Filling's `InsertPosition`; the flow rate of `Dispensing` is a constant
+of the step that reconfiguration can change. The speed in the description (12.5 mm/s) follows from the screw, the
 microsteps and the step rate; a move measured with a ruler confirms it. The
-Filling capability's FillVolume is set by Dispensing's Volume. Gone with the DC motor: the skills
+Filling capability's FillVolume is set by Filling's Volume. Gone with the DC motor: the skills
 `MoveNeedleUp`, `MoveNeedleDown` and `AttachNeedle`, and the start boost and brake pulses. A plain
 wait (`Dwell`) was removed on 8 Oct 2026: no skill used it.
 

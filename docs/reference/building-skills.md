@@ -27,9 +27,9 @@ of those types**, wire them, and set their values. That decides what a change co
 
 | You want | What it is | What changes | Rebuild FORTE? | While running? |
 | --- | --- | --- | --- | --- |
-| A new sequence of things the module can already do (fill twice, fill and weigh twice) | A **module level skill**, like Dispensing | New blocks and wires of existing types | **No** | Yes (`modsync push`, or from the AAS) |
+| A new sequence of things the module can already do (fill twice, fill and weigh twice) | A **module level skill**, like Filling | New blocks and wires of existing types | **No** | Yes (`modsync push`, or from the AAS) |
 | A different constant (the fill position, the flow rate) or default | A **parameter value** | One value | No | Yes |
-| A new action of existing equipment (prime the pump, home slowly) | A **skill primitive**, like Home or Dispense | New types `SK_<Skill>` and `SC_<Skill>` | **Yes** | No: a new FORTE and a new program |
+| A new action of existing equipment (prime the pump, home slowly) | A **skill primitive**, like Home or Dispensing | New types `SK_<Skill>` and `SC_<Skill>` | **Yes** | No: a new FORTE and a new program |
 | Different behaviour of a primitive (another end condition, timeout, command) | A changed skill primitive | Its types | **Yes** | No |
 | New hardware (a valve, a second axis, a sensor) or other pins | A **piece of equipment** | New types `EQ_`, `EL_`, `EV_`, `EC_<Item>` | **Yes** | No |
 | Another pin for existing equipment (GPIO 22 instead of 27) | An **address** | One value of the equipment block | No | No: a new program (the pin is set up at start) |
@@ -53,8 +53,8 @@ composites:
       Dose: {unit: mL, minimum: 0.5, maximum: 10.0, default: 0.5, description: One dose}
     execute:
       - {MoveAxis: {Position: 40.0}, as: NeedleDown}     # a step, named NeedleDown, with a constant
-      - {Dispense: {Volume: Dose, FlowRate: 1.0}}        # Volume from the skill's parameter Dose
-      - {Dispense: {Volume: Dose, FlowRate: 1.0}}        # the same primitive again (named Dispense_2)
+      - {Dispensing: {Volume: Dose, FlowRate: 1.0}}        # Volume from the skill's parameter Dose
+      - {Dispensing: {Volume: Dose, FlowRate: 1.0}}        # the same primitive again (named Dispensing_2)
       - {MoveAxis: {Position: 0.0}, as: NeedleUp}
       - Weigh
     stop: [Home]                                         # what runs when the skill is stopped
@@ -118,8 +118,8 @@ that is not in the spec is gone.
    | Block | Type | Its own values |
    | --- | --- | --- |
    | `NeedleDown` | `filling::SK_MoveAxis` | `Position 40.0` |
-   | `Dispense` | `filling::SK_Dispense` | `FlowRate 1.0` |
-   | `Dispense_2` | `filling::SK_Dispense` | `FlowRate 1.0` |
+   | `Dispensing` | `filling::SK_Dispensing` | `FlowRate 1.0` |
+   | `Dispensing_2` | `filling::SK_Dispensing` | `FlowRate 1.0` |
    | `NeedleUp` | `filling::SK_MoveAxis` | `Position 0.0` |
    | `Weigh` | `filling::SK_Weigh` | |
    | `Fail1` to `Fail4` | `modlib::SKILL_FailMerge` | |
@@ -127,18 +127,18 @@ that is not in the spec is gone.
    Inside `Stop`: `Home` (`filling::SK_Home`, the same values, `UaPath
    "/Skills/DoubleDose/Stopping/Home"`).
 5. Wire `Execute` (events, then data):
-   - the chain: `START → NeedleDown.START`, `NeedleDown.SUCCESS → Dispense.START`,
-     `Dispense.SUCCESS → Dispense_2.START`, `Dispense_2.SUCCESS → NeedleUp.START`,
+   - the chain: `START → NeedleDown.START`, `NeedleDown.SUCCESS → Dispensing.START`,
+     `Dispensing.SUCCESS → Dispensing_2.START`, `Dispensing_2.SUCCESS → NeedleUp.START`,
      `NeedleUp.SUCCESS → Weigh.START`, `Weigh.SUCCESS → DONE`;
    - `HALT`, `ABORT` and `RESET` to the same input of every step;
-   - failures, two at a time: `NeedleDown.FAILURE → Fail1.FAIL_1`, `Dispense.FAILURE →
-     Fail1.FAIL_2`, `Fail1.FAIL → Fail2.FAIL_1`, `Dispense_2.FAILURE → Fail2.FAIL_2`,
+   - failures, two at a time: `NeedleDown.FAILURE → Fail1.FAIL_1`, `Dispensing.FAILURE →
+     Fail1.FAIL_2`, `Fail1.FAIL → Fail2.FAIL_1`, `Dispensing_2.FAILURE → Fail2.FAIL_2`,
      `Fail2.FAIL → Fail3.FAIL_1`, `NeedleUp.FAILURE → Fail3.FAIL_2`, `Fail3.FAIL → Fail4.FAIL_1`,
      `Weigh.FAILURE → Fail4.FAIL_2`, `Fail4.FAIL → FAILED`; and the same for the error codes
      (`<step>.ErrorID → Fail<i>.Error1` or `Error2`, `Fail<i>.Error → Fail<i+1>.Error1`,
      `Fail4.Error → ErrorID`);
    - start-up: `INIT → NeedleDown.INIT`, each `INITO` to the next step's `INIT`, `Weigh.INITO → INITO`;
-   - data: `Dose → Dispense.Volume`, `Dose → Dispense_2.Volume`, `Weigh.R_Weight → Weight`.
+   - data: `Dose → Dispensing.Volume`, `Dose → Dispensing_2.Volume`, `Weigh.R_Weight → Weight`.
 6. Wire `Stop`: `START → Home.START`, `Home.SUCCESS → DONE`, `Home.FAILURE → FAILED`,
    `Home.ErrorID → ErrorID`, `HALT`/`ABORT`/`RESET` to Home's, `INIT → Home.INIT`,
    `Home.INITO → INITO`.
@@ -160,7 +160,7 @@ that is not in the spec is gone.
      `Stop.FAILED → Control.STOPPING_DONE`;
    - start-up: `INIT → Control.INIT → UaStart → Dose → PubParams → PubResults → Execute → Stop →
      INITO` (each `INITO` to the next `INIT`).
-8. In the application, append the skill to the start-up chain: `Dispensing.INITO →
+8. In the application, append the skill to the start-up chain: `Filling.INITO →
    DoubleDose.INIT` (the last block of the chain to the new one).
 9. Map the subapplication to `FORTE_PI.RES` and deploy, either from the IDE (*Deploy* on the device:
    it replaces the whole program) or with `python deploy/pi.py module`, which deploys the application
@@ -244,7 +244,7 @@ Everything else is in `SKILL_Run` and the same in every primitive: waiting for t
 then Busy), noticing that the equipment was taken away (Lost), the timeout, halting and aborting,
 and the closing command. The five filling primitives side by side:
 
-| | `Home` | `MoveAxis` | `Dispense` | `Tare` | `Weigh` |
+| | `Home` | `MoveAxis` | `Dispensing` | `Tare` | `Weigh` |
 | --- | --- | --- | --- | --- | --- |
 | Equipment, command | LinearAxis, `Up` | LinearAxis, `MoveTo(Position)` | Pump, `Run` | Scale, `Tare` | Scale, `Measure` |
 | Starts only if | – | `Homed` | – | – | – |
@@ -258,8 +258,8 @@ and the closing command. The five filling primitives side by side:
 ### 3.3 By hand in the 4diac IDE
 
 Copy a primitive of the same kind (one ended by a sensor or one ended by a time) and change only
-what the table in 3.2 lists: make `SK_Prime` from `SK_Dispense` (*Save As* in the type's editor),
-make `SC_Prime` from `SC_Dispense`, and in `SC_Prime` change the inputs (`Duration` instead of
+what the table in 3.2 lists: make `SK_Prime` from `SK_Dispensing` (*Save As* in the type's editor),
+make `SC_Prime` from `SC_Dispensing`, and in `SC_Prime` change the inputs (`Duration` instead of
 `Volume` and `FlowRate`), the line `Run.RunTime := MUL_TIME(T#1s, Duration);` in `Alg_Start`, and the
 `IdParams` text in `Alg_Init` (`.../Parameters/Duration`). In `SK_Prime` keep one parameter block,
 use `SERVER_2_2` and `PUBLISH_1`, and wire `Par_Duration` as `Par_Volume` was. Keep the block names: the
@@ -341,7 +341,7 @@ The generated types are the reference: a hand-made one that differs is not read 
 ## 5. Exporting the types and rebuilding FORTE
 
 Needed after a new or changed **primitive** or **equipment** (new block types). **Not needed for a
-module level skill** like Dispensing or DoubleDose, a parameter value, or a comment: those use the
+module level skill** like Filling or DoubleDose, a parameter value, or a comment: those use the
 types FORTE already has.
 
 Why: FORTE is a compiled program. Each block type becomes C++ code (the 4diac IDE writes it, the

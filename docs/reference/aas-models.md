@@ -143,26 +143,28 @@ Data** (IDTA 02003; the generator writes it).
 ### 2.1 What a skill is
 
 A skill is its commands, and nothing else. The skills are the Skills submodel's own elements,
-beside its `Errors`. The filling module's, with its `Dispensing`:
+beside its `Errors`. The filling module's, with its `Filling`:
 
 ```
 Skills (submodel)
-├─ Dispensing                      semanticId .../skill; beside it .../skill/Composite (its kind)
-│   │                              and .../skills/Dispensing (its type: what it does)
+├─ Filling                         semanticId .../skill; beside it .../skill/Composite (its kind)
+│   │                              and .../skills/Filling (its type: what it does)
 │   ├─ Deployment                  Built (or Described: in the AAS, not yet in the program)
 │   ├─ Start                       semanticId .../skill/Start
-│   │   ├─ InterfaceReference      → the action Dispensing_Start of the interface
-│   │   ├─ Start  (Operation)      in: Session, Volume [mL, 0.5..10]   out: Accepted, ErrorID, Weight [g]
+│   │   ├─ InterfaceReference      → the action Filling_Start of the interface
+│   │   ├─ Start  (Operation)      in: Session, Volume [mL, 0.5..10], InsertPosition [mm, 0..60]
+│   │   │                          out: Accepted, ErrorID, FillWeight [g]
 │   │   └─ Steps
-│   │       ├─ Step_0000   NodeId NeedleDown, Kind step, Order 0
+│   │       ├─ Step_0000   NodeId Tare, Kind step, Order 0      Skill → Tare (FillingScale)
+│   │       ├─ Step_0001   NodeId NeedleDown, Kind step, Order 1
 │   │       │               Skill → MoveAxis (FillingLinearAxis)
-│   │       │               Bindings: Position = 40.0
-│   │       ├─ Step_0001   NodeId Dispense, Kind step, Order 1
-│   │       │               Skill → Dispense (FillingPump)
+│   │       │               Bindings: Position ← Start/InsertPosition
+│   │       ├─ Step_0002   NodeId Dispensing, Kind step, Order 2
+│   │       │               Skill → Dispensing (FillingPump)
 │   │       │               Bindings: Volume ← Start/Volume, FlowRate = 1.0
-│   │       ├─ Step_0002   NodeId Home, Kind step, Order 2      Skill → Home (FillingLinearAxis)
-│   │       └─ Step_0003   NodeId Weigh, Kind step, Order 3     Skill → Weigh (FillingScale)
-│   │                       Outputs: Weight [g] ← the Weight of Weigh
+│   │       ├─ Step_0003   NodeId Home, Kind step, Order 3      Skill → Home (FillingLinearAxis)
+│   │       └─ Step_0004   NodeId Weigh, Kind step, Order 4     Skill → Weigh (FillingScale)
+│   │                       Outputs: FillWeight [g] ← the Weight of Weigh
 │   ├─ Stop                        InterfaceReference, Stop (Operation), Steps: Step_0000 Skill → Home
 │   ├─ Abort                       InterfaceReference, Abort (Operation)
 │   └─ Reset                       InterfaceReference, Reset (Operation)
@@ -228,7 +230,7 @@ What is deliberately not in Skills:
 
 Two links are by a shared semantic id, not by a reference: a field of a time series and the
 Operation variable it shows; and a parameter of a skill and the capability property it sets (the
-`Volume` of Dispensing carries `.../semantics/FillVolume`, as the capability's `FillVolume` and the
+`Volume` of Filling carries `.../semantics/FillVolume`, as the capability's `FillVolume` and the
 product's parameter do). That is how a product's value finds the parameter it belongs to.
 
 The interface description holds only how to reach things. The Skills submodel holds what they
@@ -414,13 +416,13 @@ Inside the resource the chain continues with section 2.2: capability → skill �
 | 2. Filling needs the capability Filling with that volume | product, Capability Description (Required), referenced from the process | Built |
 | 3. The filling module offers Filling for 0.5 to 10 mL | module, Capability Description (Offered) | Built |
 | 4. 2 mL lies in the range, the meanings are the same | matching | Built (planner, `modlink`) |
-| 5. Filling is realized by the skill Dispensing | module, `RealizedBy` | Built |
-| 6. Its parameter Volume sets FillVolume | module: the input `Volume` of Dispensing's Start carries the meaning `.../semantics/FillVolume` | Built |
-| 7. The plan's step is assigned to Dispensing, and Volume is bound to the product's FillVolume | plan, step `Resource`, `Skill`, `Bindings`; for the reference products the process AAS's Bindings | Built: the planner reads the module's ARSO skills and binds Volume to FillVolume by their meaning |
-| 8. Someone runs the step: occupies the module, invokes Dispensing with Volume = 2 | executor (agents) | Built 30 Oct (`aaspire_mas`): the product agent asks for the step, the filling module's agent occupies the module and runs Dispensing over OPC UA or through the DMP |
-| 9. The Operation becomes the OPC UA call `Skills/Dispensing/Start(Session, 2.0)` | module, Mapping Configuration and interface description | Built (`modlink` runs a capability of one module with given values; the HMI uses it). Since 28 Oct the DMP also makes the call when the Operation is invoked at the AAS server |
-| 10. Dispensing hands Volume to its Dispense step; the flow rate is a constant of that step | module program; described by the step (`Volume` → the command's variable, `FlowRate` = 1.0) | Built |
-| 11. Dispense waits Volume / FlowRate, the needle homes, the scale is read | module program | Built (no pump yet: a time stands in) |
+| 5. Filling is realized by the skill Filling | module, `RealizedBy` | Built |
+| 6. Its parameter Volume sets FillVolume | module: the input `Volume` of Filling's Start carries the meaning `.../semantics/FillVolume` | Built |
+| 7. The plan's step is assigned to Filling, and Volume is bound to the product's FillVolume | plan, step `Resource`, `Skill`, `Bindings`; for the reference products the process AAS's Bindings | Built: the planner reads the module's ARSO skills and binds Volume to FillVolume by their meaning |
+| 8. Someone runs the step: occupies the module, invokes Filling with Volume = 2 | executor (agents) | Built 30 Oct (`aaspire_mas`): the product agent asks for the step, the filling module's agent occupies the module and runs Filling over OPC UA or through the DMP |
+| 9. The Operation becomes the OPC UA call `Skills/Filling/Start(Session, 2.0)` | module, Mapping Configuration and interface description | Built (`modlink` runs a capability of one module with given values; the HMI uses it). Since 28 Oct the DMP also makes the call when the Operation is invoked at the AAS server |
+| 10. Filling hands Volume to its Dispensing step; the flow rate is a constant of that step | module program; described by the step (`Volume` → the command's variable, `FlowRate` = 1.0) | Built |
+| 11. Dispensing waits Volume / FlowRate, the needle homes, the scale is read | module program | Built (no pump yet: a time stands in) |
 | 12. State and result show as variables of the interface and as rows of time series | interface, Mapping Configuration, Variables | Built: the DMP writes the rows into InfluxDB (28 Oct); the AAS holds no value |
 
 ## 7. Where two descriptions differ

@@ -71,7 +71,7 @@ One card or table row per skill, grouped by kind:
 
 | Group | Per skill |
 | --- | --- |
-| The module's skills (Composite) | Name and description; parameters with unit, default and limits; results; a one-line summary of the flow ("NeedleDown, Dispense, Home, Weigh"); the capability it offers with its ranges (derived); **Built** or **Described**; problems the check finds |
+| The module's skills (Composite) | Name and description; parameters with unit, default and limits; results; a one-line summary of the flow ("NeedleDown, Dispensing, Home, Weigh"); the capability it offers with its ranges (derived); **Built** or **Described**; problems the check finds |
 | Building blocks (the components' Primitive skills) | Grouped by component: name, skill type, parameters and limits, results; which of the module's skills use it |
 | The module's own (ModuleControl) | Occupy, Release, Reset, Start, Stop, Abort, Clear, SetMode; the procedures Reset and Stop run |
 
@@ -121,8 +121,8 @@ Which of the planner's kinds a skill can use:
 | Condition `everyNthProduct` | No | A skill counts no products |
 | Condition `comparison`, `all`, `any` | Yes | On a parameter of this run, or a result of an earlier step that runs on every path to the condition |
 
-Example: Dispensing with a check-weigh. After Weigh, a decision on `Weigh.Weight < Volume * 0.95`
-(written as a comparison with a bound expected value) runs a second Dispense with the rest.
+Example: Filling with a check-weigh. After Weigh, a decision on `Weigh.Weight < Volume * 0.95`
+(written as a comparison with a bound expected value) runs a second Dispensing with the rest.
 (That needs a computed value; a first version compares a result with a constant or a parameter
 only.)
 
@@ -170,7 +170,7 @@ What changes where:
 | ModLib (`modgen/library.py`) | The new types; then **one new FORTE build** for the PC and the Pi, installed on both Pis. After that every kind is created online |
 | Module spec and modgen | `execute` and `stop` become a list of nodes (step, parallel, decision, conditional); `sequence()` builds them recursively |
 | modsync | `described()` reads the kinds from the AAS and checks the rules above; `structure()` reads them back from a program (the join and condition blocks mark them); `differences()` compares trees; `fragment()` is unchanged (it calls modgen's pattern) |
-| modreg | The derivation: a capability counts when a step contributes it on every path (a Dispense on one branch only does not make the skill offer Filling); the interface of a built skill is unchanged (its steps keep their OPC UA paths below `Execute/<step>`) |
+| modreg | The derivation: a capability counts when a step contributes it on every path (a Dispensing on one branch only does not make the skill offer Filling); the interface of a built skill is unchanged (its steps keep their OPC UA paths below `Execute/<step>`) |
 | modlink, the HMI | Nothing: a skill's interface does not change |
 | Module rules | Section 3 extended; rule set 2 |
 
@@ -211,9 +211,9 @@ section 4.
 ### What the vocabulary can say today
 
 - A skill type (`ontologies/Vocabulary/skills.ttl`) says which capability it contributes
-  (`skl:Dispense lab:contributes lab:Filling`), and whether that is a process capability (a product
+  (`skl:Dispensing lab:contributes lab:Filling`), and whether that is a process capability (a product
   can require it) or an auxiliary one (Positioning, Weighing).
-- A parameter of a primitive says what it means (`Dispense.Volume` means `FillVolume`); a module
+- A parameter of a primitive says what it means (`Dispensing.Volume` means `FillVolume`); a module
   level skill's parameter inherits the meaning through its binding.
 - The derivation turns that into offered capabilities with ranges (`10-capabilities.rq`).
 - A product says which capabilities its processes require, with values or ranges.
@@ -226,7 +226,7 @@ Starting from the planner, where a step's required capability is **not offered**
    required capability (the filling module, for Filling).
 2. **A starting skill:** the module's existing skill that offers the capability ("from this"), or,
    if none, the primitives that contribute it, with the auxiliary steps the module's existing skills
-   put around such a primitive (Dispense comes after a MoveAxis and before a Home in Dispensing):
+   put around such a primitive (Dispensing comes after a MoveAxis and before a Home in Filling):
    patterns read from the module's own skills on the projection, not invented.
 3. **Parameters:** a step input whose meaning is a property of the required capability becomes a
    parameter of the new skill with that meaning; its limits are the primitive's limits, narrowed to
@@ -250,7 +250,7 @@ one for a capability the module offers and describes it.
 
 ### What the vocabulary needs for more (after the paper)
 
-- **Preconditions and effects of skill types** (Dispense needs the needle at the filling position;
+- **Preconditions and effects of skill types** (Dispensing needs the needle at the filling position;
   Home leaves the axis at its switch; MoveAxis needs the axis homed). With them a sequence can be
   composed by planning instead of copied from an existing skill. CSS describes capabilities with
   such conditions; the lab's vocabulary has none yet.

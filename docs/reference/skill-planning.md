@@ -111,14 +111,14 @@ which would be a parallel block; not used yet.
 | --- | --- | --- | --- | --- | --- | --- |
 | LinearAxis | Referencing | Home | Position, Referenced, Speed (12.5 mm/s) | – | Referenced `= true`, Position `= 0.0` | – |
 | LinearAxis | Positioning | MoveAxis | Position (0–60 mm), Referenced, Speed (12.5 mm/s), NestPosition (70.0 mm), BottomClearance (1.0 mm), InnerBottomHeight | Referenced `= true` | Position `given` | Position `<= NestPosition - InnerBottomHeight - BottomClearance` |
-| Pump | Dosing | Dispense | Volume (0.5–10 mL), FlowRate, FillPosition (40.0 mm), NestPosition (70.0 mm), InsertDepth (5.0 mm), LinearAxisPosition, ContentVolume, Weighed, RimHeight, InnerBottomHeight, InnerDiameter, OutletImmersion | LinearAxisPosition `>= FillPosition` | ContentVolume `+= Volume`, Weighed `= false` | LinearAxisPosition `>= NestPosition - RimHeight + InsertDepth`; OutletImmersion `= LinearAxisPosition - NestPosition + InnerBottomHeight + 1000 * ContentVolume / (pi * InnerDiameter * InnerDiameter / 4)` |
+| Pump | Dosing | Dispensing | Volume (0.5–10 mL), FlowRate, FillPosition (40.0 mm), NestPosition (70.0 mm), InsertDepth (5.0 mm), LinearAxisPosition, ContentVolume, Weighed, RimHeight, InnerBottomHeight, InnerDiameter, OutletImmersion | LinearAxisPosition `>= FillPosition` | ContentVolume `+= Volume`, Weighed `= false` | LinearAxisPosition `>= NestPosition - RimHeight + InsertDepth`; OutletImmersion `= LinearAxisPosition - NestPosition + InnerBottomHeight + 1000 * ContentVolume / (pi * InnerDiameter * InnerDiameter / 4)` |
 | Scale | Taring | Tare | Tared | – | Tared `= true` | – |
 | Scale | Weighing | Weigh | Tared, Weight, LinearAxisPosition, Weighed | Tared `= true`, LinearAxisPosition `= 0.0` | Weight `measured`, Weighed `= true` | LinearAxisPosition `unchanged` |
-| Offered | Filling | Dispensing | FillVolume, FillWeight (a result), ContainerType, GraspDiameter, AbsoluteFillError, ContentVolume | ContentVolume `= 0.0` | ContentVolume `= FillVolume` | – |
+| Offered | Filling | Filling | FillVolume, FillWeight (a result), ContainerType, GraspDiameter, AbsoluteFillError, ContentVolume | ContentVolume `= 0.0` | ContentVolume `= FillVolume` | – |
 
 **Time and the container (6 Nov, vocabulary 0.10).** Speed is the rate of Position, FlowRate the rate
 of ContentVolume (`lab:rateOf`): MoveAxis and Home change the needle's position steadily at 12.5 mm/s,
-Dispense the content at its flow rate, and each runs as long as its change takes; Tare and Weigh take
+Dispensing the content at its flow rate, and each runs as long as its change takes; Tare and Weigh take
 what their Completion says (2.0 s, 0.2 s). The container's geometry is the product's (InnerDiameter,
 InnerBottomHeight and RimHeight above the face it stands on), where that face is on the axis the
 module's (NestPosition): the needle never goes nearer than 1 mm to the inner bottom, stays 5 mm below
@@ -144,7 +144,7 @@ CapabilityContainer  Dosing                    lab:Dosing, NotAssigned          
     ContentVolume    –                         lab:ContentVolume
     Weighed          –                         lab:Weighed
   CapabilityRelations
-    CapabilityRealizedBy → the pump's Skills/Dispense
+    CapabilityRealizedBy → the pump's Skills/Dispensing
     ConstraintSet
       Pre        LinearAxisPosition   ">= FillPosition"
       Post       ContentVolume        "+= Volume"
@@ -158,7 +158,7 @@ What holds on this module (the needle in the vial, the vial on the scale) is in 
 next to the skill, in the words of ARSO (`cell/modules/filling.yaml`):
 
 ```yaml
-  Dispense:
+  Dispensing:
     capability:                          # of the Dosing it realizes, on this module
       values: {FillPosition: {value: 40.0, unit: mm}}
       precondition: {LinearAxis.Position: ">= FillPosition"}  # the needle in the container
@@ -316,7 +316,7 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
    `lab:realizes` on every skill type; each capability's constraints as `pprl:pre`, `pprl:post` and
    `pprl:invariant` with the expression a BasicConstraint holds; the process capabilities defined by
    what they do to the product. Checked by `aaspire-tools/tests/test_modplan_vocabulary.py`.
-   Dispense's parameter keeps its meaning FillVolume for the derivation; the capability's property of
+   Dispensing's parameter keeps its meaning FillVolume for the derivation; the capability's property of
    that name is a Volume.
 2. **ARSO 0.11**: `Conditions` and `Completion`; `CapabilityRealizedBy` to a component's skill; the
    constraint elements and conventions. modreg writes them, modsync also reads a 0.10 `Contract`; the
@@ -343,7 +343,7 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
 | Which HDDL planner | ~~PANDA (pandaPI), which plans partial-order HDDL; check what runs on Windows~~ Aries, through unified-planning, runs on Windows (28 Oct) |
 | Numbers in PDDL | ~~Values as objects with an amount; the candidate doses are the requested volume, the limits and what is left~~ Built so (28 Oct) |
 | Decisions in a composed skill ("top up if light") | Not planned in the first version; offered as a pattern |
-| Tare with the container on the scale (a net weight) | Not modelled. Found 28 Oct: from a start where the scale is not tared, the plan is MoveAxis, Dispense, **Tare**, Home, Weigh, and lifting puts Tare beside the first three; on the machine that would zero the filled vial and lose the fill weight. Nothing says when taring is allowed. A Pre `ContentVolume = 0.0` on Taring orders it before Dispense (and makes Tare and MoveAxis a parallel block), but then the rest state cannot be reached from nothing (the content is not known after power-up). To decide: a property for what is on the scale, or Taring's Pre on the module (the spec's `capability`) |
+| Tare with the container on the scale (a net weight) | Not modelled. Found 28 Oct: from a start where the scale is not tared, the plan is MoveAxis, Dispensing, **Tare**, Home, Weigh, and lifting puts Tare beside the first three; on the machine that would zero the filled vial and lose the fill weight. Nothing says when taring is allowed. A Pre `ContentVolume = 0.0` on Taring orders it before Dispensing (and makes Tare and MoveAxis a parallel block), but then the rest state cannot be reached from nothing (the content is not known after power-up). To decide: a property for what is on the scale, or Taring's Pre on the module (the spec's `capability`) |
 | The range of a discovered offer with `+=` | Bounded by the container's capacity, which the vocabulary does not have yet (its geometry since 0.10: the capacity follows from the rim, the bottom and the diameter) |
 | A skill planned for one product | The plan is ground: the values of the requirement it was planned for are constants of its steps (a FillVolume of 1.0). A skill with parameters would need the tracking's rates as functions of them (the flow rate is not, the rise is) |
 | Tracking more than one quantity | One quantity, by one other state, at a time; two bounds on different quantities, or a quantity of three moving states, would need a small linear program instead of one equation |
@@ -351,25 +351,25 @@ All done: 1 to 6 on 27 and 28 Oct, 7 on 28 and 29 Oct (the plan's G0 to G7,
 
 ## 10. Test cases with the filling module
 
-The module's skills are the ground truth: Dispensing (the spec) and the test skills DoubleDose
+The module's skills are the ground truth: Filling (the spec) and the test skills DoubleDose
 (`aaspire-tools/tests/test_modsync.py`), Checked and Ready (`aaspire-tools/tests/test_modsync_flow_live.py`).
 
 | Case | Given | Expected |
 | --- | --- | --- |
 | T1 Rest | The rest state as the goal, from nothing known | Home ∥ Tare, as Ready |
-| T2 Filling | `Filling(FillVolume 2.0)` with the result FillWeight | MoveAxis(40.0) → Dispense(2.0) → Home → Weigh, as Dispensing |
-| T3 No result | `Filling(FillVolume 2.0)` without FillWeight | MoveAxis(40.0) → Dispense(2.0) → Home |
+| T2 Filling | `Filling(FillVolume 2.0)` with the result FillWeight | MoveAxis(40.0) → Dispensing(2.0) → Home → Weigh, as Filling |
+| T3 No result | `Filling(FillVolume 2.0)` without FillWeight | MoveAxis(40.0) → Dispensing(2.0) → Home |
 | T4 Moved fill position | T2 after FillPosition is set to 35.0 in the AAS | MoveAxis(35.0) → …: the value comes from the AAS |
-| T5 Two doses | T2 with Dispense limited to 1.0 mL per dose | Two doses of 1.0 mL, as DoubleDose (numbers: GTPyhop, ENHSP) |
-| T6 Check: missing step | Dispensing without NeedleDown | Dosing's Pre fails; MoveAxis(40.0) recommended before it |
+| T5 Two doses | T2 with Dispensing limited to 1.0 mL per dose | Two doses of 1.0 mL, as DoubleDose (numbers: GTPyhop, ENHSP) |
+| T6 Check: missing step | Filling without NeedleDown | Dosing's Pre fails; MoveAxis(40.0) recommended before it |
 | T7 Check: invariant | Home ∥ Weigh | Weigh's invariant (the needle still) is broken by Home |
-| T8 Check: the module's skills | Dispensing, DoubleDose, Ready, Checked | No finding, except Checked: it weighs with the needle in the vial (it was written to test decisions) |
+| T8 Check: the module's skills | Filling, DoubleDose, Ready, Checked | No finding, except Checked: it weighs with the needle in the vial (it was written to test decisions) |
 | T9 DoubleDose's offer | DoubleDose, two doses of Dose (0.5–10 mL) | FillVolume 1.0–20.0: what the skill reaches, run through the states (done 28 Oct; a rule over its parameter's meaning gave 0.5–10.0) |
 | T10 Discovery | Every composite deleted | Filling offered after a reconfiguration |
 | T11 No scale | The scale removed | Filling offered without FillWeight; with FillWeight refused |
 | T12 Missing constraint | "Needle at the fill position" removed | The plan fills with the needle up: the integration constraints carry the meaning |
-| T13 From the bottom | NeedleDeep(58.0) → (Dispense ∥ NeedleRise(40.0)) → Home → Weigh: the needle rises while the pump doses, for a syringe barrel or a foaming liquid | No finding: Dosing's invariant `>= FillPosition` holds over the move (29 Oct) |
-| T14 Out of the container | T13 with the needle rising to 30.0 | Dispense keeps Position `>= 40.0` while NeedleRise changes it |
+| T13 From the bottom | NeedleDeep(58.0) → (Dispensing ∥ NeedleRise(40.0)) → Home → Weigh: the needle rises while the pump doses, for a syringe barrel or a foaming liquid | No finding: Dosing's invariant `>= FillPosition` holds over the move (29 Oct) |
+| T14 Out of the container | T13 with the needle rising to 30.0 | Dispensing keeps Position `>= 40.0` while NeedleRise changes it |
 
 Each case also runs through HDDL and PDDL where it fits, every plan through VAL, and the times are
 recorded. As built (28 and 29 Oct): T1 to T14 are tests of `modplan`, GTPyhop's plans and the

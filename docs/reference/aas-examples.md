@@ -35,7 +35,7 @@ FillingLine
     skill Clear()
     skill SetMode(Mode = 1)
     FillingLinearAxis: Home(), MoveAxis(Position = 0.0 mm)
-    FillingPump: Dispense(Volume = 1.0 mL, FlowRate = 1.0 mL/s)
+    FillingPump: Dispensing(Volume = 1.0 mL, FlowRate = 1.0 mL/s)
     FillingScale: Tare(), Weigh() → Weight [g]
   StopperingModule at (480, 960, 0), Yaw -90 relative to TableBase
     skill Stoppering()
@@ -529,7 +529,7 @@ flowchart BT
     FillingLinearAxisMoveAxis["MoveAxis"]
   end
   subgraph FillingPump["FillingPump (component, FillingPump)"]
-    FillingPumpDispense["Dispense"]
+    FillingPumpDispensing["Dispensing"]
   end
   subgraph FillingScale["FillingScale (component, Scale)"]
     FillingScaleTare["Tare"]
@@ -543,7 +543,7 @@ flowchart BT
   end
   FillingModuleFilling -- "1" --> FillingScaleTare
   FillingModuleFilling -- "2" --> FillingLinearAxisMoveAxis
-  FillingModuleFilling -- "3" --> FillingPumpDispense
+  FillingModuleFilling -- "3" --> FillingPumpDispensing
   FillingModuleFilling -- "4" --> FillingLinearAxisHome
   FillingModuleFilling -- "5" --> FillingScaleWeigh
   FillingModulecapFilling -- realized by --> FillingModuleFilling
@@ -551,19 +551,19 @@ flowchart BT
 
 | Skill | Held by | Kind | Start runs | Stop runs |
 | --- | --- | --- | --- | --- |
-| Filling(Volume = 1.0 mL, InsertPosition = 40.0 mm) → FillWeight [g] | the module | Composite | Tare → MoveAxis (Position ← InsertPosition) → Dispense (Volume ← Volume, FlowRate = 1.0) → Home → Weigh (Weight → FillWeight) | Home |
+| Filling(Volume = 1.0 mL, InsertPosition = 40.0 mm) → FillWeight [g] | the module | Composite | Tare → MoveAxis (Position ← InsertPosition) → Dispensing (Volume ← Volume, FlowRate = 1.0) → Home → Weigh (Weight → FillWeight) | Home |
 | Home() | FillingLinearAxis | Primitive | – (Post AtHome = TRUE; Timeout 60.0 s) | – |
 | MoveAxis(Position = 0.0 mm) | FillingLinearAxis | Primitive | – (Pre Referenced = TRUE; Post Moving = FALSE AND Position > Position - 0.001 AND Position < Position + 0.001; Timeout 30.0 s) | – |
-| Dispense(Volume = 1.0 mL, FlowRate = 1.0 mL/s) | FillingPump | Primitive | – (Duration Volume / FlowRate) | – |
+| Dispensing(Volume = 1.0 mL, FlowRate = 1.0 mL/s) | FillingPump | Primitive | – (Duration Volume / FlowRate) | – |
 | Tare() | FillingScale | Primitive | – (Duration 2.0 s) | – |
 | Weigh() → Weight [g] | FillingScale | Primitive | – (Duration 0.2 s) | – |
 
 - **Capability Filling** (`https://smartproductionlab.aau.dk/semantics/Filling`), realized by Filling: ContainerType [{'modelType': 'Property', 'value': 'vial', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'syringe', 'valueType': 'xs:string'}, {'modelType': 'Property', 'value': 'cartridge', 'valueType': 'xs:string'}]; GraspDiameter 6.0 to 30.0 mm; AbsoluteFillError 0.05 mL; FillVolume 0.5 to 10.0 mL; Pre ContentVolume of the unit = 0.0, Pre HeldBy of the unit = ?, Pre Location of shuttle holding it = Fill, Invariant OccupiedBy = ?, End ContentVolume of the unit = Volume, End FillWeight of the unit = FillWeight, End Weighed of the unit = true, End a decision.
-- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: ModuleControl's Occupying (Occupy): Pre HeldBy of unit received = ?, Pre a disjunction, Pre UnitMode = https://smartproductionlab.aau.dk/semantics/ProductionMode, End OccupiedBy = ?, Duration 2.0; ModuleControl's Releasing (Release): Pre HeldBy of unit released = ?, Pre OccupiedBy = ?, End OccupiedBy clear, Duration 2.0; LinearAxis's Referencing (Home): End Position = 0.0 at Speed, End Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Invariant Position <= $0 - $1 - $2, End Position = Position at Speed; Pump's Dosing (Dispense): Pre Position of linear axis >= FillPosition, Invariant Position of linear axis >= $0 - $1 + $2, During OutletImmersion of the unit = $0 - $1 + $2 + 1000 * $3 / (pi * $4 * $4 / 4), End ContentVolume of the unit += Volume at FlowRate, End Weighed of the unit = false, Duration $0 / $1; Scale's Taring (Tare): End Tared = true, Duration 2.0; Scale's Weighing (Weigh): Pre Tared = true, Pre Position of linear axis = 0.0, Invariant Position of linear axis unchanged, End Weight measured, End Weighed of the unit = true, Duration 0.2.
+- **The components' capabilities** (role NotAssigned: parts of the module's, what the planner composes skills from), what each needs, does and keeps: ModuleControl's Occupying (Occupy): Pre HeldBy of unit received = ?, Pre a disjunction, Pre UnitMode = https://smartproductionlab.aau.dk/semantics/ProductionMode, End OccupiedBy = ?, Duration 2.0; ModuleControl's Releasing (Release): Pre HeldBy of unit released = ?, Pre OccupiedBy = ?, End OccupiedBy clear, Duration 2.0; LinearAxis's Referencing (Home): End Position = 0.0 at Speed, End Referenced = true; LinearAxis's Positioning (MoveAxis): Pre Referenced = true, Invariant Position <= $0 - $1 - $2, End Position = Position at Speed; Pump's Dosing (Dispensing): Pre Position of linear axis >= FillPosition, Invariant Position of linear axis >= $0 - $1 + $2, During OutletImmersion of the unit = $0 - $1 + $2 + 1000 * $3 / (pi * $4 * $4 / 4), End ContentVolume of the unit += Volume at FlowRate, End Weighed of the unit = false, Duration $0 / $1; Scale's Taring (Tare): End Tared = true, Duration 2.0; Scale's Weighing (Weigh): Pre Tared = true, Pre Position of linear axis = 0.0, Invariant Position of linear axis unchanged, End Weight measured, End Weighed of the unit = true, Duration 0.2.
 - **The module's own commands** (skills of the kind ModuleControl): Occupy, Release, Reset (Home → Tare), Start, Stop (Home), Abort, Clear, SetMode.
 - **Components:** LinearAxis → `FillingLinearAxis`, Pump → `FillingPump`, Scale → `FillingScale`.
 - **Coordinates** (Variables, mm and degrees): ModuleBase (ModuleBase) at (120, 960, 0), Yaw -90 relative to TableBase; LinearAxisOrigin (AxisOrigin) at (300, 120, 100), Roll 180 relative to ModuleBase; LinearAxis (EndEffector) at (0, 0, 0) relative to LinearAxisOrigin, Z = LinearAxis_ActualPosition; Fill (ProcessingPoint) at (300, 120, 60) relative to ModuleBase.
-- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 32 actions and 50 properties; 49 time series with 138 fields (State/Module, State/Procedures, State/Filling, State/Home, State/MoveAxis, State/Dispense, State/Tare, State/Weigh, Measurements/LinearAxis, Measurements/Scale, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Filling_Start, Log/Filling_Stop, Log/Filling_Abort, Log/Filling_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/Dispense_Start, Log/Dispense_Stop, Log/Dispense_Abort, Log/Dispense_Reset, Log/Tare_Start, Log/Tare_Stop, Log/Tare_Abort, Log/Tare_Reset, Log/Weigh_Start, Log/Weigh_Stop, Log/Weigh_Abort, Log/Weigh_Reset, Knowledge/OccupiedBy, Knowledge/PackMLState, Knowledge/UnitMode, Knowledge/FillX, Knowledge/FillY, Knowledge/FillYaw, Knowledge/Target); 44 mappings.
+- **Interface:** OPC UA at `opc.tcp://localhost:4840`, 32 actions and 50 properties; 49 time series with 138 fields (State/Module, State/Procedures, State/Filling, State/Home, State/MoveAxis, State/Dispensing, State/Tare, State/Weigh, Measurements/LinearAxis, Measurements/Scale, Log/Occupation_Occupy, Log/Occupation_Release, Log/Module_Reset, Log/Module_Start, Log/Module_Stop, Log/Module_Abort, Log/Module_Clear, Log/Module_SetMode, Log/Filling_Start, Log/Filling_Stop, Log/Filling_Abort, Log/Filling_Reset, Log/Home_Start, Log/Home_Stop, Log/Home_Abort, Log/Home_Reset, Log/MoveAxis_Start, Log/MoveAxis_Stop, Log/MoveAxis_Abort, Log/MoveAxis_Reset, Log/Dispensing_Start, Log/Dispensing_Stop, Log/Dispensing_Abort, Log/Dispensing_Reset, Log/Tare_Start, Log/Tare_Stop, Log/Tare_Abort, Log/Tare_Reset, Log/Weigh_Start, Log/Weigh_Stop, Log/Weigh_Abort, Log/Weigh_Reset, Knowledge/OccupiedBy, Knowledge/PackMLState, Knowledge/UnitMode, Knowledge/FillX, Knowledge/FillY, Knowledge/FillYaw, Knowledge/Target); 44 mappings.
 - **Program:** built by the rule set `https://smartproductionlab.aau.dk/rules/module/2`; module level skills Filling built. Which block is which skill or step is the integrator's record, outside the AAS.
 
 ### StopperingModule

@@ -143,7 +143,7 @@ was running.
 
 Measured (8 and 9 Oct): the skill DoubleDose (19 instances, 84 connections, 190 commands) was
 created in 0.04 s on the PC and in 1.6 s in all on the Pi (most of it the boot file over SSH),
-while Dispensing ran; it then ran from its AAS alone. The scenario runner (`cell/eval/scenarios.py`,
+while Filling ran; it then ran from its AAS alone. The scenario runner (`cell/eval/scenarios.py`,
 29 Oct, on the PC with simulated IO): a new skill created online in 0.05 s with the running skill
 kept running, against about 3.3 s down by a new boot file and a restart.
 
@@ -172,7 +172,7 @@ An order or product change leads to one of three cases:
 | The product needs | Example | What changes | Reconfiguration |
 | --- | --- | --- | --- |
 | A value inside what a skill offers | 2 mL instead of 1 mL | Nothing in the module: the value is handed over when the skill is called | None |
-| A value outside what the skill offers, inside what its component can do | A higher flow rate than Dispensing allows | A limit or a step's constant in the module's Skills submodel | Online (Section 5: write) |
+| A value outside what the skill offers, inside what its component can do | A higher flow rate than Filling allows | A limit or a step's constant in the module's Skills submodel | Online (Section 5: write) |
 | A capability no skill realizes, or another sequence of the same primitives | Two doses per vial | A new module level skill described in the module's Skills submodel | Online (Section 5: create) |
 
 Anything beyond that (a new primitive, new equipment) is a new build, not a reconfiguration.
@@ -184,11 +184,11 @@ Anything beyond that (a new primitive, new equipment) is a new build, not a reco
 | 1 | The product asks for 2 mL (process parameter FillVolume) | Built |
 | 2 | Its Filling process requires the capability Filling with that volume | Built |
 | 3 | The filling module offers Filling for 0.5 to 10 mL; the meanings match | Built |
-| 4 | Filling is realized by the skill Dispensing; its parameter Volume carries the meaning FillVolume | Built |
-| 5 | The plan's step is assigned to the module and Dispensing, Volume bound to the product's FillVolume | Built: the planner reads the modules' ARSO skills and binds Volume to FillVolume by their meaning (web UI fork, `ac9eb64`) |
-| 6 | Someone runs the step: occupies the module, calls Dispensing with Volume = 2 | Built 30 Oct by the agents (`aaspire_mas`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): the product agent calls for the step, the module's agent bids and runs Dispensing, on modules simulated on the PC; `modlink` does it for one module, the HMI by hand |
-| 7 | The call becomes `Skills/Dispensing/Start(Session, 2.0)` over OPC UA | Built |
-| 8 | Dispensing hands Volume to its Dispense step; the pump runs; the axis moves; the scale is read | Built (no pump yet: a time stands in) |
+| 4 | Filling is realized by the skill Filling; its parameter Volume carries the meaning FillVolume | Built |
+| 5 | The plan's step is assigned to the module and Filling, Volume bound to the product's FillVolume | Built: the planner reads the modules' ARSO skills and binds Volume to FillVolume by their meaning (web UI fork, `ac9eb64`) |
+| 6 | Someone runs the step: occupies the module, calls Filling with Volume = 2 | Built 30 Oct by the agents (`aaspire_mas`, [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)): the product agent calls for the step, the module's agent bids and runs Filling, on modules simulated on the PC; `modlink` does it for one module, the HMI by hand |
+| 7 | The call becomes `Skills/Filling/Start(Session, 2.0)` over OPC UA | Built |
+| 8 | Filling hands Volume to its Dispensing step; the pump runs; the axis moves; the scale is read | Built (no pump yet: a time stands in) |
 
 **Who turns a product change into a module change.** Today an engineer: they see that the
 product's requirement lies outside what the module offers (the matching says so), change the

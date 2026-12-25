@@ -196,7 +196,7 @@ its final `START`, so a restart brings the changed program up. Then:
 
 | Skill | Flow | Instances | Connections | Management commands |
 | --- | --- | --- | --- | --- |
-| Dispensing | 4 steps | 13 | 63 | 142 |
+| Filling | 4 steps | 13 | 63 | 142 |
 | DoubleDose | 5 steps | 15 | 73 | 165 |
 | Checked | 6 steps, two decisions (one conditional), a group of comparisons | 23 | 98 | 224 |
 | Ready | a parallel block of two steps | 5 | 31 | 64 |
@@ -322,7 +322,7 @@ vocabulary loaded), planning Filling with its weight 0.6 ms (median of 20). The 
 plan, describe, create online on FORTE with the simulator, run) is `tests/test_modplan_live.py`.
 The cases through the three planners (`cell/eval/planners.py`, five runs, medians): GTPyhop 1 to 2 ms,
 Aries on the HDDL 41 to 66 ms, ENHSP on the PDDL 282 to 348 ms (unified-planning starts each for every
-problem); all plans valid. They differ: GTPyhop's are the module's own skills (Dispensing, with a second
+problem); all plans valid. They differ: GTPyhop's are the module's own skills (Filling, with a second
 dose for 15 mL); Aries's have the same steps and doses but bring the needle back by MoveAxis(0) instead of
 Home; ENHSP's, where the weight is asked for, weigh the empty vial first, a step nothing needs.
 
