@@ -115,7 +115,7 @@ vial's own AAS holds; only the camera's key can write. The images of vials that 
 
 A module whose skills are a device's own programs, such as a robot's jobs, runs in Python instead of FORTE
 ([modpy](https://github.com/AAU-AASPIRE/aaspire-tools)), with the same OPC UA interface. The lab's three
-KUKA robot modules (Loading, Unloading, Scrapping) run in one container on the lab's server
+KUKA robot modules (Loading, Unloading, Rejecting) run in one container on the lab's server
 (`deploy/modpy/robots.compose.yaml`): one OPC UA server on port 4840, the three AASX files on 8088, and the module
 service for the three on 8000, each module at `/modules/<Module>/`. A robot module stands where its robot is
 bolted, whatever port its host is on: its place is fixed in `places.yaml` (`fixed`).

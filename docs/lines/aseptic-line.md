@@ -71,7 +71,7 @@ the way a module does, with an AAS and an interface.
 
 The aseptic line fills pharmaceutical containers. A planar motor table carries them on shuttles
 between the modules: filling (a needle on a linear axis, a pump, a scale), stoppering, capping,
-inspection, and loading, unloading and scrapping by KUKA robots. Its products are a vial, a prefilled syringe and a
+inspection, and loading, unloading and rejecting by KUKA robots. Its products are a vial, a prefilled syringe and a
 cartridge, each with its recipe and its process on the line.
 
 <figure markdown="span">
