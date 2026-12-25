@@ -51,7 +51,8 @@ change to the agents, run `python -m aaspire_mas.line.story --out story.json` (i
 
 ## The line, simulated
 
-*Production, Simulation* runs a line that is only on the page, in simulated time. Nothing there reaches the real line.
+*Production, Simulation* runs a line that is only on the page, in simulated time. It can also
+[follow the real line](#from-the-simulation-to-the-real-line), or have real modules in it.
 
 The line is run by its agents, by the lab's scheduler and behaviour trees, or by a simplified central controller (*Run by*).
 Three engines do this, and the page says which one a result comes from:
@@ -70,6 +71,8 @@ Three engines do this, and the page says which one a result comes from:
 | Part | Does |
 | --- | --- |
 | The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages. *Lab* or *Isolator* over the picture: the line as it stands in the lab, or the same line in stainless steel in a gloveless isolator with rapid transfer ports; only the look changes |
+| *Run live* | The agents run the line while it is watched, at 1/4 to 16 times the real speed. Meanwhile modules are dragged off the table (unplugged) and onto a place (plugged in again, or a new one); one that was plugged in starts up, waits for a person's *Reset*, homes and joins. The agents find out by themselves and plan again |
+| Full screen | Only the picture and its player |
 | *From the AASs* | Reads the line from the AAS server: its modules at their places, and its shuttles |
 | *Result* | From ten batches: vials an hour, the time of the batch, what each module and vial waited for, what the agents decided (plans made, bookings given up or missed), and vials given up or batches that got stuck, with the reason |
 | *Compare* | Lines side by side on the same random times, each under its own real control; all on the quick model where one of them can only run there |
@@ -87,6 +90,28 @@ faults (it leaves the vial on its shuttle for an operator, and no operator is si
 control the shuttles stay levitated at the stations. Under the scheduler a rejected vial leaves at the rejecting module, as in the
 lab; under the agents at the scrap place. As the solver's computing time counts on the line, a busy computer makes the
 scheduler's batches somewhat longer.
+
+### From the simulation to the real line
+
+The same page goes from a line that is only a model to one with real modules in it, a step at a time:
+
+| Step | What comes from where | What goes to the real line |
+| --- | --- | --- |
+| Simulation | Everything is simulated | Nothing |
+| *Digital shadow* | The real line in the picture: the modules where their AASs place them, their PackML state, running skill and sensor values over OPC UA, the shuttles' poses from the planar controller over MQTT | Nothing |
+| A live run with shadows | A simulated batch. A module that follows a real one is ready only while the real one is in Execute, is unplugged when that is, and takes as long as its steps were last seen to take (from three on) | Nothing |
+| A live run with real modules | The same, and a module set to be the real one runs each step itself, without a vial | It is occupied, reset, and its skill is started: **its axis moves** |
+
+Each module is chosen for by itself (*In a live run*, on the module's card), so real modules run beside ones that are not
+built yet. *Simulate with these* in the digital shadow makes a line of the real modules that answer; the others are
+simulated only. With real modules in it a run keeps to the real time.
+
+The simulation service follows the real modules when it is started with `--aas <AAS server>`; it then reads and subscribes
+only. It may run them only with `--commands` too. Even then a real module waits for *Reset* on the page, which asks
+whether somebody stands at it, and it is released when the run ends. The shuttles and the robots of a run are always simulated.
+
+What a shadow does not tell: what is in a vial, and anything a module has no sensor for. What the
+picture has not heard of (a module out of reach, a table whose controller is quiet) it says instead of showing it as it was.
 
 The browser finds the services on the AAS server's host at ports 8097 (agents) and 8099 (scheduler); `production.simulator`
 and `production.scheduler` in its local storage set other addresses.
