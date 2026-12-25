@@ -68,8 +68,12 @@ Three engines do this, and the page says which one a result comes from:
   control's runs arrive, and when its service is not there. It knows the agents and a simplified central controller; for the
   scheduler, that controller is a rough estimate.
 
+One bar over the page holds the three choices that every run and result below follows: what *the line is* (*Simulation*, *Mixed*
+with real modules, or *Digital shadow*), who it is *run by*, and what it is *computed by* (the real code or the quick model).
+
 | Part | Does |
 | --- | --- |
+| *Parameters* | All that can be set, in one place under the picture. Each station in a row: its place, what it is in a live run, its time per vial and spread, its faults. Then the batch, the table and robots (speed, acceleration, what each move adds, loading), and the agents' ways (choice of station, who goes first, look-ahead, how long messages take). Where a real module was seen to take another time, or a real shuttle to go at another speed, that measured value is offered |
 | The table in 3D | Modules are dragged from the catalogue to the places round the table, moved and taken off; a batch is played with its shuttles, robots and messages. *Lab* or *Isolator* over the picture: the line as it stands in the lab, or the same line in stainless steel in a gloveless isolator with rapid transfer ports; only the look changes |
 | *Run live* | The agents run the line while it is watched, at 1/4 to 16 times the real speed. Meanwhile modules are dragged off the table (unplugged) and onto a place (plugged in again, or a new one); one that was plugged in starts up, waits for a person's *Reset*, homes and joins. The agents find out by themselves and plan again |
 | Full screen | Only the picture and its player |
@@ -102,13 +106,22 @@ The same page goes from a line that is only a model to one with real modules in 
 | A live run with shadows | A simulated batch. A module that follows a real one is ready only while the real one is in Execute, is unplugged when that is, and takes as long as its steps were last seen to take (from three on) | Nothing |
 | A live run with real modules | The same, and a module set to be the real one runs each step itself, without a vial | It is occupied, reset, and its skill is started: **its axis moves** |
 
-Each module is chosen for by itself (*In a live run*, on the module's card), so real modules run beside ones that are not
-built yet. *Simulate with these* in the digital shadow makes a line of the real modules that answer; the others are
+Each station is chosen for by itself (*Parameters*, *In a live run it is*), so real modules run beside ones that are not
+built yet. *Mixed* has every station follow the real module at its place, as far as one answers. *Simulate with these* in the digital shadow makes a line of the real modules that answer; the others are
 simulated only. With real modules in it a run keeps to the real time.
 
 The simulation service follows the real modules when it is started with `--aas <AAS server>`; it then reads and subscribes
 only. It may run them only with `--commands` too. Even then a real module waits for *Reset* on the page, which asks
 whether somebody stands at it, and it is released when the run ends. The shuttles and the robots of a run are always simulated.
+
+The digital shadow shows where things were half a second ago, by the clocks of those who measured it, so an uneven network does
+not show. Sent as fast as they are read, and only while something moves:
+
+| What | Measured by | How often | Way to the page |
+| --- | --- | --- | --- |
+| Shuttles | The PMC | 50 times a second | The planar controller, MQTT `aaspire/<line>/table/motion`, in batches of a tenth of a second |
+| Robots' joints | The KUKA controller (`$AXIS_ACT`) | Every 50 ms at best (not yet timed on a robot) | The robot modules (`modpy serve --motion`), MQTT `aaspire/<line>/robot/<Module>/motion` |
+| The modules' axes | Nothing: FORTE counts the way from the speed it drives at, between the home switch and the next | 4 to 5 times a second, exact in between as the speed is constant | OPC UA, with the controller's own time on each value |
 
 What a shadow does not tell: what is in a vial, and anything a module has no sensor for. What the
 picture has not heard of (a module out of reach, a table whose controller is quiet) it says instead of showing it as it was.
