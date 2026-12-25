@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="470" viewBox="-120 -138 2888 2938" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="-120" y="-138" width="2888" height="2938" fill="#ffffff"/>
+<path d="M1213,160 Q969,710 725,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="725,1260 722,1193 777,1217" fill="#8a93a6"/>
+<path d="M1314,160 Q1768,710 2222,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2222,1260 2160,1233 2207,1195" fill="#8a93a6"/>
+<path d="M1010,1260 Q1929,1030 1305,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1305,160 1365,191 1316,226" fill="#8a93a6"/>
+<path d="M2222,1420 Q1768,1970 1314,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1314,2520 1329,2455 1375,2493" fill="#8a93a6"/>
+<path d="M1426,2520 Q4048,1340 1388,143" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1388,143 1455,140 1430,195" fill="#8a93a6"/>
+<rect x="1108" y="0" width="280" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<rect x="1090" y="-18" width="316" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
+<text x="1248" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Wait</text>
+<rect x="0" y="1260" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="208" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Refused</text>
+<rect x="415" y="1290" width="595" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
+<text x="465" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_Refused</text>
+<rect x="1010" y="1290" width="370" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="1060" y="1362" font-size="52" text-anchor="start" fill="#1f2430">ANSWER</text>
+<rect x="2080" y="1260" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="2288" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Running</text>
+<rect x="648" y="2520" width="325" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="810" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Ended</text>
+<rect x="973" y="2550" width="505" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
+<text x="1023" y="2622" font-size="52" text-anchor="start" fill="#1f2430">Alg_Ended</text>
+<rect x="1478" y="2550" width="370" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="1528" y="2622" font-size="52" text-anchor="start" fill="#1f2430">ANSWER</text>
+<rect x="679" y="660" width="581" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="969" y="714" font-size="46" text-anchor="middle" fill="#6b7280">DECIDED[NOT Accepted]</text>
+<rect x="1529" y="660" width="478" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="1768" y="714" font-size="46" text-anchor="middle" fill="#6b7280">DECIDED[Accepted]</text>
+<rect x="1078" y="1920" width="1380" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="1768" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">SKILL_CHG[(State = 3) OR (State = 4) OR (State = 5)]</text>
+</svg>

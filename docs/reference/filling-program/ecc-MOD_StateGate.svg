@@ -1,116 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1749" height="470" viewBox="-120 -138 10930 2938" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="-120" y="-138" width="10930" height="2938" fill="#ffffff"/>
-<path d="M5205,119 Q3074,710 1091,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="1091,1260 1141,1215 1157,1273" fill="#8a93a6"/>
-<path d="M894,1420 Q1521,1970 2148,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2148,2520 2083,2503 2123,2458" fill="#8a93a6"/>
-<path d="M1605,1263 Q4034,1030 5235,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5235,160 5204,220 5168,171" fill="#8a93a6"/>
-<path d="M2516,2520 Q6592,1340 5424,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5424,160 5488,182 5445,224" fill="#8a93a6"/>
-<path d="M5205,159 Q4226,710 3250,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3250,1260 3287,1204 3317,1257" fill="#8a93a6"/>
-<path d="M3153,1420 Q3462,1970 3771,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3771,2520 3715,2482 3768,2453" fill="#8a93a6"/>
-<path d="M3644,1260 Q5186,1030 5332,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5332,160 5351,224 5292,214" fill="#8a93a6"/>
-<path d="M3686,2520 Q1780,1340 5205,129" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5205,129 5158,178 5138,121" fill="#8a93a6"/>
-<path d="M5345,160 Q5345,710 5345,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5345,1260 5315,1200 5375,1200" fill="#8a93a6"/>
-<path d="M5345,1420 Q5345,1970 5345,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5345,2520 5315,2460 5375,2460" fill="#8a93a6"/>
-<path d="M5593,1260 Q6305,1030 5426,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5426,160 5490,181 5447,224" fill="#8a93a6"/>
-<path d="M5586,2520 Q9145,1340 5485,126" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5485,126 5551,117 5533,174" fill="#8a93a6"/>
-<path d="M5485,159 Q6464,710 7440,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="7440,1260 7373,1257 7403,1204" fill="#8a93a6"/>
-<path d="M7538,1420 Q7229,1970 6920,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="6920,2520 6924,2453 6976,2482" fill="#8a93a6"/>
-<path d="M7542,1260 Q7424,1030 5485,144" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5485,144 5552,142 5527,196" fill="#8a93a6"/>
-<path d="M6586,2520 Q2310,1340 5205,138" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5205,138 5161,189 5138,133" fill="#8a93a6"/>
-<path d="M5485,119 Q7616,710 9599,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="9599,1260 9533,1273 9549,1215" fill="#8a93a6"/>
-<path d="M9796,1420 Q9168,1970 8541,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="8541,2520 8566,2458 8606,2503" fill="#8a93a6"/>
-<path d="M9549,1260 Q8576,1030 5485,121" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5485,121 5551,109 5534,167" fill="#8a93a6"/>
-<path d="M8656,2520 Q11697,1340 5485,108" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5485,108 5550,90 5538,149" fill="#8a93a6"/>
-<rect x="5205" y="0" width="280" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<rect x="5187" y="-18" width="316" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
-<text x="5345" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Wait</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2066" height="486" viewBox="-120 -138 12910 3038" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="-120" y="-138" width="12910" height="3038" fill="#ffffff"/>
+<path d="M6195,112 Q3569,710 1154,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1154,1260 1206,1217 1219,1276" fill="#8a93a6"/>
+<path d="M821,1420 Q945,1970 1069,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1069,2520 1027,2468 1085,2455" fill="#8a93a6"/>
+<path d="M1605,1273 Q4529,1030 6195,154" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6195,154 6156,208 6128,155" fill="#8a93a6"/>
+<path d="M1432,2520 Q6511,1340 6346,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6346,160 6384,215 6325,224" fill="#8a93a6"/>
+<path d="M6195,135 Q4721,710 3312,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3312,1260 3357,1210 3379,1266" fill="#8a93a6"/>
+<path d="M3079,1420 Q2885,1970 2691,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2691,2520 2682,2453 2739,2473" fill="#8a93a6"/>
+<path d="M3772,1260 Q5681,1030 6280,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6280,160 6271,226 6221,192" fill="#8a93a6"/>
+<path d="M2601,2520 Q1699,1340 6195,118" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6195,118 6145,163 6129,105" fill="#8a93a6"/>
+<path d="M6272,160 Q5840,710 5408,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="5408,1260 5421,1194 5469,1231" fill="#8a93a6"/>
+<path d="M5272,1420 Q4769,1970 4266,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="4266,2520 4284,2455 4328,2496" fill="#8a93a6"/>
+<path d="M5720,1260 Q6800,1030 6374,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6374,160 6427,201 6374,227" fill="#8a93a6"/>
+<path d="M4502,2520 Q9064,1340 6475,145" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6475,145 6542,143 6517,197" fill="#8a93a6"/>
+<path d="M6414,160 Q6959,710 7503,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="7503,1260 7440,1238 7482,1196" fill="#8a93a6"/>
+<path d="M7464,1420 Q6652,1970 5840,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="5840,2520 5873,2461 5907,2511" fill="#8a93a6"/>
+<path d="M7669,1260 Q7919,1030 6468,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6468,160 6535,165 6504,217" fill="#8a93a6"/>
+<path d="M5501,2520 Q2229,1340 6195,123" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6195,123 6146,169 6129,112" fill="#8a93a6"/>
+<path d="M6475,130 Q8111,710 9662,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="9662,1260 9595,1268 9615,1212" fill="#8a93a6"/>
+<path d="M9723,1420 Q8592,1970 7462,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="7462,2520 7503,2467 7529,2521" fill="#8a93a6"/>
+<path d="M9677,1260 Q9071,1030 6475,129" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6475,129 6542,120 6522,177" fill="#8a93a6"/>
+<path d="M7572,2520 Q11616,1340 6475,113" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6475,113 6540,98 6526,157" fill="#8a93a6"/>
+<path d="M6475,111 Q9182,710 11668,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="11668,1260 11603,1276 11616,1218" fill="#8a93a6"/>
+<path d="M11865,1420 Q10679,1995 9596,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="9596,2520 9637,2467 9663,2521" fill="#8a93a6"/>
+<path d="M11994,1420 Q11750,1970 11506,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="11506,2520 11503,2453 11557,2477" fill="#8a93a6"/>
+<path d="M8690,2520 Q3031,1365 6195,134" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6195,134 6150,184 6128,128" fill="#8a93a6"/>
+<path d="M11675,2520 Q14702,1340 6475,101" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6475,101 6539,80 6530,140" fill="#8a93a6"/>
+<rect x="6195" y="0" width="280" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<rect x="6177" y="-18" width="316" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
+<text x="6335" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Wait</text>
 <rect x="0" y="1260" width="460" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <text x="230" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkReset</text>
 <rect x="460" y="1290" width="640" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
 <text x="510" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkReset</text>
 <rect x="1100" y="1290" width="505" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
 <text x="1150" y="1362" font-size="52" text-anchor="start" fill="#1f2430">RESET_RSP</text>
-<rect x="1802" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<text x="2010" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoReset</text>
-<rect x="2217" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
-<text x="2267" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_RESET</text>
+<rect x="650" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="858" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoReset</text>
+<rect x="1065" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="1115" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_RESET</text>
 <rect x="2305" y="1260" width="460" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <text x="2535" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkStart</text>
 <rect x="2765" y="1290" width="640" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
 <text x="2815" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkStart</text>
 <rect x="3405" y="1290" width="505" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
 <text x="3455" y="1362" font-size="52" text-anchor="start" fill="#1f2430">START_RSP</text>
-<rect x="3378" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<text x="3586" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoStart</text>
-<rect x="3793" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
-<text x="3843" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_START</text>
+<rect x="2225" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="2432" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoStart</text>
+<rect x="2640" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="2690" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_START</text>
 <rect x="4610" y="1260" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <text x="4818" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkStop</text>
 <rect x="5025" y="1290" width="595" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
 <text x="5075" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkStop</text>
 <rect x="5620" y="1290" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
 <text x="5670" y="1362" font-size="52" text-anchor="start" fill="#1f2430">STOP_RSP</text>
-<rect x="4952" y="2520" width="370" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<text x="5137" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoStop</text>
-<rect x="5322" y="2550" width="415" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
-<text x="5372" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_STOP</text>
+<rect x="3800" y="2520" width="370" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="3985" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoStop</text>
+<rect x="4170" y="2550" width="415" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="4220" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_STOP</text>
 <rect x="6780" y="1260" width="460" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <text x="7010" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkAbort</text>
 <rect x="7240" y="1290" width="640" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
 <text x="7290" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkAbort</text>
 <rect x="7880" y="1290" width="505" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
 <text x="7930" y="1362" font-size="52" text-anchor="start" fill="#1f2430">ABORT_RSP</text>
-<rect x="6438" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<text x="6646" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoAbort</text>
-<rect x="6853" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
-<text x="6903" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_ABORT</text>
+<rect x="5285" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="5492" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoAbort</text>
+<rect x="5700" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="5750" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_ABORT</text>
 <rect x="9085" y="1260" width="460" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <text x="9315" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkClear</text>
 <rect x="9545" y="1290" width="640" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
 <text x="9595" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkClear</text>
 <rect x="10185" y="1290" width="505" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
 <text x="10235" y="1362" font-size="52" text-anchor="start" fill="#1f2430">CLEAR_RSP</text>
-<rect x="8012" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
-<text x="8220" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoClear</text>
-<rect x="8427" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
-<text x="8477" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_CLEAR</text>
-<rect x="2938" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="3074" y="714" font-size="46" text-anchor="middle" fill="#6b7280">RESET_REQ</text>
-<rect x="1372" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="1521" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
-<rect x="4090" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="4226" y="714" font-size="46" text-anchor="middle" fill="#6b7280">START_REQ</text>
-<rect x="3313" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="3462" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
-<rect x="5222" y="660" width="246" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="5345" y="714" font-size="46" text-anchor="middle" fill="#6b7280">STOP_REQ</text>
-<rect x="5196" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="5345" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
-<rect x="6328" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="6464" y="714" font-size="46" text-anchor="middle" fill="#6b7280">ABORT_REQ</text>
-<rect x="7080" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="7229" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
-<rect x="7480" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="7616" y="714" font-size="46" text-anchor="middle" fill="#6b7280">CLEAR_REQ</text>
-<rect x="9019" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="9168" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="6860" y="2520" width="415" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="7068" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoClear</text>
+<rect x="7275" y="2550" width="460" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="7325" y="2622" font-size="52" text-anchor="start" fill="#1f2430">GO_CLEAR</text>
+<rect x="11390" y="1260" width="550" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="11665" y="1360" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">ChkSetMode</text>
+<rect x="11940" y="1290" width="730" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
+<text x="11990" y="1362" font-size="52" text-anchor="start" fill="#1f2430">Alg_ChkSetMode</text>
+<rect x="8435" y="2520" width="505" height="260" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="8688" y="2670" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">GoSetMode</text>
+<rect x="8940" y="2550" width="685" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
+<text x="8990" y="2622" font-size="52" text-anchor="start" fill="#1f2430">Alg_GoSetMode</text>
+<rect x="9625" y="2550" width="595" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="9675" y="2622" font-size="52" text-anchor="start" fill="#1f2430">MODE_CHG</text>
+<rect x="8940" y="2650" width="685" height="100" rx="0" fill="#dfe7f3" stroke="#56688a" stroke-width="3"/>
+<text x="8990" y="2722" font-size="52" text-anchor="start" fill="#1f2430"></text>
+<rect x="9625" y="2650" width="595" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="9675" y="2722" font-size="52" text-anchor="start" fill="#1f2430">SETMODE_RSP</text>
+<rect x="10920" y="2520" width="505" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
+<text x="11172" y="2620" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">NoSetMode</text>
+<rect x="11425" y="2550" width="595" height="100" rx="0" fill="#dff0d0" stroke="#56688a" stroke-width="3"/>
+<text x="11475" y="2622" font-size="52" text-anchor="start" fill="#1f2430">SETMODE_RSP</text>
+<rect x="3433" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="3569" y="714" font-size="46" text-anchor="middle" fill="#6b7280">RESET_REQ</text>
+<rect x="796" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="945" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="4585" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="4721" y="714" font-size="46" text-anchor="middle" fill="#6b7280">START_REQ</text>
+<rect x="2736" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="2885" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="5717" y="660" width="246" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="5840" y="714" font-size="46" text-anchor="middle" fill="#6b7280">STOP_REQ</text>
+<rect x="4620" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="4769" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="6823" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="6959" y="714" font-size="46" text-anchor="middle" fill="#6b7280">ABORT_REQ</text>
+<rect x="6503" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="6652" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="7975" y="660" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="8111" y="714" font-size="46" text-anchor="middle" fill="#6b7280">CLEAR_REQ</text>
+<rect x="8443" y="1920" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="8592" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
+<rect x="9020" y="660" width="323" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="9182" y="714" font-size="46" text-anchor="middle" fill="#6b7280">SETMODE_REQ</text>
+<rect x="10530" y="1945" width="298" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="10679" y="1999" font-size="46" text-anchor="middle" fill="#6b7280">[Accepted]</text>
 </svg>

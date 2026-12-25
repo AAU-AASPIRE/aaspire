@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="577" height="610" viewBox="-460 -120 2308 2440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="-460" y="-120" width="2308" height="2440" fill="#ffffff"/>
-<rect x="0" y="1020" width="1360" height="1180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="577" height="635" viewBox="-460 -120 2308 2540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="-460" y="-120" width="2308" height="2540" fill="#ffffff"/>
+<rect x="0" y="1020" width="1360" height="1280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="0" y="0" width="1360" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="45" y="950" width="1270" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="680" y="1020" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Core</text>
@@ -54,14 +54,16 @@
 <text x="55" y="1620" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
 <rect x="12" y="1684" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="55" y="1720" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAll</text>
-<rect x="12" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="55" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Session</text>
-<rect x="12" y="1884" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="55" y="1920" font-size="58" text-anchor="start" fill="#1f2430">ParamsInRange</text>
+<rect x="12" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="55" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="12" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="55" y="1920" font-size="58" text-anchor="start" fill="#1f2430">Session</text>
 <rect x="12" y="1984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="55" y="2020" font-size="58" text-anchor="start" fill="#1f2430">EquipmentFree</text>
-<rect x="12" y="2084" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="55" y="2120" font-size="58" text-anchor="start" fill="#1f2430">ExecuteError</text>
+<text x="55" y="2020" font-size="58" text-anchor="start" fill="#1f2430">ParamsInRange</text>
+<rect x="12" y="2084" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="55" y="2120" font-size="58" text-anchor="start" fill="#1f2430">EquipmentFree</text>
+<rect x="12" y="2184" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="55" y="2220" font-size="58" text-anchor="start" fill="#1f2430">ExecuteError</text>
 <rect x="1316" y="1084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
 <text x="1305" y="1120" font-size="58" text-anchor="end" fill="#1f2430">StartMethodId</text>
 <rect x="1316" y="1184" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
@@ -74,7 +76,7 @@
 <text x="1305" y="1520" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="1316" y="1584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="1305" y="1620" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<line x1="-40" y1="75" x2="-40" y2="1700" stroke="#6b7280" stroke-width="4"/>
+<line x1="-40" y1="75" x2="-40" y2="1800" stroke="#6b7280" stroke-width="4"/>
 <rect x="-50" y="65" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1090" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1190" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
@@ -83,14 +85,15 @@
 <rect x="-50" y="1490" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1590" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1690" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<line x1="-68" y1="175" x2="-68" y2="2000" stroke="#6b7280" stroke-width="4"/>
+<rect x="-50" y="1790" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<line x1="-68" y1="175" x2="-68" y2="2100" stroke="#6b7280" stroke-width="4"/>
 <rect x="-78" y="165" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<rect x="-78" y="1790" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-78" y="1890" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-78" y="1990" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<line x1="-96" y1="775" x2="-96" y2="2100" stroke="#6b7280" stroke-width="4"/>
+<rect x="-78" y="2090" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<line x1="-96" y1="775" x2="-96" y2="2200" stroke="#6b7280" stroke-width="4"/>
 <rect x="-106" y="765" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<rect x="-106" y="2090" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<rect x="-106" y="2190" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <text x="-144" y="1118" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-144" y="1218" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-144" y="1318" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
@@ -98,10 +101,11 @@
 <text x="-144" y="1518" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
 <text x="-144" y="1618" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-144" y="1718" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
-<text x="-144" y="1818" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
-<text x="-144" y="1918" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
+<text x="-144" y="1818" font-size="50" text-anchor="end" fill="#6b7280">USINT</text>
+<text x="-144" y="1918" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-144" y="2018" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
-<text x="-144" y="2118" font-size="50" text-anchor="end" fill="#6b7280">UINT</text>
+<text x="-144" y="2118" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
+<text x="-144" y="2218" font-size="50" text-anchor="end" fill="#6b7280">UINT</text>
 <line x1="1400" y1="75" x2="1400" y2="1100" stroke="#6b7280" stroke-width="4"/>
 <rect x="1390" y="65" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="1390" y="1090" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>

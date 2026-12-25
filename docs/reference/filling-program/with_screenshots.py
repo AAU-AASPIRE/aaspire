@@ -40,8 +40,8 @@ SCREENSHOTS = {
     "inside-EQ_Pump.svg": ([("pump_internal.png", "Inside EQ_Pump: the groups Core and Channels")], []),
     "inside-EQ_Scale.svg": (
         [("scale_internal.png", "Inside EQ_Scale: the groups Core, Channels and Inputs")], []),
-    "app-Dispensing.svg": (
-        [("dispensing.png", "Inside Dispensing: the groups Core, Sequences, Results and Start")], []),
+    "app-Filling.svg": (
+        [("dispensing.png", "Inside Filling: the groups Core, Sequences, Results and Start")], []),
 }
 
 PICTURES_OLD = """**The pictures** are in [filling-program/](filling-program/). They are drawn from the program's

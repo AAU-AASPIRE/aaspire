@@ -12,7 +12,7 @@ It writes, into the output folder:
 - ``inside-<Type>.svg`` for every composite type: the blocks inside it;
 - ``ecc-<Type>.svg`` for every basic type: its state machine, each state with its actions and each
   transition a curve through its condition, at the places the generator (``modgen/ecc.py``) gave them;
-- ``app-<Application>.svg`` for the application, and ``app-<SubApp>.svg`` (``Dispensing.Execute``)
+- ``app-<Application>.svg`` for the application, and ``app-<SubApp>.svg`` (``Filling.Execute``)
   for each subapplication in it: the blocks inside;
 - ``channels-<Application>.svg``: who writes and who reads which local channel;
 - ``legend.svg``: how to read the pictures.

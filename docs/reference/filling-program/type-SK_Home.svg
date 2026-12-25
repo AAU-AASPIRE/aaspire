@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="427" height="435" viewBox="-404 -120 1707 1740" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="-404" y="-120" width="1707" height="1740" fill="#ffffff"/>
-<rect x="0" y="620" width="955" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="427" height="460" viewBox="-404 -120 1707 1840" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="-404" y="-120" width="1707" height="1840" fill="#ffffff"/>
+<rect x="0" y="620" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="0" y="0" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="45" y="550" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="478" y="620" font-size="58" text-anchor="middle" fill="#1f2430">SK_Home</text>
@@ -35,12 +35,14 @@
 <rect x="12" y="1284" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="55" y="1320" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
 <rect x="12" y="1384" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="55" y="1420" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<text x="55" y="1420" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="12" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="55" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
 <rect x="911" y="684" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="900" y="720" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="911" y="784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="900" y="820" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<line x1="-40" y1="75" x2="-40" y2="1400" stroke="#6b7280" stroke-width="4"/>
+<line x1="-40" y1="75" x2="-40" y2="1500" stroke="#6b7280" stroke-width="4"/>
 <rect x="-50" y="65" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="690" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="790" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
@@ -50,6 +52,7 @@
 <rect x="-50" y="1190" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1290" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="-50" y="1390" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<rect x="-50" y="1490" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <text x="-88" y="718" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-88" y="818" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-88" y="918" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
@@ -57,7 +60,8 @@
 <text x="-88" y="1118" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
 <text x="-88" y="1218" font-size="50" text-anchor="end" fill="#6b7280">WSTRING</text>
 <text x="-88" y="1318" font-size="50" text-anchor="end" fill="#6b7280">BOOL</text>
-<text x="-88" y="1418" font-size="50" text-anchor="end" fill="#6b7280">TIME</text>
+<text x="-88" y="1418" font-size="50" text-anchor="end" fill="#6b7280">USINT</text>
+<text x="-88" y="1518" font-size="50" text-anchor="end" fill="#6b7280">TIME</text>
 <line x1="995" y1="275" x2="995" y2="800" stroke="#6b7280" stroke-width="4"/>
 <rect x="985" y="265" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
 <rect x="985" y="790" width="20" height="20" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>

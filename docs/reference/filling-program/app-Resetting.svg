@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1883" height="365" viewBox="875 894 9416 1826" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="875" y="894" width="9416" height="1826" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1883" height="385" viewBox="875 894 9416 1926" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="875" y="894" width="9416" height="1926" fill="#ffffff"/>
 <text x="2838" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Home</text>
-<rect x="2360" y="1720" width="955" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2360" y="1720" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2360" y="1100" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2405" y="1650" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="2838" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_Home</text>
@@ -36,7 +36,9 @@
 <rect x="2372" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="2415" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
 <rect x="2372" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="2415" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<text x="2415" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2372" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2415" y="2620" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
 <rect x="3271" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="3260" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="3271" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
@@ -61,7 +63,7 @@
 <text x="2330" y="2317" font-size="48" text-anchor="end" fill="#0f6b6b">"Procedures/Resetting"</text>
 <text x="2330" y="2417" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
 <text x="6082" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Tare</text>
-<rect x="5605" y="1720" width="955" height="780" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="5605" y="1720" width="955" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="5605" y="1100" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="5650" y="1650" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="6082" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_Tare</text>
@@ -95,6 +97,8 @@
 <text x="5660" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
 <rect x="5617" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="5660" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="5617" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="5660" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
 <rect x="6516" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="6505" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="6516" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>

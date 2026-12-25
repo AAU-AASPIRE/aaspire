@@ -23,7 +23,7 @@
     </EventOutputs>
     <InputVars>
       <VarDeclaration Name="UaRoot" Type="WSTRING" Comment="The module's OPC UA folder, e.g. /Objects/Filling" />
-      <VarDeclaration Name="UaPath" Type="WSTRING" Comment="This skill's OPC UA folder below UaRoot, e.g. /Skills/Dispensing" />
+      <VarDeclaration Name="UaPath" Type="WSTRING" Comment="This skill's OPC UA folder below UaRoot, e.g. /Skills/Filling" />
       <VarDeclaration Name="MyParameter" Type="LREAL" Comment="YOUR OWN, one per parameter. Parameter MyParameter s, 0.0 to 5.0: How long it runs" />
       <VarDeclaration Name="EqHolder" Type="WSTRING" Comment="Who holds the equipment now (empty: free), passed on to the run" />
     </InputVars>

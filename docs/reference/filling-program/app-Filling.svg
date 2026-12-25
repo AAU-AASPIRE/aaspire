@@ -1,0 +1,474 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2532" height="1100" viewBox="330 880 12662 5500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="330" y="880" width="12662" height="5500" fill="#ffffff"/>
+<rect x="1000" y="1000" width="3540" height="3190" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="1100" y="1140" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Core</text>
+<text x="1100" y="1305" font-size="52" text-anchor="start" fill="#6b7280">The skill's state machine: Stop, Abort, Reset, State and ErrorID over OPC UA; gives up</text>
+<text x="1100" y="1415" font-size="52" text-anchor="start" fill="#6b7280">everything the skill holds when a run ends</text>
+<rect x="4840" y="1000" width="7450" height="3280" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="4940" y="1140" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Start</text>
+<text x="4940" y="1305" font-size="52" text-anchor="start" fill="#6b7280">The Start method: one block per parameter (range check, value for this run), the values published</text>
+<rect x="1000" y="4580" width="6420" height="1680" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="1100" y="4720" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Sequences</text>
+<text x="1100" y="4885" font-size="52" text-anchor="start" fill="#6b7280">What the skill does: Execute, and Stop when it is interrupted; private skill primitives in order</text>
+<rect x="7720" y="4580" width="3280" height="1480" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="7820" y="4720" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Results</text>
+<text x="7820" y="4885" font-size="52" text-anchor="start" fill="#6b7280">The results published when Execute is done</text>
+<text x="3030" y="1662" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Control</text>
+<rect x="2350" y="2710" width="1360" height="1280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2350" y="1690" width="1360" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2395" y="2640" width="1270" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="3030" y="2710" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Core</text>
+<polygon points="2360,1745 2392,1765 2360,1785" fill="#b5452b"/>
+<text x="2405" y="1785" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2360,1845 2392,1865 2360,1885" fill="#b5452b"/>
+<text x="2405" y="1885" font-size="58" text-anchor="start" fill="#1f2430">START_REQ</text>
+<polygon points="2360,1945 2392,1965 2360,1985" fill="#b5452b"/>
+<text x="2405" y="1985" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2360,2045 2392,2065 2360,2085" fill="#b5452b"/>
+<text x="2405" y="2085" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="2360,2145 2392,2165 2360,2185" fill="#b5452b"/>
+<text x="2405" y="2185" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="2360,2245 2392,2265 2360,2285" fill="#b5452b"/>
+<text x="2405" y="2285" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="2360,2345 2392,2365 2360,2385" fill="#b5452b"/>
+<text x="2405" y="2385" font-size="58" text-anchor="start" fill="#1f2430">EXECUTE_DONE</text>
+<polygon points="2360,2445 2392,2465 2360,2485" fill="#b5452b"/>
+<text x="2405" y="2485" font-size="58" text-anchor="start" fill="#1f2430">EXECUTE_FAILED</text>
+<polygon points="2360,2545 2392,2565 2360,2585" fill="#b5452b"/>
+<text x="2405" y="2585" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_DONE</text>
+<polygon points="3668,1745 3700,1765 3668,1785" fill="#b5452b"/>
+<text x="3655" y="1785" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="3668,1845 3700,1865 3668,1885" fill="#b5452b"/>
+<text x="3655" y="1885" font-size="58" text-anchor="end" fill="#1f2430">START_RSP</text>
+<polygon points="3668,1945 3700,1965 3668,1985" fill="#b5452b"/>
+<text x="3655" y="1985" font-size="58" text-anchor="end" fill="#1f2430">RUN</text>
+<polygon points="3668,2045 3700,2065 3668,2085" fill="#b5452b"/>
+<text x="3655" y="2085" font-size="58" text-anchor="end" fill="#1f2430">HALT_SEQ</text>
+<polygon points="3668,2145 3700,2165 3668,2185" fill="#b5452b"/>
+<text x="3655" y="2185" font-size="58" text-anchor="end" fill="#1f2430">ABORT_SEQ</text>
+<polygon points="3668,2245 3700,2265 3668,2285" fill="#b5452b"/>
+<text x="3655" y="2285" font-size="58" text-anchor="end" fill="#1f2430">RESET_SEQ</text>
+<polygon points="3668,2345 3700,2365 3668,2385" fill="#b5452b"/>
+<text x="3655" y="2385" font-size="58" text-anchor="end" fill="#1f2430">RUN_STOPPING</text>
+<polygon points="3668,2445 3700,2465 3668,2485" fill="#b5452b"/>
+<text x="3655" y="2485" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="3668,2545 3700,2565 3668,2585" fill="#b5452b"/>
+<text x="3655" y="2585" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="2362" y="2774" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2405" y="2810" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="2362" y="2874" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2405" y="2910" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="2362" y="2974" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2405" y="3010" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="2362" y="3074" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2405" y="3110" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="2362" y="3174" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2405" y="3210" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="2362" y="3274" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2405" y="3310" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="2362" y="3374" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2405" y="3410" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAll</text>
+<rect x="2362" y="3474" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2405" y="3510" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2362" y="3574" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2405" y="3610" font-size="58" text-anchor="start" fill="#1f2430">Session</text>
+<rect x="2362" y="3674" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2405" y="3710" font-size="58" text-anchor="start" fill="#1f2430">ParamsInRange</text>
+<rect x="2362" y="3774" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2405" y="3810" font-size="58" text-anchor="start" fill="#1f2430">EquipmentFree</text>
+<rect x="2362" y="3874" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2405" y="3910" font-size="58" text-anchor="start" fill="#1f2430">ExecuteError</text>
+<rect x="3666" y="2774" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="3655" y="2810" font-size="58" text-anchor="end" fill="#1f2430">StartMethodId</text>
+<rect x="3666" y="2874" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="3655" y="2910" font-size="58" text-anchor="end" fill="#1f2430">Accepted</text>
+<rect x="3666" y="2974" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3655" y="3010" font-size="58" text-anchor="end" fill="#1f2430">StartError</text>
+<rect x="3666" y="3074" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="3655" y="3110" font-size="58" text-anchor="end" fill="#1f2430">CalledByClient</text>
+<rect x="3666" y="3174" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3655" y="3210" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="3666" y="3274" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3655" y="3310" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="3735" y="1827" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3913" y="1882" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.RSP</text>
+<rect x="3735" y="1927" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3926" y="1982" font-size="48" text-anchor="middle" fill="#6b7280">Volume.LATCH</text>
+<rect x="1674" y="1827" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1999" y="1882" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.CHECKED</text>
+<rect x="3735" y="2027" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3926" y="2082" font-size="48" text-anchor="middle" fill="#6b7280">Execute.HALT</text>
+<rect x="3735" y="2127" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3792" y="2182" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="3735" y="2227" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3792" y="2282" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="1942" y="2327" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2134" y="2382" font-size="48" text-anchor="middle" fill="#6b7280">Execute.DONE</text>
+<rect x="1889" y="2427" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2107" y="2482" font-size="48" text-anchor="middle" fill="#6b7280">Execute.FAILED</text>
+<rect x="3735" y="2327" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3899" y="2382" font-size="48" text-anchor="middle" fill="#6b7280">Stop.START</text>
+<rect x="2211" y="2527" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2268" y="2582" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="2157" y="1727" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2241" y="1782" font-size="48" text-anchor="middle" fill="#6b7280">INIT</text>
+<rect x="3735" y="1727" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3926" y="1782" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INIT</text>
+<rect x="3735" y="2752" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3899" y="2807" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.ID</text>
+<rect x="1942" y="3552" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2134" y="3607" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.RD_1</text>
+<rect x="3735" y="2852" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3926" y="2907" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.SD_1</text>
+<rect x="3735" y="2952" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3926" y="3007" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.SD_2</text>
+<rect x="3735" y="3052" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3792" y="3107" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="1593" y="3652" width="732" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1959" y="3707" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.AllInRange</text>
+<rect x="1862" y="3852" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2093" y="3907" font-size="48" text-anchor="middle" fill="#6b7280">Execute.ErrorID</text>
+<text x="2320" y="2807" font-size="48" text-anchor="end" fill="#0f6b6b">"Filling"</text>
+<text x="2320" y="2907" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Filling"</text>
+<text x="2320" y="3007" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/Filling"</text>
+<text x="2320" y="3107" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2320" y="3207" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2320" y="3307" font-size="48" text-anchor="end" fill="#0f6b6b">"Filling"</text>
+<text x="2320" y="3407" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="6405" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">UaStart</text>
+<rect x="6030" y="1900" width="750" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6030" y="1580" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6075" y="1830" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="6405" y="1900" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_3_3</text>
+<polygon points="6040,1635 6072,1655 6040,1675" fill="#b5452b"/>
+<text x="6085" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="6040,1735 6072,1755 6040,1775" fill="#b5452b"/>
+<text x="6085" y="1775" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="6738,1635 6770,1655 6738,1675" fill="#b5452b"/>
+<text x="6725" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="6738,1735 6770,1755 6738,1775" fill="#b5452b"/>
+<text x="6725" y="1775" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="6042" y="1964" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="6085" y="2000" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="6042" y="2064" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6085" y="2100" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="6042" y="2164" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6085" y="2200" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="6042" y="2264" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6085" y="2300" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="6042" y="2364" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6085" y="2400" font-size="58" text-anchor="start" fill="#1f2430">SD_3</text>
+<rect x="6736" y="1964" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="6725" y="2000" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="6736" y="2064" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6725" y="2100" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="6736" y="2164" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6725" y="2200" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="6736" y="2264" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6725" y="2300" font-size="58" text-anchor="end" fill="#1f2430">RD_2</text>
+<rect x="6736" y="2364" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="6725" y="2400" font-size="58" text-anchor="end" fill="#1f2430">RD_3</text>
+<rect x="5488" y="1717" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5747" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Control.START_RSP</text>
+<rect x="6805" y="1717" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6996" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Volume.CHECK</text>
+<rect x="5596" y="1617" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5800" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Control.INITO</text>
+<rect x="6805" y="1617" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6983" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Volume.INIT</text>
+<rect x="5381" y="2042" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5693" y="2097" font-size="48" text-anchor="middle" fill="#6b7280">Control.StartMethodId</text>
+<rect x="6805" y="2142" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7037" y="2197" font-size="48" text-anchor="middle" fill="#6b7280">Control.Session</text>
+<rect x="5515" y="2142" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5760" y="2197" font-size="48" text-anchor="middle" fill="#6b7280">Control.Accepted</text>
+<rect x="5461" y="2242" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5733" y="2297" font-size="48" text-anchor="middle" fill="#6b7280">Control.StartError</text>
+<rect x="5461" y="2342" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5733" y="2397" font-size="48" text-anchor="middle" fill="#6b7280">Execute.FillWeight</text>
+<rect x="6805" y="2242" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7050" y="2297" font-size="48" text-anchor="middle" fill="#6b7280">Volume.Requested</text>
+<rect x="6805" y="2342" width="705" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7158" y="2397" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.Requested</text>
+<text x="6000" y="1997" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="10128" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Volume</text>
+<rect x="9515" y="2000" width="1225" height="680" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9515" y="1580" width="1225" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9560" y="1930" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10128" y="2000" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Param_LREAL</text>
+<polygon points="9525,1635 9557,1655 9525,1675" fill="#b5452b"/>
+<text x="9570" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="9525,1735 9557,1755 9525,1775" fill="#b5452b"/>
+<text x="9570" y="1775" font-size="58" text-anchor="start" fill="#1f2430">CHECK</text>
+<polygon points="9525,1835 9557,1855 9525,1875" fill="#b5452b"/>
+<text x="9570" y="1875" font-size="58" text-anchor="start" fill="#1f2430">LATCH</text>
+<polygon points="10698,1635 10730,1655 10698,1675" fill="#b5452b"/>
+<text x="10685" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="10698,1735 10730,1755 10698,1775" fill="#b5452b"/>
+<text x="10685" y="1775" font-size="58" text-anchor="end" fill="#1f2430">CHECKED</text>
+<polygon points="10698,1835 10730,1855 10698,1875" fill="#b5452b"/>
+<text x="10685" y="1875" font-size="58" text-anchor="end" fill="#1f2430">LATCHED</text>
+<rect x="9527" y="2064" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9570" y="2100" font-size="58" text-anchor="start" fill="#1f2430">Default</text>
+<rect x="9527" y="2164" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9570" y="2200" font-size="58" text-anchor="start" fill="#1f2430">Lower</text>
+<rect x="9527" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9570" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Upper</text>
+<rect x="9527" y="2364" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9570" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Requested</text>
+<rect x="9527" y="2464" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9570" y="2500" font-size="58" text-anchor="start" fill="#1f2430">PreviousInRange</text>
+<rect x="9527" y="2564" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9570" y="2600" font-size="58" text-anchor="start" fill="#1f2430">CalledByClient</text>
+<rect x="10696" y="2064" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10685" y="2100" font-size="58" text-anchor="end" fill="#1f2430">Value</text>
+<rect x="10696" y="2164" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10685" y="2200" font-size="58" text-anchor="end" fill="#1f2430">AllInRange</text>
+<rect x="9134" y="1717" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9312" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.IND</text>
+<rect x="9134" y="1817" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9312" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Control.RUN</text>
+<rect x="10765" y="1717" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11064" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.CHECK</text>
+<rect x="10765" y="1817" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11064" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.LATCH</text>
+<rect x="9081" y="1617" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9285" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INITO</text>
+<rect x="10765" y="1617" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11050" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.INIT</text>
+<rect x="9107" y="2342" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9299" y="2397" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.RD_2</text>
+<rect x="8839" y="2542" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9164" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Control.CalledByClient</text>
+<rect x="10765" y="2042" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10822" y="2097" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="10765" y="2142" width="866" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11198" y="2197" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.PreviousInRange</text>
+<text x="9485" y="2097" font-size="48" text-anchor="end" fill="#0f6b6b">1.0</text>
+<text x="9485" y="2197" font-size="48" text-anchor="end" fill="#0f6b6b">0.5</text>
+<text x="9485" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">10.0</text>
+<text x="6682" y="2952" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">InsertPosition</text>
+<rect x="6070" y="3400" width="1225" height="680" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6070" y="2980" width="1225" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6115" y="3330" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="6682" y="3400" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Param_LREAL</text>
+<polygon points="6080,3035 6112,3055 6080,3075" fill="#b5452b"/>
+<text x="6125" y="3075" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="6080,3135 6112,3155 6080,3175" fill="#b5452b"/>
+<text x="6125" y="3175" font-size="58" text-anchor="start" fill="#1f2430">CHECK</text>
+<polygon points="6080,3235 6112,3255 6080,3275" fill="#b5452b"/>
+<text x="6125" y="3275" font-size="58" text-anchor="start" fill="#1f2430">LATCH</text>
+<polygon points="7253,3035 7285,3055 7253,3075" fill="#b5452b"/>
+<text x="7240" y="3075" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="7253,3135 7285,3155 7253,3175" fill="#b5452b"/>
+<text x="7240" y="3175" font-size="58" text-anchor="end" fill="#1f2430">CHECKED</text>
+<polygon points="7253,3235 7285,3255 7253,3275" fill="#b5452b"/>
+<text x="7240" y="3275" font-size="58" text-anchor="end" fill="#1f2430">LATCHED</text>
+<rect x="6082" y="3464" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6125" y="3500" font-size="58" text-anchor="start" fill="#1f2430">Default</text>
+<rect x="6082" y="3564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6125" y="3600" font-size="58" text-anchor="start" fill="#1f2430">Lower</text>
+<rect x="6082" y="3664" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6125" y="3700" font-size="58" text-anchor="start" fill="#1f2430">Upper</text>
+<rect x="6082" y="3764" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6125" y="3800" font-size="58" text-anchor="start" fill="#1f2430">Requested</text>
+<rect x="6082" y="3864" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="6125" y="3900" font-size="58" text-anchor="start" fill="#1f2430">PreviousInRange</text>
+<rect x="6082" y="3964" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="6125" y="4000" font-size="58" text-anchor="start" fill="#1f2430">CalledByClient</text>
+<rect x="7251" y="3464" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="7240" y="3500" font-size="58" text-anchor="end" fill="#1f2430">Value</text>
+<rect x="7251" y="3564" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="7240" y="3600" font-size="58" text-anchor="end" fill="#1f2430">AllInRange</text>
+<rect x="5609" y="3117" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5827" y="3172" font-size="48" text-anchor="middle" fill="#6b7280">Volume.CHECKED</text>
+<rect x="5609" y="3217" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5827" y="3272" font-size="48" text-anchor="middle" fill="#6b7280">Volume.LATCHED</text>
+<rect x="7320" y="3117" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7578" y="3172" font-size="48" text-anchor="middle" fill="#6b7280">Control.START_REQ</text>
+<rect x="7320" y="3217" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7377" y="3272" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="5662" y="3017" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5854" y="3072" font-size="48" text-anchor="middle" fill="#6b7280">Volume.INITO</text>
+<rect x="7320" y="3017" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7538" y="3072" font-size="48" text-anchor="middle" fill="#6b7280">PubParams.INIT</text>
+<rect x="5662" y="3742" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5854" y="3797" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.RD_3</text>
+<rect x="5394" y="3942" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5719" y="3997" font-size="48" text-anchor="middle" fill="#6b7280">Control.CalledByClient</text>
+<rect x="7320" y="3442" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7377" y="3497" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="5528" y="3842" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5787" y="3897" font-size="48" text-anchor="middle" fill="#6b7280">Volume.AllInRange</text>
+<rect x="7320" y="3542" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7632" y="3597" font-size="48" text-anchor="middle" fill="#6b7280">Control.ParamsInRange</text>
+<text x="6040" y="3497" font-size="48" text-anchor="end" fill="#0f6b6b">40.0</text>
+<text x="6040" y="3597" font-size="48" text-anchor="end" fill="#0f6b6b">0.0</text>
+<text x="6040" y="3697" font-size="48" text-anchor="end" fill="#0f6b6b">60.0</text>
+<text x="10330" y="2952" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubParams</text>
+<rect x="9985" y="3300" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9985" y="2980" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10030" y="3230" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10330" y="3300" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_2</text>
+<polygon points="9995,3035 10027,3055 9995,3075" fill="#b5452b"/>
+<text x="10040" y="3075" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="9995,3135 10027,3155 9995,3175" fill="#b5452b"/>
+<text x="10040" y="3175" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="10633,3035 10665,3055 10633,3075" fill="#b5452b"/>
+<text x="10620" y="3075" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="10633,3135 10665,3155 10633,3175" fill="#b5452b"/>
+<text x="10620" y="3175" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="9997" y="3364" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10040" y="3400" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="9997" y="3464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10040" y="3500" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="9997" y="3564" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="10040" y="3600" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="9997" y="3664" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="10040" y="3700" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="10631" y="3364" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10620" y="3400" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="10631" y="3464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10620" y="3500" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="9846" y="3117" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9903" y="3172" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="10700" y="3017" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10757" y="3072" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="9362" y="3017" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9661" y="3072" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.INITO</text>
+<rect x="9577" y="3542" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9769" y="3597" font-size="48" text-anchor="middle" fill="#6b7280">Volume.Value</text>
+<rect x="9362" y="3642" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9661" y="3697" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.Value</text>
+<text x="9955" y="3397" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="9955" y="3497" font-size="48" text-anchor="end" fill="#0f6b6b">"opc_ua[WRITE;/Objects/Filling/Skills/Filling/Parame…</text>
+<text x="9795" y="5132" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubResults</text>
+<rect x="9420" y="5480" width="750" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9420" y="5160" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9465" y="5410" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="9795" y="5480" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
+<polygon points="9430,5215 9462,5235 9430,5255" fill="#b5452b"/>
+<text x="9475" y="5255" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="9430,5315 9462,5335 9430,5355" fill="#b5452b"/>
+<text x="9475" y="5355" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="10128,5215 10160,5235 10128,5255" fill="#b5452b"/>
+<text x="10115" y="5255" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="10128,5315 10160,5335 10128,5355" fill="#b5452b"/>
+<text x="10115" y="5355" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="9432" y="5544" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9475" y="5580" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="9432" y="5644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9475" y="5680" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="9432" y="5744" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="9475" y="5780" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="10126" y="5544" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10115" y="5580" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="10126" y="5644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10115" y="5680" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="9012" y="5297" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9204" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">Execute.DONE</text>
+<rect x="8932" y="5197" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9163" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">PubParams.INITO</text>
+<rect x="10195" y="5197" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10386" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Execute.INIT</text>
+<rect x="8851" y="5722" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9123" y="5777" font-size="48" text-anchor="middle" fill="#6b7280">Execute.FillWeight</text>
+<text x="9390" y="5577" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="9390" y="5677" font-size="48" text-anchor="end" fill="#0f6b6b">"opc_ua[WRITE;/Objects/Filling/Skills/Filling/Result…</text>
+<text x="2820" y="5132" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Execute</text>
+<rect x="2230" y="5780" width="1180" height="280" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
+<rect x="2230" y="5160" width="1180" height="580" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
+<rect x="2275" y="5710" width="1090" height="100" rx="0" fill="#f3e6bd" stroke="#9a7618" stroke-width="5"/>
+<text x="2820" y="5780" font-size="58" text-anchor="middle" fill="#1f2430">subapplication</text>
+<polygon points="2240,5215 2272,5235 2240,5255" fill="#b5452b"/>
+<text x="2285" y="5255" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2240,5315 2272,5335 2240,5355" fill="#b5452b"/>
+<text x="2285" y="5355" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2240,5415 2272,5435 2240,5455" fill="#b5452b"/>
+<text x="2285" y="5455" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="2240,5515 2272,5535 2240,5555" fill="#b5452b"/>
+<text x="2285" y="5555" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="2240,5615 2272,5635 2240,5655" fill="#b5452b"/>
+<text x="2285" y="5655" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="3368,5215 3400,5235 3368,5255" fill="#b5452b"/>
+<text x="3355" y="5255" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="3368,5315 3400,5335 3368,5355" fill="#b5452b"/>
+<text x="3355" y="5355" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="3368,5415 3400,5435 3368,5455" fill="#b5452b"/>
+<text x="3355" y="5455" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<rect x="2242" y="5844" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2285" y="5880" font-size="58" text-anchor="start" fill="#1f2430">Volume</text>
+<rect x="2242" y="5944" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2285" y="5980" font-size="58" text-anchor="start" fill="#1f2430">InsertPosition</text>
+<rect x="3366" y="5844" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3355" y="5880" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="3366" y="5944" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3355" y="5980" font-size="58" text-anchor="end" fill="#1f2430">FillWeight</text>
+<rect x="3435" y="5297" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3492" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="1554" y="5297" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1879" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.LATCHED</text>
+<rect x="1715" y="5397" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1960" y="5452" font-size="48" text-anchor="middle" fill="#6b7280">Control.HALT_SEQ</text>
+<rect x="1688" y="5497" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1947" y="5552" font-size="48" text-anchor="middle" fill="#6b7280">Control.ABORT_SEQ</text>
+<rect x="1688" y="5597" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1947" y="5652" font-size="48" text-anchor="middle" fill="#6b7280">Control.RESET_SEQ</text>
+<rect x="3435" y="5397" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3761" y="5452" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_FAILED</text>
+<rect x="1715" y="5197" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1960" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">PubResults.INITO</text>
+<rect x="3435" y="5197" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3586" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Stop.INIT</text>
+<rect x="3435" y="5922" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3492" y="5977" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="1822" y="5822" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2014" y="5877" font-size="48" text-anchor="middle" fill="#6b7280">Volume.Value</text>
+<rect x="1607" y="5922" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1906" y="5977" font-size="48" text-anchor="middle" fill="#6b7280">InsertPosition.Value</text>
+<rect x="3435" y="5822" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3734" y="5877" font-size="48" text-anchor="middle" fill="#6b7280">Control.ExecuteError</text>
+<text x="5910" y="5132" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Stop</text>
+<rect x="5590" y="5780" width="640" height="180" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
+<rect x="5590" y="5160" width="640" height="580" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
+<rect x="5635" y="5710" width="550" height="100" rx="0" fill="#f3e6bd" stroke="#9a7618" stroke-width="5"/>
+<text x="5910" y="5780" font-size="58" text-anchor="middle" fill="#1f2430">subapplication</text>
+<polygon points="5600,5215 5632,5235 5600,5255" fill="#b5452b"/>
+<text x="5645" y="5255" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="5600,5315 5632,5335 5600,5355" fill="#b5452b"/>
+<text x="5645" y="5355" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="5600,5415 5632,5435 5600,5455" fill="#b5452b"/>
+<text x="5645" y="5455" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="5600,5515 5632,5535 5600,5555" fill="#b5452b"/>
+<text x="5645" y="5555" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="5600,5615 5632,5635 5600,5655" fill="#b5452b"/>
+<text x="5645" y="5655" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="6188,5215 6220,5235 6188,5255" fill="#b5452b"/>
+<text x="6175" y="5255" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="6188,5315 6220,5335 6188,5355" fill="#b5452b"/>
+<text x="6175" y="5355" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="6188,5415 6220,5435 6188,5455" fill="#b5452b"/>
+<text x="6175" y="5455" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<rect x="6186" y="5844" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6175" y="5880" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="4967" y="5297" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5266" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">Control.RUN_STOPPING</text>
+<rect x="5048" y="5497" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5307" y="5552" font-size="48" text-anchor="middle" fill="#6b7280">Control.ABORT_SEQ</text>
+<rect x="5048" y="5597" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5307" y="5652" font-size="48" text-anchor="middle" fill="#6b7280">Control.RESET_SEQ</text>
+<rect x="6255" y="5297" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6567" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">Control.STOPPING_DONE</text>
+<rect x="6255" y="5397" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6567" y="5452" font-size="48" text-anchor="middle" fill="#6b7280">Control.STOPPING_DONE</text>
+<rect x="5156" y="5197" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5360" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Execute.INITO</text>
+<rect x="6255" y="5197" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6352" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">INITO</text>
+<rect x="450" y="1000" width="250" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="470,1020 500,1040 470,1060" fill="#b5452b"/>
+<text x="515" y="1060" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<rect x="12590" y="1000" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="12822,1020 12852,1040 12822,1060" fill="#b5452b"/>
+<text x="12807" y="1060" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+</svg>

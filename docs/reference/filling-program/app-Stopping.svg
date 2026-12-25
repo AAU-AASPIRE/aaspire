@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="691" height="365" viewBox="857 894 3454 1826" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="857" y="894" width="3454" height="1826" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="691" height="385" viewBox="857 894 3454 1926" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="857" y="894" width="3454" height="1926" fill="#ffffff"/>
 <text x="2792" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Home</text>
-<rect x="2315" y="1720" width="955" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2315" y="1720" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2315" y="1100" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2360" y="1650" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="2792" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_Home</text>
@@ -36,7 +36,9 @@
 <rect x="2327" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="2370" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
 <rect x="2327" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="2370" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<text x="2370" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2327" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2370" y="2620" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
 <rect x="3226" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="3215" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="3226" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
