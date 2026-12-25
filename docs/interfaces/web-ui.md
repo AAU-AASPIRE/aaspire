@@ -84,7 +84,7 @@ passed on the line, and a call takes as long as measured in the lab. A batch tha
 
 What the scheduler does not run yet: a vial without one of the four steps (the lab's process has them all), and modules with
 faults (it leaves the vial on its shuttle for an operator, and no operator is simulated). The page then says so. Under every
-control the shuttles stay levitated at the stations. Under the scheduler a rejected vial leaves at the unloading module, as in the
+control the shuttles stay levitated at the stations. Under the scheduler a rejected vial leaves at the rejecting module, as in the
 lab; under the agents at the scrap place. As the solver's computing time counts on the line, a busy computer makes the
 scheduler's batches somewhat longer.
 
