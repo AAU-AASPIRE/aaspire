@@ -92,13 +92,13 @@ stood, with its turn; the shuttle's place is now under the point, and how it is 
 planner's and the planar table's. AASs from before still name a TransferPoint, which the agents read
 when there is no other point. A spec's `points` become such coordinates, and an item's `location` its
 mount. With the placeholder layout (`example_line.LAYOUT`) the points are over the simulated table's
-stations, Filling (240, 660) and Stoppering (600, 660), and the needle at 40 mm is at the fill point
+docks, Filling (240, 660) and Stoppering (600, 660), and the needle at 40 mm is at the fill point
 (`test_modreg_frames.py`).
 
-**The stations from the AAS (H5).** The line has points of its own where its loading and unloading
+**The docks from the AAS (H5).** The line has points of its own where its loading and unloading
 robots place and pick (Infeed, a PlacePoint; Outfeed, a PickPoint), and the capping module its
-crimp point. `example_line.stations` gives all five in the table's frame; they are the scenario's
-stations, and the scenario runs to them when it is handed them (`run_line(places=...)`).
+crimp point. `example_line.docks` gives all five in the table's frame; they are the scenario's
+docks, and the scenario runs to them when it is handed them (`run_line(places=...)`).
 
 ## 3. The planar table as a module
 

@@ -332,7 +332,7 @@ python -m modreg package filling --target pi --out packages                     
 
 `modsync reconfigure http://localhost:8081 ...` writes the changed submodels back to the server once
 it has changed the module. **The lab's AAS server is never published to without the user's go**:
-the same ids would overwrite the shells the lab's stations use.
+the same ids would overwrite the shells the lab's modules use.
 
 ## 6b. The agents (aaspire-mas)
 

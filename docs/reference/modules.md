@@ -8,7 +8,7 @@ common components and brought onto hardware. The specs are `cell/modules/filling
 `pi` target's `host` in its spec), both wired: the filling module's axis, and since 11 Dec the
 stoppering module's axis and servo arm.
 
-Both began as ports of ESP32 stations (`arduino_cpp_examples/Physical-Stations`:
+Both began as ports of ESP32 modules (`arduino_cpp_examples/Physical-Stations`:
 `FillingModule.cpp`, `StopperingModule.cpp`; a local reference copy, not in the repository). Since 8
 Oct 2026 they are built from the components every module of the line is built from: a **linear
 axis** (a stepper motor with a limit switch, moved to a position, with the same two skills in every
@@ -60,7 +60,7 @@ The ESP32 code has three layers. Only the bottom one is module-specific.
 </figure>
 
 Since 8 Oct 2026 the module is built from the components every module of the line is built from
-(a linear axis and one process component), no longer as the ESP32 station was: the needle is lifted
+(a linear axis and one process component), no longer as the ESP32 module was: the needle is lifted
 by a stepper motor with a limit switch, as on a 3D printer. It runs on a Raspberry Pi 5.
 The axis is wired as below to a TB6600 driver, straight to the Pi's pins (21 Oct; a 3.3 V to 5 V level converter in between, as on 20 Oct, is not needed); its
 limit switch is wired but not mounted yet. The travel is a placeholder until the axis is measured.
@@ -139,9 +139,9 @@ wait (`Dwell`) was removed on 8 Oct 2026: no skill used it.
 
 Built like the filling module since 8 Oct 2026: the head is brought down onto the vial by a linear
 axis. Since 22 Dec 2026 a servo arm loads the stopper from the magazine and the axis itself presses
-it in; there is no piston. Of the ESP32 station's drives (a piston on a DC motor, a servo arm, a
+it in; there is no piston. Of the ESP32 module's drives (a piston on a DC motor, a servo arm, a
 plunger) only the servo arm is left. Travel, positions and the servo's range are placeholders until
-the station is measured. Stoppering 2 (`cell/modules/stoppering-2.yaml`) is the same station on its
+the module is measured. Stoppering 2 (`cell/modules/stoppering-2.yaml`) is the same module on its
 own Pi, with the direction line of its axis not inverted.
 
 **Equipment IO**
