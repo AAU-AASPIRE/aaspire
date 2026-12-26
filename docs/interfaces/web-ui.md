@@ -141,7 +141,8 @@ not show. Sent as fast as they are read, and only while something moves:
 | The modules' axes | Nothing: FORTE counts the way from the speed it drives at, between the home switch and the next | 4 to 5 times a second, exact in between as the speed is constant | OPC UA, with the controller's own time on each value |
 
 A robot that does not tell its joints, such as a simulated one, is drawn going through its module's program (open, pick, close, place,
-open, home) in the time its steps take. Its window says that this is calculated, not measured.
+open, home) in the time its steps take. Where its module tells its gripper (`Gripper/Closed`), it takes and lets go when that does, and
+waits for it at the vial and where the vial goes. Its window says that the way between is calculated, not measured.
 
 What a shadow does not tell: what is in a vial, and anything a module has no sensor for. What the
 picture has not heard of (a module out of reach, a table whose controller is quiet) it says instead of showing it as it was.
