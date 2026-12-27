@@ -25,7 +25,7 @@ conversations, a clock that can run simulated time, tracing), in one process or 
 | **The order agent** | in the manager | Takes an order (product, quantity) as a message or over HTTP and starts a product agent per unit |
 | **A product agent** | in the manager | Walks its product's steps: calls for proposals, chooses, has the product carried to the module, reports to whoever ordered |
 | **A resource agent** | in the manager | Bids what its resource offers; creates a described skill first when its bid is accepted; runs the skill; commands its module's state and mode as the line does |
-| **The gateway** | the server (`python -m aaspire_mas.gateway`, port 8096) | The line's state and unit mode; passes the web UI's commands to the agents as people's orders |
+| **The gateway** | the server (`python -m aaspire_mas.gateway`, port 8096) | The line's state and unit mode; passes the web UI's commands to the agents as people's orders, or [to the behaviour tree](#under-the-behaviour-tree) where that is in charge |
 
 The agents run on the server, not on the modules' devices: a device runs the module's control program
 and nothing that decides. The module stays what it is delivered as, an IEC 61499 program and an AAS,
@@ -135,6 +135,30 @@ line is Stopped, Aborted or outside Production follows it instead of bringing it
 start and reset are refused, each resource agent releases its module for an operator to occupy and quotes
 Unavailable, and a module refuses a skill not meant for that mode (ErrorID 9 WrongMode). Back in Production,
 reset brings the machines to Execute.
+
+### Under the behaviour tree
+
+One orchestrator is in charge of the line at a time, the agents (`mas`) or the lab's behaviour tree (`bt`), switched in the web UI
+while the line is Idle or Stopped. The commands and the page stay the same; under `bt` the gateway carries them out at
+[bt-controller](index.md) and the order manager, and no agent has to run:
+
+| Command | Under the behaviour tree |
+| --- | --- |
+| start | A checked order is released. How its machines come up is planned first, then they are brought up; until its units run the line is Starting, and only an abort is taken |
+| hold, unhold | The units finish the step they run and wait; go on |
+| stop | No more units; the ones on the line finish. The order ends with those it has, and is not fulfilled if that is fewer than ordered. The machines stay as they are |
+| abort | At once: no further step is begun. **A step that a module has begun goes on to its end.** An order that is still being prepared is called off too |
+| reset | bt-controller back to Idle, for the next order |
+| mode | Refused: the unit mode is the agents' to change |
+
+The machines on the page are then those in the state store, what the scheduler itself reads, with a check whether each one answers at
+the address in its AAS. A simulated module is shown the same way as a real one: which of them runs is a matter of that address.
+
+```powershell
+python -m aaspire_mas.gateway --http 8096 --orchestrator bt --controller http://localhost:8090 --orders http://localhost:8098 --store http://localhost:7878 --aas http://localhost:8081
+```
+
+### Faults, service and stock
 
 **Faults while the line runs** are obstacles the agents work around rather than stops: a module out of
 Execute quotes Unavailable and the units plan without it (another module with the same skill takes over), a
