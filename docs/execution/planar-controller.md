@@ -40,6 +40,11 @@ The table (`PlanarTable`) and one module per xbot (`PlanarShuttle<N>`), in the n
 This is the interface to copy for your own wrapper: the same folders, the same methods with a session
 id, the same states and the same `[Accepted, ErrorID]` answers. Every method answers at once; an
 accepted move ends when the xbot has arrived.
+
+**A module in Execute takes the next call.** A skill can fail and the module stay in Execute, if it can start
+again at once. A module that takes no call until it is reset goes to Aborted by itself, with its `ErrorID`, as a
+shuttle does whose xbot failed. The planner, the scheduler and the recovery know a module only by its state:
+one that says Execute and refuses every start gets the next product too, and fails it.
 The table's Reset connects to the PMC, takes mastership and levitates the xbots; its Stop and Abort
 reach every shuttle, so one Reset and one Start of the table bring everything up.
 
