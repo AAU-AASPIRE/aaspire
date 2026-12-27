@@ -163,7 +163,7 @@ AAS are still to do.
 
 ## 5. Capabilities derived from skills
 
-A module's offered capabilities follow from its skills and the vocabulary, so they are derived and
+A module's offered capabilities follow from its skills, its type and the vocabulary, so they are derived and
 written into the Capability Description, not typed by hand:
 
 | Part of a capability | Example | From |
@@ -171,6 +171,7 @@ written into the Capability Description, not typed by hand:
 | Which capability | Filling | The skill types its steps run (the vocabulary says Dispensing contributes Filling); for a new skill made from an existing one, that one's |
 | Properties a parameter sets | FillVolume 0.5 to 10 mL | The parameter's meaning and limits (`css:isRealizedBySkillParameter`) |
 | Properties a step's constant sets | FlowRate 1.0 mL/s | The constant and its meaning |
+| What it needs and changes | The vial is not capped yet, there is a cap left; then it is capped | The module's type in aas-model, which its spec names (`aas: {derived_from: CappingModule}`; since 27 Dec 2026); for a module without such a type, the vocabulary |
 | Facts of the machine | ContainerType vial, GraspDiameter, AbsoluteFillError | Not from the skill: stated once per module (later its Technical Data); the vocabulary lists which a capability needs |
 
 **Built 26 Oct.** The rule is `ontologies/PPRL/derivation/10-capabilities.rq`, run on the projection
