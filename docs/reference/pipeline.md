@@ -25,7 +25,7 @@ serve, and what each tool reads, writes and sends): `module-tools.drawio`.
 flowchart LR
     subgraph Describe
         spec[Module spec<br/>cell/modules/*.yaml]
-        aas[Module AAS + component AASs<br/>ARSO 0.14: Skills, capabilities, interface, ...]
+        aas[Module AAS + component AASs<br/>ARSO: Skills, capabilities, interface, ...]
         product[Product AAS<br/>process parameters, required capabilities, recipe]
         editor[Skill editor<br/>BaSyx web UI plugin]
     end
@@ -228,7 +228,7 @@ modreg serve --ontology ontologies/ARSO --basyx http://<host>:8081   # registrat
 | Part | Built | Missing |
 | --- | --- | --- |
 | Spec to program to running module | Generation, IDE check, FORTE for PC and Pi, deployment, IDE monitoring | – |
-| Module AAS | ARSO 0.14 resource AASs, built and checked against the ontology, published locally; a module found on the network and registered (discovery) | Registration on the lab's server |
+| Module AAS | ARSO resource AASs, built and checked against the ontology, published locally; a module found on the network and registered (discovery) | Registration on the lab's server |
 | Operating from the AAS | `modlink`, the HMI; an Operation invoked at the AAS server, through the DMP | The HMI as an app of the web UI (C5) |
 | Changing from the AAS | Skill editor; verify, create a skill, change a value, record: online on PC and Pi; skills with parallel blocks and decisions (rule set 2) and skills planned by `modplan`: on the PC | The Pis' runtime with the flow blocks (B3); reordering or removing steps online; the editor's last fixes committed |
 | Changing from a product | Matching of required and offered capabilities, the planner binding a step to a module's skill (the process AAS written from it); capabilities derived from skills, "offered after a reconfiguration" (F3); the agents bidding for the steps and creating a described skill online (on the PC) | A skill planned by an agent for a bid (A3); the agents on the Pis; the bindings only in the process AAS (F6) |

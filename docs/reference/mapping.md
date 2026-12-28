@@ -57,7 +57,7 @@ program back and gets the flow it started from.
 
 ## 3. The mapping, element by element
 
-| AAS (Skills submodel, ARSO 0.14) | IEC 61499 program (module rules 2) | OPC UA (below `/Objects/<Module>`) |
+| AAS (Skills submodel, ARSO) | IEC 61499 program (module rules 2) | OPC UA (below `/Objects/<Module>`) |
 | --- | --- | --- |
 | A skill of the kind Composite, `Filling` | Subapplication `Filling`; `Filling.Control` (`SKILL_Core`), `UaStart` (`SERVER_2_<1+n>`), the publishers | `Skills/Filling/{Start,Stop,Abort,Reset}`, `State`, `ErrorID` |
 | `Deployment = Built` | `Filling.Control` exists | – |

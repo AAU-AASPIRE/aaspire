@@ -102,7 +102,7 @@ specific asset ids, so it is found from either)
 | Skills | ours (ARSO) | Each skill as its commands, directly in the submodel; the Start's variables are the parameters with limits; a composite's steps; the error codes | Yes |
 | Asset Interfaces Description | IDTA 02017 (+ aas-model's actions) | The OPC UA endpoint and every action and property | Yes |
 | Asset Interfaces Mapping Configuration | IDTA 02027 | Which interface element feeds which data, which action an Operation calls | Yes |
-| Variables | aas-model's (ARSO 0.14; Operational Data until 0.13) | No live values (28 Oct): `State`, `Measurements` and `Log` holding IDTA 02008 time series as SMCs, each field's meaning a supplemental id and each series' segment naming its rows in InfluxDB; the coordinates in `Measurements` | Yes: the series and coordinates (28 Oct), the call logs (29 Oct); the DMP writes the rows. The rest of [state-and-parameters.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/state-and-parameters.md) waits for decisions |
+| Variables | aas-model's (Operational Data until ARSO 0.13) | No live values (28 Oct): `State`, `Measurements` and `Log` holding IDTA 02008 time series as SMCs, each field's meaning a supplemental id and each series' segment naming its rows in InfluxDB; the coordinates in `Measurements` | Yes: the series and coordinates (28 Oct), the call logs (29 Oct); the DMP writes the rows. The rest of [state-and-parameters.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/state-and-parameters.md) waits for decisions |
 | (in Skills) `RuleSet`, `Deployment` | ours (ARSO 0.10) | The rule set the program is built by; per module level skill, `Built` or `Described`. What was built in detail (instances, block types, hashes, the change log) is the integrator's record outside the AAS ([control-configuration.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/control-configuration.md)) | Yes, since 27 Oct |
 | Parameters | ours | The resource's settings (microsteps, speed, timeouts) | Planned; since 31 Oct the planar table's frame (Columns, Rows, FlywaySize, [locations-and-layout.md](locations-and-layout.md)) |
 | Technical Data | IDTA 02003 | Fixed facts (screw lead, motor current) | Planned |
@@ -198,7 +198,7 @@ its elements in the form of IDTA's specifications written from the template (`do
 | Template | Ontology | Template and classes | Element description |
 | --- | --- | --- | --- |
 | Skills, Control Configuration, Parameters | ARSO | Yes, from the ontology | Yes |
-| Variables (with the coordinates) | ARSO 0.14 describes aas-model's | aas-model's own classes | Yes (`docs/lab-aas.md`) |
+| Variables (with the coordinates) | ARSO describes aas-model's | aas-model's own classes | Yes (`docs/lab-aas.md`) |
 | Production Sequence (the recipe) | APSO, once remade (F5) | Copied from the planner (2.0) | Yes |
 | Process Parameters extension | APSO, once remade (F5) | Yes | Yes |
 | Process Information, Bindings, Validation | AProSO, once remade (F5) | Yes, written by hand | Yes |

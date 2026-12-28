@@ -16,11 +16,11 @@ when it passes ARSO. Repository [ontologies](https://github.com/AAU-AASPIRE/onto
 
 | Folder | Ontology | Describes |
 | --- | --- | --- |
-| `ARSO/` | ARSO 0.14 | The resource AAS of a line, a module and a component: Nameplate, Hierarchical Structures, AID, AIMC, Skills, capabilities, Variables. **Authoritative**: the code follows it, not the other way round |
+| `ARSO/` | ARSO 0.18 | The resource AAS of a line, a module and a component: Nameplate, Hierarchical Structures, AID, AIMC, Skills, capabilities, Variables. **Authoritative**: the code follows it, not the other way round |
 | `APSO/` | APSO 0.2 | The product AAS (to be brought to aas-model's `Product`) |
-| `AProSO/` | AProSO 0.1 | The process AAS (to be brought to aas-model's `Process`) |
-| `PPRL/` | PPRL 0.2 | What lies between them: a step requires a capability a resource offers, matching, skill composition, bindings |
-| `Vocabulary/` | the vocabulary 0.12 | What the AASs' elements mean (their supplemental semantic ids): capabilities, process and auxiliary, and what each kind needs and does; what each is a kind of in DIN 8580 or VDI 2860 |
+| `AProSO/` | AProSO 0.7 | The process AAS (to be brought to aas-model's `Process`) |
+| `PPRL/` | PPRL 0.7 | What lies between them: a step requires a capability a resource offers, matching, skill composition, bindings |
+| `Vocabulary/` | the vocabulary 0.47 | What the AASs' elements mean (their supplemental semantic ids): capabilities, process and auxiliary, and what each kind needs and does; what each is a kind of in DIN 8580 or VDI 2860 |
 | `AAS/` | AAS v3.1 | The AAS metamodel as RDF (IDTA's, unchanged) |
 | `CSS/` | CSS 2.0.2 | Capabilities, skills and services (Plattform Industrie 4.0; Helmut Schmidt University) |
 | `VDI2860/`, `DIN8580/` | VDI 2860 2.0.0, DIN 8580 2.0.0 | The standards' taxonomies of handling functions and of manufacturing processes (Helmut Schmidt University, unchanged) |

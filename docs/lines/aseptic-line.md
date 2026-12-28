@@ -66,7 +66,7 @@ the way a module does, with an AAS and an interface.
 
 <figure markdown="span">
   [![The kinds of module side by side: filling, stoppering, capping, inspection and a robot, each with a shuttle in front](../figures/modules.svg)](../figures/modules.svg)
-  <figcaption>The line's modules. All stand in the same case, one flyway wide, and differ in their tool. Inspection is planned.</figcaption>
+  <figcaption>The line's modules. All stand in the same case, one flyway wide, and differ in their tool. Inspection is a camera, run in Python on its own Raspberry Pi.</figcaption>
 </figure>
 
 The aseptic line fills pharmaceutical containers. A planar motor table carries them on shuttles

@@ -25,7 +25,7 @@ state is in the lab's network notes):
 | Capping | cap crimper, linear axis | generated (3 Nov), runs on FORTE on its Pi and with the simulator; built as filling, the crimper simulated ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 | Inspection | side camera (USB) | run in Python (modpy) on its own Pi since 27 Dec, without FORTE: the module drives the camera itself, gives a simulated verdict and sends the image to the image store |
 | Unloading | KUKA robot (KUKA4), gripper | run in Python: as loading, `cell/modules/python/unloading.yaml` ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
-| Rejecting | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/rejecting.yaml`; takes a rejected vial off its shuttle into a bin; it offers `Rejecting`, which the agents look for when a vial did not pass ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
+| Rejecting | KUKA robot (KUKA5), gripper | run in Python (15 Dec): as loading, `cell/modules/python/rejecting.yaml`; takes a rejected vial off its shuttle into a grey box beside the table (N3); it offers `Rejecting`, which the agents look for when a vial did not pass ([demo-modules.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/demo-modules.md)) |
 
 <figure markdown="span">
   [![The kinds of module side by side: filling, stoppering, capping, inspection and a robot](../figures/modules.svg)](../figures/modules.svg)

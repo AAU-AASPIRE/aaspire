@@ -39,6 +39,10 @@ If you write an orchestrator of your own, this is all it needs to do per step:
 4. **wait for its end**: Succeeded, Failed or Aborted, with an error id and the results;
 5. **release** the module.
 
+A module may be kept over many steps: bt-controller occupies the modules once for a whole run and releases them at its
+end or when a person takes one over, and an agent keeps its module while it is ready. A shuttle is occupied for one
+unit at a time.
+
 Occupation is also the handover between orchestrators: whoever holds a module commands it, so a line
 can pass from one orchestrator to another between orders, once every module is released.
 

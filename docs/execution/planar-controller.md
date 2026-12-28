@@ -60,8 +60,8 @@ reads at every Reset.
 ## Its AAS and its clients
 
 `modreg profile planar` describes the table and each shuttle as modules, with the table's frame
-(Columns, Rows, FlywaySize) and the flyways' coordinates. Each shuttle gets a resource agent that
-receives a product, carries it to a module's transfer point and releases it ([line agents](agents.md)).
+(Columns, Rows, FlywaySize) and the flyways' coordinates. One transport agent
+carries the units on all the table's shuttles ([line agents](agents.md)).
 
 ## Use it
 

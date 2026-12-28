@@ -163,7 +163,8 @@ python -m aaspire_mas.gateway --http 8096 --orchestrator bt --controller http://
 **Faults while the line runs** are obstacles the agents work around rather than stops: a module out of
 Execute quotes Unavailable and the units plan without it (another module with the same skill takes over), a
 failed step is planned again elsewhere, a shuttle out of service stays where it is and the others route round
-it (its unit goes to quarantine). Which faults should abort the line is still to be decided.
+it (its unit goes to quarantine). A shuttle whose vial was given up goes to a waiting place and takes no other
+until a person has cleared it and says so (*Back in service*). Which faults should abort the line is still to be decided.
 
 **A shuttle taken off for maintenance** goes to the line's service point (a coordinate of the line's AAS that means
 `ServicePoint`; the layout keeps the free place nearest to it clear). On the order `to service` (`POST /line/shuttle` with
