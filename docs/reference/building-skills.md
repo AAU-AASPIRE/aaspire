@@ -35,7 +35,10 @@ of those types**, wire them, and set their values. That decides what a change co
 | Several physical modules that work as one (fill one vial while the next gets its stopper) | A **combined module** ([section 6](#6-one-software-module-out-of-several-physical-ones)) | A program of its own; the modules in it keep theirs | **Yes**, for the controller it runs on | The modules in it: yes |
 | Another pin for existing equipment (GPIO 22 instead of 27) | An **address** | One value of the equipment block | No | No: a new program (the pin is set up at start) |
 
-A changed comment or description never needs a rebuild: comments are not part of a type's hash.
+A changed comment or description never needs a rebuild: comments are not part of a type's hash. Nor does moving a
+block, unless the type has its blocks in **groups**: where a group stands and how large it is are part of the hash the
+IDE writes. Such a type (an equipment block, a skill primitive) still runs on the FORTE there is and is created by the
+boot file and `modsync` as before, but the 4diac IDE refuses to deploy it until FORTE is rebuilt.
 
 ## 2. A module level skill
 

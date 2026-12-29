@@ -2391,4 +2391,4 @@ and what to do, is in the kit's README (section 6 there).
 
 A copied type keeps the comments of the type it was copied from: change them to say what yours does
 (the feeder, not the piston), and give your blocks in the application a comment too. A comment does
-not change a type's hash, so a changed comment needs no new FORTE.
+not change a type's hash, so a changed comment needs no new FORTE. Moving a group inside a type does.
