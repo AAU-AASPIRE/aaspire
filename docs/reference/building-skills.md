@@ -71,6 +71,12 @@ composites:
   `BottomUpFilling` in `cell/eval/scenarios.py` is an example with a parallel block.
 - A constant has to lie within the limits of the primitive's parameter; the generator checks it.
 - `stop` is optional; without it a stopped skill only ends.
+- A step may also be **another module level skill**, handed values as a primitive is: with
+  `{Filling: {Volume: Dose}, as: First}` and `{Filling: {Volume: Dose}, as: Second}` a vial is filled twice, and
+  `Second.FillWeight` is a result. The generator writes that skill's own steps in its place (`First_Tare`,
+  `First_NeedleDown`, ...), so the program holds primitives only and needs no new FORTE. A parameter that is not handed
+  on takes its default; without a `stop` of its own the skill runs the stop steps of the skills it uses. A skill that is
+  only a building block for others gets `offered: false`.
 - `capability` is optional: the capability the skill is written for when it is narrower than what
   its steps contribute (`BottomUpFilling`, a Filling); the skill then offers that one.
 
