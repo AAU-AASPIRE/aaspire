@@ -298,7 +298,8 @@ until it is started again; an aborted one needs Reset.
 Execute), 5 NotPermitted (the caller does not hold the occupation), 6 Busy (the skill runs, or its
 equipment is held by another skill), 7 Interrupted (it was stopped), 8 OutOfRange (a parameter
 outside its limits, or a unit mode there is not), 9 WrongMode (the skill is not started by a client in
-the module's unit mode).
+the module's unit mode), 10 ConnectionLost (only in a [combined module](building-skills.md#6-one-software-module-out-of-several-physical-ones):
+the module that carries the skill out does not answer).
 
 ## 4. Following a call through the blocks
 

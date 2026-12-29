@@ -32,6 +32,7 @@ of those types**, wire them, and set their values. That decides what a change co
 | A new action of existing equipment (prime the pump, home slowly) | A **skill primitive**, like Home or Dispensing | New types `SK_<Skill>` and `SC_<Skill>` | **Yes** | No: a new FORTE and a new program |
 | Different behaviour of a primitive (another end condition, timeout, command) | A changed skill primitive | Its types | **Yes** | No |
 | New hardware (a valve, a second axis, a sensor) or other pins | A **piece of equipment** | New types `EQ_`, `EL_`, `EV_`, `EC_<Item>` | **Yes** | No |
+| Several physical modules that work as one (fill one vial while the next gets its stopper) | A **combined module** ([section 6](#6-one-software-module-out-of-several-physical-ones)) | A program of its own; the modules in it keep theirs | **Yes**, for the controller it runs on | The modules in it: yes |
 | Another pin for existing equipment (GPIO 22 instead of 27) | An **address** | One value of the equipment block | No | No: a new program (the pin is set up at start) |
 
 A changed comment or description never needs a rebuild: comments are not part of a type's hash.
@@ -426,3 +427,79 @@ Pi), and PowerShell.
 The export can also be done by hand in the 4diac IDE (*File > Export > 4diac FORTE*, choosing the
 types and a folder); the scripts do the same for every type, and the build takes the exported
 folders from `forte-runtime/.cache/modules`.
+
+## 6. One software module out of several physical ones
+
+What a module is, is decided in software. Two modules that stand side by side can be one module to
+everybody who uses them: one occupation, one state, one set of skills, and skills that use both at the
+same time. Nothing changes in the two: a **combined module** is a third program that commands them over
+OPC UA, as any client does.
+
+```mermaid
+flowchart LR
+    client[Orchestrator] -->|OPC UA| combined[FillStop<br/>one software module]
+    combined -->|OPC UA| filling[Filling<br/>its own program and controller]
+    combined -->|OPC UA| stoppering[Stoppering<br/>its own program and controller]
+```
+
+The line's example is `cell/modules/combined/fill-stop.yaml`:
+
+```yaml
+module: FillStop
+targets:
+  pc: {host: localhost}
+  pi: {host: 172.20.100.181, user: admin, io: gpio}     # any controller that reaches both
+
+members:                                                # the physical modules in it
+  Filler: {module: filling}                             # the module's own spec
+  StopperPress: {module: stoppering, location: {y: 240.0}}   # it stands 240 mm further along y
+
+skills:                                                 # which of their skills it offers
+  Filling: {member: Filler, skill: Filling}
+  Stoppering: {member: StopperPress, skill: Stoppering}
+
+composites:
+  FillAndStopper:                                       # and what they can do together
+    parameters: {Volume: {...}, InsertPosition: {...}}
+    execute:
+      - parallel:
+          - [{Filling: {Volume: Volume, InsertPosition: InsertPosition}}]
+          - [Stoppering]
+    results: {FillWeight: Filling.FillWeight}
+```
+
+`modgen` reads the parameters, limits and results of a member's skill, its address and its points from the
+member's own spec, so they are written once. A limit may be narrower here than at the member, not wider. The
+combined module may have equipment and procedures of its own too. It can have up to four members, and a member
+is always a physical module, not another combined one.
+
+What happens when it runs:
+
+- **Reset** takes the members, all at the same time: each is occupied in the combined module's name, cleared if it
+  was aborted, reset (it homes) and started. Is a member held by somebody else, the reset fails and that member is
+  left alone.
+- **A skill of a member** is a skill primitive like any other, so it can be a step, run beside another, and hand on
+  its results. Its block starts the skill at the member and follows its `State` until it has ended.
+- **Stop** stops the members and lets them go. **Abort** aborts them.
+- **A member that does not answer** for 8 s fails the run with error 10 ConnectionLost. The member itself keeps
+  its own safety: its program, limits and stop procedures are its own.
+- `Members/<name>` shows each member's `State`, whether it answers (`Connected`), and whether it is taken and
+  running (`Ready`).
+
+While the combined module holds the members, nobody else can use them on their own. Stopped, it lets them go and
+they are two modules again. So one line can be used both ways, without downloading a program.
+
+What the modules can do together is a module level skill, so it changes as one does: a new one is created in the
+running program (`python -m modsync push --host <its controller> --spec cell/modules/combined/fill-stop.yaml`), without a new FORTE and while
+the members work.
+
+What it does not do yet: the planners do not see it (it is no station of the line), and it is kept in step with
+its spec only, because its AAS does not say which member carries out a skill. On a Pi it needs a FORTE built with
+the `MOD_Member` types and patch 0012.
+
+To try it on a PC, with the three programs and the modules' simulators:
+
+```powershell
+cd aseptic-line
+python -m pytest cell/tests/test_combined_live.py --module-forte-exe ../forte-runtime/fbe/build/modules-win/output/bin/forte.exe
+```

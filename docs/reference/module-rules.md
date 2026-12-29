@@ -52,6 +52,13 @@ Fixed for every module; nothing here changes online.
    `Module`, equipment, offered skill primitives, procedures, then the module level skills. There
    are no line blocks: each IO point sets up its own line from its address (rule 3). A block added
    online is appended to the end of the chain.
+7. A module may command other modules (a [combined module](building-skills.md#6-one-software-module-out-of-several-physical-ones)).
+   Each is one block `<Member>` of type `modlib::MOD_Member`, after `Module` in the chain, with the other
+   module's `Endpoint` and `MemberRoot`. `Module.RUN_RESETTING` → `TAKE` and `Module.RUN_STOPPING` → `GIVE` of every
+   member; `TAKEN` and `GIVEN` go to `Module.RESETTING_DONE` and `Module.STOPPING_DONE` (of several members
+   through `AllTaken` and `AllGiven`, each a `modlib::SKILL_Join<n>`), before the module's own procedure when resetting
+   and after it when stopping. A skill of a member is a skill primitive by section 2, with `Endpoint`, `MemberRoot`,
+   `SkillPath` and `MemberSession` instead of `Holder` and `ReleaseAfter`: it has no equipment here.
 
 ## 2. A skill primitive
 
@@ -73,7 +80,8 @@ A skill primitive is a block type. It is the unit a module level skill is built 
    `SKILL_StartAnswer`; FORTE keeps the call open meanwhile, forte-runtime's patch 0011.)
    A client's `Start` is refused with 9 WrongMode when the module's unit mode is
    not in `Modes`, a sum of 1 Production, 2 Maintenance and 4 Manual. A step its parent starts is
-   not asked: the parent was.
+   not asked: the parent was. A skill that another module carries out (section 1, rule 7) can
+   also fail with 10 ConnectionLost.
 5. It takes its equipment under the name `Holder` and gives it up with its last command when it
    ends if `ReleaseAfter` is set. Instances with the same `Holder` share the equipment: that is how
    the steps of one module level skill keep it between them.
