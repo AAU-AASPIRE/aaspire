@@ -1,0 +1,544 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3397" height="960" viewBox="330 880 16987 4800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="330" y="880" width="16987" height="4800" fill="#ffffff"/>
+<rect x="1000" y="1000" width="15485" height="2080" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="1100" y="1140" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Process</text>
+<text x="1100" y="1305" font-size="52" text-anchor="start" fill="#6b7280">What happens to a unit, from left to right. This drawing is the process: a step more is a block more</text>
+<rect x="1000" y="3380" width="15485" height="2180" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="1100" y="3520" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Otherwise</text>
+<text x="1100" y="3685" font-size="52" text-anchor="start" fill="#6b7280">Off the way: rejected, or parked; and the shuttle that carries it all</text>
+<text x="2385" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Unit</text>
+<rect x="1975" y="2300" width="820" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1975" y="1580" width="820" height="680" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2020" y="2230" width="730" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2385" y="2300" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Unit</text>
+<polygon points="1985,1635 2017,1655 1985,1675" fill="#b5452b"/>
+<text x="2030" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="1985,1735 2017,1755 1985,1775" fill="#b5452b"/>
+<text x="2030" y="1775" font-size="58" text-anchor="start" fill="#1f2430">GOOD</text>
+<polygon points="1985,1835 2017,1855 1985,1875" fill="#b5452b"/>
+<text x="2030" y="1875" font-size="58" text-anchor="start" fill="#1f2430">REJECTED</text>
+<polygon points="1985,1935 2017,1955 1985,1975" fill="#b5452b"/>
+<text x="2030" y="1975" font-size="58" text-anchor="start" fill="#1f2430">LOST</text>
+<polygon points="1985,2035 2017,2055 1985,2075" fill="#b5452b"/>
+<text x="2030" y="2075" font-size="58" text-anchor="start" fill="#1f2430">HOME</text>
+<polygon points="1985,2135 2017,2155 1985,2175" fill="#b5452b"/>
+<text x="2030" y="2175" font-size="58" text-anchor="start" fill="#1f2430">SHUTTLE</text>
+<polygon points="2753,1635 2785,1655 2753,1675" fill="#b5452b"/>
+<text x="2740" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="2753,1735 2785,1755 2753,1775" fill="#b5452b"/>
+<text x="2740" y="1775" font-size="58" text-anchor="end" fill="#1f2430">MAKE</text>
+<polygon points="2753,1835 2785,1855 2753,1875" fill="#b5452b"/>
+<text x="2740" y="1875" font-size="58" text-anchor="end" fill="#1f2430">GO_HOME</text>
+<polygon points="2753,1935 2785,1955 2753,1975" fill="#b5452b"/>
+<text x="2740" y="1975" font-size="58" text-anchor="end" fill="#1f2430">KEEP_OUT</text>
+<rect x="1987" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2030" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="1987" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2030" y="2500" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="1987" y="2564" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2030" y="2600" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="1987" y="2664" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2030" y="2700" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="1987" y="2764" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2030" y="2800" font-size="58" text-anchor="start" fill="#1f2430">Phase</text>
+<rect x="2751" y="2364" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2740" y="2400" font-size="58" text-anchor="end" fill="#1f2430">Unit</text>
+<rect x="2820" y="1717" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2984" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Load.START</text>
+<rect x="1594" y="1717" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1772" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Unload.DONE</text>
+<rect x="1594" y="1817" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1772" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Reject.DONE</text>
+<rect x="2820" y="1817" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2984" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Park.START</text>
+<rect x="1648" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1799" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Park.DONE</text>
+<rect x="2820" y="1917" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3065" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Shuttle.KEEP_OUT</text>
+<rect x="1594" y="2117" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1772" y="2172" font-size="48" text-anchor="middle" fill="#6b7280">Shuttle.CHG</text>
+<rect x="1809" y="1917" width="141" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1880" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">×16</text>
+<rect x="1621" y="1617" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1786" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Park.INITO</text>
+<rect x="2820" y="1617" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2917" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">INITO</text>
+<rect x="2820" y="2342" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2877" y="2397" font-size="48" text-anchor="middle" fill="#6b7280">×8</text>
+<rect x="1541" y="2742" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1745" y="2797" font-size="48" text-anchor="middle" fill="#6b7280">Shuttle.Phase</text>
+<text x="1945" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="1945" y="2697" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="1945" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Line"</text>
+<text x="1945" y="2597" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="4800" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Load</text>
+<rect x="4455" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4455" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4500" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="4800" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="4465,1635 4497,1655 4465,1675" fill="#b5452b"/>
+<text x="4510" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="4465,1735 4497,1755 4465,1775" fill="#b5452b"/>
+<text x="4510" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="5103,1635 5135,1655 5103,1675" fill="#b5452b"/>
+<text x="5090" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="5103,1735 5135,1755 5103,1775" fill="#b5452b"/>
+<text x="5090" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="5103,1835 5135,1855 5103,1875" fill="#b5452b"/>
+<text x="5090" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="5103,1935 5135,1955 5103,1975" fill="#b5452b"/>
+<text x="5090" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="5103,2035 5135,2055 5103,2075" fill="#b5452b"/>
+<text x="5090" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="4467" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4510" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="4467" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4510" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="4467" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4510" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="4467" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="4510" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="5101" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="5090" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="4128" y="1717" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4279" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Unit.MAKE</text>
+<rect x="5170" y="1717" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5334" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Fill.START</text>
+<rect x="5170" y="1817" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5321" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="5170" y="1917" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5321" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="5170" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5321" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="4021" y="1617" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4225" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Shuttle.INITO</text>
+<rect x="5170" y="1617" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5321" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Fill.INIT</text>
+<rect x="4128" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4279" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="4425" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="4425" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="4425" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Load"</text>
+<text x="6790" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Fill</text>
+<rect x="6445" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6445" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6490" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="6790" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="6455,1635 6487,1655 6455,1675" fill="#b5452b"/>
+<text x="6500" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="6455,1735 6487,1755 6455,1775" fill="#b5452b"/>
+<text x="6500" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="7093,1635 7125,1655 7093,1675" fill="#b5452b"/>
+<text x="7080" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="7093,1735 7125,1755 7093,1775" fill="#b5452b"/>
+<text x="7080" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="7093,1835 7125,1855 7093,1875" fill="#b5452b"/>
+<text x="7080" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="7093,1935 7125,1955 7093,1975" fill="#b5452b"/>
+<text x="7080" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="7093,2035 7125,2055 7093,2075" fill="#b5452b"/>
+<text x="7080" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="6457" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6500" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="6457" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6500" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="6457" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6500" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="6457" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6500" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="7091" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="7080" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="6118" y="1717" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6269" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Load.DONE</text>
+<rect x="7160" y="1717" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7365" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Stopper.START</text>
+<rect x="7160" y="1817" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7351" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="7160" y="1917" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7351" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="7160" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7311" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="6091" y="1617" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6256" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Load.INITO</text>
+<rect x="7160" y="1617" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7351" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Stopper.INIT</text>
+<rect x="6118" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6269" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="6415" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="6415" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="6415" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Fill"</text>
+<text x="8900" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Stopper</text>
+<rect x="8555" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="8555" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="8600" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="8900" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="8565,1635 8597,1655 8565,1675" fill="#b5452b"/>
+<text x="8610" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="8565,1735 8597,1755 8565,1775" fill="#b5452b"/>
+<text x="8610" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="9203,1635 9235,1655 9203,1675" fill="#b5452b"/>
+<text x="9190" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="9203,1735 9235,1755 9203,1775" fill="#b5452b"/>
+<text x="9190" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="9203,1835 9235,1855 9203,1875" fill="#b5452b"/>
+<text x="9190" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="9203,1935 9235,1955 9203,1975" fill="#b5452b"/>
+<text x="9190" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="9203,2035 9235,2055 9203,2075" fill="#b5452b"/>
+<text x="9190" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="8567" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="8610" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="8567" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="8610" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="8567" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="8610" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="8567" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="8610" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="9201" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9190" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="8228" y="1717" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8379" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Fill.DONE</text>
+<rect x="9270" y="1717" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9421" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Cap.START</text>
+<rect x="9270" y="1817" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9461" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="9270" y="1917" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9461" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="9270" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9421" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="8201" y="1617" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8366" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Fill.INITO</text>
+<rect x="9270" y="1617" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9408" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Cap.INIT</text>
+<rect x="8228" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8379" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="8525" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="8525" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="8525" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Stopper"</text>
+<text x="11090" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Cap</text>
+<rect x="10745" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10745" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10790" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="11090" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="10755,1635 10787,1655 10755,1675" fill="#b5452b"/>
+<text x="10800" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="10755,1735 10787,1755 10755,1775" fill="#b5452b"/>
+<text x="10800" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="11393,1635 11425,1655 11393,1675" fill="#b5452b"/>
+<text x="11380" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="11393,1735 11425,1755 11393,1775" fill="#b5452b"/>
+<text x="11380" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="11393,1835 11425,1855 11393,1875" fill="#b5452b"/>
+<text x="11380" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="11393,1935 11425,1955 11393,1975" fill="#b5452b"/>
+<text x="11380" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="11393,2035 11425,2055 11393,2075" fill="#b5452b"/>
+<text x="11380" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="10757" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10800" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="10757" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10800" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="10757" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10800" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="10757" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10800" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="11391" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="11380" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="10337" y="1717" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10529" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Stopper.DONE</text>
+<rect x="11460" y="1717" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11665" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Inspect.START</text>
+<rect x="11460" y="1817" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11651" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="11460" y="1917" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11651" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="11460" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11611" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="10311" y="1617" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10515" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Stopper.INITO</text>
+<rect x="11460" y="1617" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11651" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Inspect.INIT</text>
+<rect x="10418" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10569" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="10715" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="10715" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="10715" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Cap"</text>
+<text x="13160" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Inspect</text>
+<rect x="12815" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="12815" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="12860" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="13160" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="12825,1635 12857,1655 12825,1675" fill="#b5452b"/>
+<text x="12870" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="12825,1735 12857,1755 12825,1775" fill="#b5452b"/>
+<text x="12870" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="13463,1635 13495,1655 13463,1675" fill="#b5452b"/>
+<text x="13450" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="13463,1735 13495,1755 13463,1775" fill="#b5452b"/>
+<text x="13450" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="13463,1835 13495,1855 13463,1875" fill="#b5452b"/>
+<text x="13450" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="13463,1935 13495,1955 13463,1975" fill="#b5452b"/>
+<text x="13450" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="13463,2035 13495,2055 13463,2075" fill="#b5452b"/>
+<text x="13450" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="12827" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="12870" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="12827" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="12870" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="12827" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="12870" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="12827" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="12870" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="13461" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="13450" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="12515" y="1717" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12652" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Cap.DONE</text>
+<rect x="13530" y="1717" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13721" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Unload.START</text>
+<rect x="13530" y="1817" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13721" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="13530" y="1917" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13721" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Reject.START</text>
+<rect x="13530" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13681" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="12488" y="1617" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12639" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Cap.INITO</text>
+<rect x="13530" y="1617" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13708" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Unload.INIT</text>
+<rect x="12488" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12639" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="12785" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="12785" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="12785" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Inspect"</text>
+<text x="15350" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Unload</text>
+<rect x="15005" y="2200" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="15005" y="1580" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="15050" y="2130" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="15350" y="2200" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="15015,1635 15047,1655 15015,1675" fill="#b5452b"/>
+<text x="15060" y="1675" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="15015,1735 15047,1755 15015,1775" fill="#b5452b"/>
+<text x="15060" y="1775" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="15653,1635 15685,1655 15653,1675" fill="#b5452b"/>
+<text x="15640" y="1675" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="15653,1735 15685,1755 15653,1775" fill="#b5452b"/>
+<text x="15640" y="1775" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="15653,1835 15685,1855 15653,1875" fill="#b5452b"/>
+<text x="15640" y="1875" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="15653,1935 15685,1955 15653,1975" fill="#b5452b"/>
+<text x="15640" y="1975" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="15653,2035 15685,2055 15653,2075" fill="#b5452b"/>
+<text x="15640" y="2075" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="15017" y="2264" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="15060" y="2300" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="15017" y="2364" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="15060" y="2400" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="15017" y="2464" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="15060" y="2500" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="15017" y="2564" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="15060" y="2600" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="15651" y="2264" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="15640" y="2300" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="14597" y="1717" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14789" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Inspect.DONE</text>
+<rect x="15720" y="1717" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15871" y="1772" font-size="48" text-anchor="middle" fill="#6b7280">Unit.GOOD</text>
+<rect x="15720" y="1817" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15871" y="1872" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="15720" y="1917" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15871" y="1972" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="15720" y="2017" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15871" y="2072" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="14571" y="1617" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14775" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Inspect.INITO</text>
+<rect x="15720" y="1617" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15898" y="1672" font-size="48" text-anchor="middle" fill="#6b7280">Reject.INIT</text>
+<rect x="14678" y="2542" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14829" y="2597" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="14975" y="2297" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="14975" y="2497" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="14975" y="2397" font-size="48" text-anchor="end" fill="#0f6b6b">"Unload"</text>
+<text x="2175" y="3932" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Reject</text>
+<rect x="1830" y="4580" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1830" y="3960" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1875" y="4510" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2175" y="4580" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="1840,4015 1872,4035 1840,4055" fill="#b5452b"/>
+<text x="1885" y="4055" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="1840,4115 1872,4135 1840,4155" fill="#b5452b"/>
+<text x="1885" y="4155" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2478,4015 2510,4035 2478,4055" fill="#b5452b"/>
+<text x="2465" y="4055" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="2478,4115 2510,4135 2478,4155" fill="#b5452b"/>
+<text x="2465" y="4155" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="2478,4215 2510,4235 2478,4255" fill="#b5452b"/>
+<text x="2465" y="4255" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="2478,4315 2510,4335 2478,4355" fill="#b5452b"/>
+<text x="2465" y="4355" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="2478,4415 2510,4435 2478,4455" fill="#b5452b"/>
+<text x="2465" y="4455" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="1842" y="4644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="1885" y="4680" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="1842" y="4744" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="1885" y="4780" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="1842" y="4844" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="1885" y="4880" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="1842" y="4944" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="1885" y="4980" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="2476" y="4644" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2465" y="4680" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="2545" y="4097" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2750" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">Unit.REJECTED</text>
+<rect x="1691" y="4097" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1748" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">×8</text>
+<rect x="2545" y="4197" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2696" y="4252" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="2545" y="4297" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2696" y="4352" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="2545" y="4397" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2696" y="4452" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="1422" y="3997" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1614" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">Unload.INITO</text>
+<rect x="2545" y="3997" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2696" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">Park.INIT</text>
+<rect x="1503" y="4922" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1654" y="4977" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="1800" y="4677" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="1800" y="4877" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="1800" y="4777" font-size="48" text-anchor="end" fill="#0f6b6b">"Reject"</text>
+<text x="4365" y="3932" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Park</text>
+<rect x="4020" y="4580" width="690" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4020" y="3960" width="690" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4065" y="4510" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="4365" y="4580" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Step</text>
+<polygon points="4030,4015 4062,4035 4030,4055" fill="#b5452b"/>
+<text x="4075" y="4055" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="4030,4115 4062,4135 4030,4155" fill="#b5452b"/>
+<text x="4075" y="4155" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="4668,4015 4700,4035 4668,4055" fill="#b5452b"/>
+<text x="4655" y="4055" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="4668,4115 4700,4135 4668,4155" fill="#b5452b"/>
+<text x="4655" y="4155" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="4668,4215 4700,4235 4668,4255" fill="#b5452b"/>
+<text x="4655" y="4255" font-size="58" text-anchor="end" fill="#1f2430">REFUSED</text>
+<polygon points="4668,4315 4700,4335 4668,4355" fill="#b5452b"/>
+<text x="4655" y="4355" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="4668,4415 4700,4435 4668,4455" fill="#b5452b"/>
+<text x="4655" y="4455" font-size="58" text-anchor="end" fill="#1f2430">LOST</text>
+<rect x="4032" y="4644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4075" y="4680" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="4032" y="4744" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4075" y="4780" font-size="58" text-anchor="start" fill="#1f2430">Pool</text>
+<rect x="4032" y="4844" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4075" y="4880" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="4032" y="4944" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="4075" y="4980" font-size="58" text-anchor="start" fill="#1f2430">Unit</text>
+<rect x="4666" y="4644" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="4655" y="4680" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="3612" y="4097" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3804" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">Unit.GO_HOME</text>
+<rect x="4735" y="4097" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4886" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">Unit.HOME</text>
+<rect x="4735" y="4197" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4886" y="4252" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="4735" y="4297" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4886" y="4352" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="4735" y="4397" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4886" y="4452" font-size="48" text-anchor="middle" fill="#6b7280">Unit.LOST</text>
+<rect x="3612" y="3997" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3804" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">Reject.INITO</text>
+<rect x="4735" y="3997" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4886" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">Unit.INIT</text>
+<rect x="3693" y="4922" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3844" y="4977" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Unit</text>
+<text x="3990" y="4677" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="3990" y="4877" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="3990" y="4777" font-size="48" text-anchor="end" fill="#0f6b6b">"Park"</text>
+<text x="7235" y="3932" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Shuttle</text>
+<rect x="6735" y="4580" width="1000" height="780" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6735" y="3960" width="1000" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="6780" y="4510" width="910" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="7235" y="4580" font-size="58" text-anchor="middle" fill="#1f2430">LINE_Shuttle</text>
+<polygon points="6745,4015 6777,4035 6745,4055" fill="#b5452b"/>
+<text x="6790" y="4055" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="6745,4115 6777,4135 6745,4155" fill="#b5452b"/>
+<text x="6790" y="4155" font-size="58" text-anchor="start" fill="#1f2430">TAKE</text>
+<polygon points="6745,4215 6777,4235 6745,4255" fill="#b5452b"/>
+<text x="6790" y="4255" font-size="58" text-anchor="start" fill="#1f2430">GIVE</text>
+<polygon points="6745,4315 6777,4335 6745,4355" fill="#b5452b"/>
+<text x="6790" y="4355" font-size="58" text-anchor="start" fill="#1f2430">KEEP_OUT</text>
+<polygon points="7693,4015 7725,4035 7693,4055" fill="#b5452b"/>
+<text x="7680" y="4055" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="7693,4115 7725,4135 7693,4155" fill="#b5452b"/>
+<text x="7680" y="4155" font-size="58" text-anchor="end" fill="#1f2430">TAKEN</text>
+<polygon points="7693,4215 7725,4235 7693,4255" fill="#b5452b"/>
+<text x="7680" y="4255" font-size="58" text-anchor="end" fill="#1f2430">NOT_TAKEN</text>
+<polygon points="7693,4315 7725,4335 7693,4355" fill="#b5452b"/>
+<text x="7680" y="4355" font-size="58" text-anchor="end" fill="#1f2430">GIVEN</text>
+<polygon points="7693,4415 7725,4435 7693,4455" fill="#b5452b"/>
+<text x="7680" y="4455" font-size="58" text-anchor="end" fill="#1f2430">CHG</text>
+<rect x="6747" y="4644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6790" y="4680" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="6747" y="4744" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6790" y="4780" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="6747" y="4844" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="6790" y="4880" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="6747" y="4944" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6790" y="4980" font-size="58" text-anchor="start" fill="#1f2430">Route</text>
+<rect x="6747" y="5044" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6790" y="5080" font-size="58" text-anchor="start" fill="#1f2430">Endpoint</text>
+<rect x="6747" y="5144" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="6790" y="5180" font-size="58" text-anchor="start" fill="#1f2430">MemberRoot</text>
+<rect x="6747" y="5244" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="6790" y="5280" font-size="58" text-anchor="start" fill="#1f2430">TakeTimeout</text>
+<rect x="7691" y="4644" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="7680" y="4680" font-size="58" text-anchor="end" fill="#1f2430">Phase</text>
+<rect x="6301" y="4297" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6505" y="4352" font-size="48" text-anchor="middle" fill="#6b7280">Unit.KEEP_OUT</text>
+<rect x="7760" y="4397" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7951" y="4452" font-size="48" text-anchor="middle" fill="#6b7280">Unit.SHUTTLE</text>
+<rect x="6542" y="3997" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6626" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">INIT</text>
+<rect x="7760" y="3997" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7911" y="4052" font-size="48" text-anchor="middle" fill="#6b7280">Load.INIT</text>
+<rect x="6542" y="4097" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6626" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">TAKE</text>
+<rect x="6542" y="4197" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6626" y="4252" font-size="48" text-anchor="middle" fill="#6b7280">GIVE</text>
+<rect x="7760" y="4097" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7857" y="4152" font-size="48" text-anchor="middle" fill="#6b7280">TAKEN</text>
+<rect x="7760" y="4197" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7911" y="4252" font-size="48" text-anchor="middle" fill="#6b7280">NOT_TAKEN</text>
+<rect x="7760" y="4297" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7857" y="4352" font-size="48" text-anchor="middle" fill="#6b7280">GIVEN</text>
+<rect x="7760" y="4622" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7924" y="4677" font-size="48" text-anchor="middle" fill="#6b7280">Unit.Phase</text>
+<text x="6705" y="4677" font-size="48" text-anchor="end" fill="#0f6b6b">"Line"</text>
+<text x="6705" y="4977" font-size="48" text-anchor="end" fill="#0f6b6b">"1"</text>
+<text x="6705" y="4777" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Line"</text>
+<text x="6705" y="4877" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="6705" y="5077" font-size="48" text-anchor="end" fill="#0f6b6b">"opc.tcp://localhost:4850"</text>
+<text x="6705" y="5177" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/2:PlanarShuttle1"</text>
+<rect x="450" y="1000" width="250" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="470,1020 500,1040 470,1060" fill="#b5452b"/>
+<text x="515" y="1060" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<rect x="450" y="1100" width="250" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="470,1120 500,1140 470,1160" fill="#b5452b"/>
+<text x="515" y="1160" font-size="58" text-anchor="start" fill="#1f2430">TAKE</text>
+<rect x="450" y="1200" width="250" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="470,1220 500,1240 470,1260" fill="#b5452b"/>
+<text x="515" y="1260" font-size="58" text-anchor="start" fill="#1f2430">GIVE</text>
+<rect x="16785" y="1000" width="412" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="17147,1020 17177,1040 17147,1060" fill="#b5452b"/>
+<text x="17132" y="1060" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="16785" y="1100" width="412" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="17147,1120 17177,1140 17147,1160" fill="#b5452b"/>
+<text x="17132" y="1160" font-size="58" text-anchor="end" fill="#1f2430">TAKEN</text>
+<rect x="16785" y="1200" width="412" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="17147,1220 17177,1240 17147,1260" fill="#b5452b"/>
+<text x="17132" y="1260" font-size="58" text-anchor="end" fill="#1f2430">NOT_TAKEN</text>
+<rect x="16785" y="1300" width="412" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="17147,1320 17177,1340 17147,1360" fill="#b5452b"/>
+<text x="17132" y="1360" font-size="58" text-anchor="end" fill="#1f2430">GIVEN</text>
+</svg>

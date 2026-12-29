@@ -18,6 +18,7 @@ worked example. Start your own line by copying its layout.
 | Folder | Holds | You |
 | --- | --- | --- |
 | `modules/` | One module spec per module (`<module>.yaml`): equipment, IO per target, primitives, skills, procedures | write |
+| `lines/` | Optional: the line's own program (`aseptic.yaml`), which controls every module without a planner or agents ([the line's program](../execution/line-program.md)) | write |
 | `control/` | The generated 4diac projects, one per module, with the layouts arranged in the IDE | generate with `python -m modgen`, then arrange |
 | `sim/` | `module_sim.py`: a module's IO simulated over Modbus; `run_module.py`: simulator, FORTE and the module at once; `module_ua.py`: a small OPC UA client | reuse as is |
 | `examples/` | `example_line.py`: every AAS of the line built with modreg (the line, its transport, the modules and their components, the products, a process each), each process checked (`plan_check.py`), published with `--publish` | write |

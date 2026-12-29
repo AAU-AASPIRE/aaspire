@@ -36,7 +36,7 @@ stops at it a **transfer point** (on the planar table, a dock).
 | **recipe** | A product's steps without bindings: which capabilities, in which order, with which values (the Production Sequence of the product AAS) | plan, process sequence |
 | **process** | The recipe bound to one line's resources and skills; its AAS is the process AAS | plan, production task |
 | **order** | How many of a product, now: it starts a product agent per unit | job |
-| **orchestrator** | What decides which resource does which step, and when: centralized (a behaviour tree) or multi-agent (the agents) | controller, MES |
+| **orchestrator** | What decides which resource does which step, and when: centralized (a behaviour tree), multi-agent (the agents) or the line's own IEC 61499 program | controller, MES |
 
 ## Descriptions
 

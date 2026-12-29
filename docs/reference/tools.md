@@ -86,6 +86,7 @@ sees the whole spec written out.
 | `EQ_<Item>` per equipment item | Owns its IO points; writes what its one holder commands; publishes its inputs |
 | `SK_<Skill>` per primitive | `SKILL_Core`, one latch per parameter, the contract, the command table of its equipment |
 | `MOD_Member`, and an `SK_<Skill>` that runs at a member | Only in a combined module: another module commanded over OPC UA, and a skill of it as a primitive of this one ([building skills, 6](building-skills.md#6-one-software-module-out-of-several-physical-ones)) |
+| `LINE_...`, `ST_<Step>` | Only in a line's program, from a spec in `cell/lines`: the pools, steps, shuttles and stations of a program that controls the whole line ([the line's program](../execution/line-program.md)) |
 | The application per target | Occupation, Module, the equipment with that target's IO addresses, the offered primitives, the procedures, each module level skill as a subapplication of library and primitive instances; one INIT chain from the resource's `START` |
 
 **Algorithm.** Generation is deterministic: the same spec gives the same files. A module level skill

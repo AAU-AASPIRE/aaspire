@@ -504,7 +504,7 @@ the members work.
 
 What it does not do yet: the planners do not see it (it is no station of the line), and it is kept in step with
 its spec only, because its AAS does not say which member carries out a skill. On a Pi it needs a FORTE built with
-the `MOD_Member` types and patch 0012.
+the `MOD_Member` types and patches 0012 and 0013.
 
 To try it on a PC, with the three programs and the modules' simulators:
 

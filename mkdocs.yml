@@ -93,6 +93,7 @@ nav:
   - Execution:
       - execution/index.md
       - Line agents: execution/agents.md
+      - The line's program: execution/line-program.md
       - Planar controller: execution/planar-controller.md
   - Interfaces: interfaces/web-ui.md
   - Deployment: deployment/deploy.md
