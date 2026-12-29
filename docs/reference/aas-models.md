@@ -113,10 +113,17 @@ is, is its asset type; ARSO asks different things of each:
 | System | `.../Resource/System` | `FillingLine` | Hierarchical Structures: its modules |
 | Module | `.../Resource/Module` | `FillingModule` | Nameplate and Hierarchical Structures; an interface description whenever there are skills, data or a mapping |
 | Component | `.../Resource/Component/<Kind>` | `FillingLinearAxis` (kind `LinearAxis`) | Skills |
+| Hardware (29 Dec) | `.../Resource/Hardware/<Kind>` | `FillingPowerSupply12V` (kind `PowerSupply12V`) | Nameplate and Hierarchical Structures; nothing that acts |
 
 A component is a part of a module that acts: an axis, a pump, a piston. It exists once per module
 it is built into (three linear axes, three AASs), and all of one kind share the end of their asset
 type and so the same skills. A part is found from its parent by its asset id.
+
+Hardware is every other part: an enclosure, the electrical box and what is in it, a ball screw stage, a
+shuttle's mover. The module's spec does not name it. `aaspire-tools` lists once what a module of each kind
+is built from (`modreg/parts.yaml`) and adds it to the bills of materials when AASs are published or packed
+(`modreg/bom.py`). Of small parts there are many of (rails, latches, flyways) one AAS describes the type
+(`assetKind` Type), and the node says how many there are (`BulkCount`).
 
 ### The module
 
@@ -126,7 +133,7 @@ submodels (the Control Configuration left the AAS on 27 Oct):
 | Submodel | Template | What it holds | Status |
 | --- | --- | --- | --- |
 | Nameplate | IDTA 02006-3-0 | Manufacturer, designation, address, year, country | Unchanged |
-| Hierarchical Structures | IDTA 02011-1-1 | The module as entry node and its components as parts (`LinearAxis`, `Pump`, `Scale`), each with the asset id of its AAS; archetype OneDown | Unchanged |
+| Hierarchical Structures | IDTA 02011-1-1 | The module as entry node and its components as parts (`LinearAxis`, `Pump`, `Scale`), each with the asset id of its AAS; archetype OneDown. Every part is tied to the entry node by `HasPart` and to its own AAS's hierarchy by `SameAs`; since 29 Dec also the parts without skills. A part that has no parts itself states what it is a part of (OneUp, `IsPartOf`) | Unchanged |
 | Asset Interfaces Description | IDTA 02017-1-1 with W3C WoT terms | One OPC UA interface: every method as an action (arguments in call order), every published variable as a property, each with its browse path | Extended |
 | Asset Interfaces Mapping Configuration | IDTA 02027 (2/0) | Which interface properties make a row of which time series (one mapping per series), and which action each command's Operation calls | Extended |
 | Capability Description | IDTA 02020 | The capabilities the module offers, with values or ranges and units, each realized by a skill; derived from the skills since 26 Oct (qualifiers `Derived`, and `Availability` for a skill not built yet; [ppr-model.md](ppr-model.md), section 5). Since ARSO 0.11 also its components' capabilities (role NotAssigned) with their constraints, which the planner reads | One change |
@@ -223,7 +230,7 @@ What is deliberately not in Skills:
 | Command | `InterfaceReference` | an action of the module's interface | Where to call it |
 | Step | `Skill` | a skill, in this AAS or in a component's | What the step runs |
 | Step | an element named like a variable | a variable of the command's Operation | What is handed down, or which result it becomes |
-| Hierarchical Structures | a part's `globalAssetId` | the AAS of the component (or, for a line, of the module) | What it is made of |
+| Hierarchical Structures | a part's `globalAssetId` | the AAS of the component or piece of hardware (or, for a line, of the module) | What it is made of |
 | The record of what was built (outside the AAS) | `Instances/<block>/Skill` | a skill or a step | Which block of the program it is |
 | Mapping Configuration | source → sink | interface properties → a time series (its segment) | Which series a published value is a field of; the DMP writes the row into InfluxDB |
 | Mapping Configuration | source → sink | Operation of a command → interface action | Which call an invoked Operation becomes |
