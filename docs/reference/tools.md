@@ -73,6 +73,11 @@ The spec is validated before anything is written: every name an expression uses 
 parameter, a constant lies within the limits of the parameter it is bound to, two parallel branches
 use different equipment, a condition compares what is known when it is evaluated.
 
+What several modules share is written once: a component (`cell/modules/components`) is a kind of equipment with
+its skills, which a module takes with `use:`, and a module may be `like:` another
+([building skills, 4.2](building-skills.md#42-equipment-that-several-modules-have)). Everything after the reader
+sees the whole spec written out.
+
 **Gives** a 4diac project per module and the shared library project ModLib:
 
 | Generated | Pattern |

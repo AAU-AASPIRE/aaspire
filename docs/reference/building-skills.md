@@ -317,7 +317,35 @@ skills `EP_Valve` (the valve as a skill sees it), with `EV_Valve` (its state) an
 command table) inside. New types:
 rebuild FORTE (section 5).
 
-### 4.2 What is inside, if you build it by hand
+### 4.2 Equipment that several modules have
+
+A kind of equipment that comes back in more than one module is written once, as a **component** in
+`cell/modules/components`, together with the skills it has everywhere. The line's `LinearAxis` is one: the
+stage, its driver, its limit switch and the primitives `Home` and `MoveAxis`. A module takes it and says only
+what is its own:
+
+```yaml
+equipment:
+  LinearAxis:                                  # its name in this module
+    use: LinearAxis                            # the component
+    with: {Tool: Needle, Carries: Needle lift} # values for the component's parameters
+    location: {x: 300.0}                       # anything else is laid over what the component says
+skills:
+  MoveAxis: {timeout: 40s}                     # and so is a skill of the component's skills
+```
+
+- In the component, `with:` lists its parameters and their defaults (nothing after the colon: the module has to
+  give one). `$Tool` is a parameter's value, `$Item` the name the module gave the equipment.
+- A value `null` in the module takes something of the component away.
+- Two axes in one module: give the second one's skills names of their own,
+  `names: {Home: HomeTurn, MoveAxis: MoveTurn}`.
+- A module that is another one but for a few values starts with `like: stoppering` and says only those values
+  (`stoppering-2.yaml`: its name, its address and one pin).
+
+The generator reads the spec as if everything had been written out, so the types, the AAS and FORTE are the
+same either way. A name that does not exist (component, parameter, skill) is an error.
+
+### 4.3 What is inside, if you build it by hand
 
 Copy the equipment block that is most like the new one (`EQ_Pump` has no pins, `EQ_Scale` one
 input, `EQ_LinearAxis` outputs, an input and a position) and keep its structure:
