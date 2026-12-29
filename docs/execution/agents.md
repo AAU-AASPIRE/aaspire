@@ -53,7 +53,8 @@ until the Releasing, and only the transport that holds a product moves it.
 
 | Executor | How |
 | --- | --- |
-| `opcua` | Straight to the module's OPC UA server with [modlink](../integration/modlink.md): occupy, Execute, start, wait, release |
+| `opcua` | Straight to the module's OPC UA server with [modlink](../integration/modlink.md); the agent occupies the module from its start on |
+| `opcua-step` | The same, the module occupied for each step alone: occupy, Execute, start, wait, release |
 | `dmp` | The skill's Operation invoked at the AAS server; the [DMP](../integration/dmp.md) calls the module; the state read from InfluxDB |
 | `simulated` | No module: the time a skill takes (tests, a demo without hardware) |
 
@@ -98,8 +99,9 @@ follows it. The AAS and the agent stay while the module is away.
 <figure markdown="span">
   [![Nine vials on seven modules; Stoppering 2 unplugged at 32 s, plugged in at 62 s and reset at 72
   s](../figures/agents-batch.svg)](../figures/agents-batch.svg)
-  <figcaption>A simulated batch (`tests/test_disconnected.py`): Stoppering 2 is unplugged during vial 2's step, which
-  fails and is done at Stoppering. All nine vials finish, in 132.2 s against 128.7 s with nothing unplugged.</figcaption>
+  <figcaption>A simulated batch (`tests/test_disconnected.py`): Stoppering 2 is unplugged during vial 2's step. The
+  figure is from before 29 December 2026, when that step was done again at Stoppering and all nine vials were finished (132.2 s
+  against 128.7 s with nothing unplugged). Now vial 2 goes to quarantine and the other eight are finished.</figcaption>
 </figure>
 
 ## The line's state and its modes
@@ -162,9 +164,19 @@ python -m aaspire_mas.gateway --http 8096 --orchestrator bt --controller http://
 
 **Faults while the line runs** are obstacles the agents work around rather than stops: a module out of
 Execute quotes Unavailable and the units plan without it (another module with the same skill takes over), a
-failed step is planned again elsewhere, a shuttle out of service stays where it is and the others route round
+step that ended Failed is planned again elsewhere, a shuttle out of service stays where it is and the others route round
 it (its unit goes to quarantine). A shuttle whose vial was given up goes to a waiting place and takes no other
 until a person has cleared it and says so (*Back in service*). Which faults should abort the line is still to be decided.
+
+**A step cut off** was begun and nobody saw how it ended: the module was lost or aborted in the middle of it, its agent
+crashed, or the result never came. It is not done again, at that module or another, because the stopper may be half in or the
+vial half full. The vial goes to quarantine. Its shuttle stays at the dock until the module says that none of its skills runs any more;
+if the module cannot be reached, until a person says *Back in service*. A module's agent that is started again after a crash
+reads from its last state that a step was cut off, and takes no new one until its module is at rest.
+
+**Each module is occupied by its agent** while the agents run the line, also between two steps, so nobody else commands it
+meanwhile. It is let go when its agent stops, is paused or is taken out, outside Production, and when the behaviour tree is put in
+charge. (`--executor opcua-step` occupies it for each step alone.)
 
 **A shuttle taken off for maintenance** goes to the line's service point (a coordinate of the line's AAS that means
 `ServicePoint`; the layout keeps the free place nearest to it clear). On the order `to service` (`POST /line/shuttle` with
@@ -198,6 +210,21 @@ curl.exe -X POST http://localhost:8096/line/command -H "Content-Type: applicatio
 curl.exe -X POST http://localhost:8096/line/stock -H "Content-Type: application/json" -d '{\"agent\": \"stopperingmodule\", \"action\": \"refill\", \"arguments\": {\"count\": 7}, \"by\": \"me\", \"why\": \"a new bag\"}'
 curl.exe -X POST http://localhost:8096/line/skill -H "Content-Type: application/json" -d '{\"agent\": \"inspectionmodule\", \"skill\": \"FailNext\", \"arguments\": {}, \"by\": \"me\", \"why\": \"showcase\"}'
 ```
+
+### Who may give orders
+
+Started with `--keys <file>`, the gateway takes an order only with a person's key, and journals it in the name the key was made
+for. Reading needs no key, and neither does an abort (journaled as *not logged in*). Without `--keys` anybody who reaches the port can
+give orders. In the lab stack the file is `aas/keys/keys.json`, used when `LINE_KEYS=/keys/keys.json` is set.
+
+```powershell
+python -m aaspire_mas.keys keys.json add anna          # prints the key once; the file keeps only its hash
+python -m aaspire_mas.gateway --connect tcp/localhost:7447 --keys keys.json
+curl.exe -X POST http://localhost:8096/line/command -H "Authorization: Bearer <key>" -H "Content-Type: application/json" -d '{\"command\": \"hold\", \"why\": \"a look\"}'
+```
+
+The web UI asks for the key beside the line's commands. The login covers this interface only: the key travels unencrypted over HTTP, and
+whoever reaches the Zenoh router or the order agent's port 8095 needs no key.
 
 ## On the planar table
 
