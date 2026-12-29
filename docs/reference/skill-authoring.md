@@ -24,8 +24,8 @@ tools stand today is [how the tools work](tools.md).
     offers (`POST /plan/<shell>`), and the editor uses both (29 Oct); a resource agent planning a skill
     for a bid is still to come (A3 in [agents.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/agents.md)). The flow blocks as built are rule set 2 in
     [module-rules.md](module-rules.md), section 3; the editor as built is described in the web UI fork
-    (`aas-web-ui/src/pages/modules/ProcessSequence/skills/README.md`). Since 30 Oct the planner and the
-    skill editor also draw the same flows in BPMN notation (`ProcessSequenceBpmn`;
+    (`aas-web-ui/src/pages/modules/Production/process/skills/README.md`). Since 30 Oct the skill editor
+    also draws the same flows in BPMN notation (`Production/process/bpmn`;
     [design-log.md](https://github.com/AAU-AASPIRE/aaspire-internal/blob/main/docs/design-log.md), 30 Oct).
 
     Where the tools stand today: [tools.md](tools.md). The model: [aas-models.md](aas-models.md) and
@@ -36,8 +36,8 @@ tools stand today is [how the tools work](tools.md).
 
 The state on 27 Oct, before the work of section 7.
 
-Both modules live in the web UI fork (`basyx-aas-web-ui`, branch `feat/process-sequence-pharma`,
-folder `aas-web-ui/src/pages/modules/ProcessSequence`).
+Both modules live in the web UI fork (`basyx-aas-web-ui`, folder
+`aas-web-ui/src/pages/modules/Production/process`).
 
 | | Planner | Skill editor |
 | --- | --- | --- |
