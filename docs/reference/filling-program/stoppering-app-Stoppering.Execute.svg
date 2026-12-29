@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5959" height="405" viewBox="7986 894 29794 2026" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="7986" y="894" width="29794" height="2026" fill="#ffffff"/>
+<text x="29025" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">LoadStopper</text>
+<rect x="28530" y="1720" width="990" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="28530" y="1100" width="990" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="28575" y="1650" width="900" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="29025" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_LoadStopper</text>
+<polygon points="28540,1155 28572,1175 28540,1195" fill="#b5452b"/>
+<text x="28585" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="28540,1255 28572,1275 28540,1295" fill="#b5452b"/>
+<text x="28585" y="1295" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="28540,1355 28572,1375 28540,1395" fill="#b5452b"/>
+<text x="28585" y="1395" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="28540,1455 28572,1475 28540,1495" fill="#b5452b"/>
+<text x="28585" y="1495" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="28540,1555 28572,1575 28540,1595" fill="#b5452b"/>
+<text x="28585" y="1595" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="29478,1155 29510,1175 29478,1195" fill="#b5452b"/>
+<text x="29465" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="29478,1255 29510,1275 29478,1295" fill="#b5452b"/>
+<text x="29465" y="1295" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="29478,1355 29510,1375 29478,1395" fill="#b5452b"/>
+<text x="29465" y="1395" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="28542" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="28585" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="28542" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="28585" y="1920" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="28542" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="28585" y="2020" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="28542" y="2084" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="28585" y="2120" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="28542" y="2184" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="28585" y="2220" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="28542" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="28585" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="28542" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="28585" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="28542" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="28585" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="29476" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="29465" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="29476" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="29465" y="1920" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="29545" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="29763" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Approach.START</text>
+<rect x="28311" y="1237" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="28408" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">START</text>
+<rect x="29545" y="1337" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="29736" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.FAIL_1</text>
+<rect x="28337" y="1137" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="28421" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">INIT</text>
+<rect x="29545" y="1137" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="29750" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Approach.INIT</text>
+<rect x="28337" y="1337" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="28421" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">HALT</text>
+<rect x="28311" y="1437" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="28408" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">ABORT</text>
+<rect x="28311" y="1537" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="28408" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">RESET</text>
+<rect x="29545" y="1862" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="29736" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.Error1</text>
+<text x="28500" y="1817" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="28500" y="1917" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="28500" y="2017" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/Stoppering/Execute/LoadStopper"</text>
+<text x="28500" y="2117" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="28500" y="2217" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="28500" y="2317" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="28500" y="2417" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="32408" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Approach</text>
+<rect x="31930" y="1720" width="955" height="1080" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="31930" y="1100" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="31975" y="1650" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="32408" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_MoveAxis</text>
+<polygon points="31940,1155 31972,1175 31940,1195" fill="#b5452b"/>
+<text x="31985" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="31940,1255 31972,1275 31940,1295" fill="#b5452b"/>
+<text x="31985" y="1295" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="31940,1355 31972,1375 31940,1395" fill="#b5452b"/>
+<text x="31985" y="1395" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="31940,1455 31972,1475 31940,1495" fill="#b5452b"/>
+<text x="31985" y="1495" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="31940,1555 31972,1575 31940,1595" fill="#b5452b"/>
+<text x="31985" y="1595" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="32843,1155 32875,1175 32843,1195" fill="#b5452b"/>
+<text x="32830" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="32843,1255 32875,1275 32843,1295" fill="#b5452b"/>
+<text x="32830" y="1295" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="32843,1355 32875,1375 32843,1395" fill="#b5452b"/>
+<text x="32830" y="1395" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="31942" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="31985" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="31942" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="31985" y="1920" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="31942" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="31985" y="2020" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="31942" y="2084" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="31985" y="2120" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="31942" y="2184" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="31985" y="2220" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="31942" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="31985" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="31942" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="31985" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="31942" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="31985" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="31942" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="31985" y="2620" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<rect x="31942" y="2684" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="31985" y="2720" font-size="58" text-anchor="start" fill="#1f2430">Position</text>
+<rect x="32841" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="32830" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="32841" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="32830" y="1920" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="31334" y="1237" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="31620" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.SUCCESS</text>
+<rect x="32910" y="1237" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="33195" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.START</text>
+<rect x="32910" y="1337" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="33101" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.FAIL_2</text>
+<rect x="31388" y="1137" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="31647" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.INITO</text>
+<rect x="32910" y="1137" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="33182" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.INIT</text>
+<rect x="31737" y="1337" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="31821" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">HALT</text>
+<rect x="31711" y="1437" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="31808" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">ABORT</text>
+<rect x="31711" y="1537" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="31808" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">RESET</text>
+<rect x="32910" y="1862" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="33101" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.Error2</text>
+<text x="31900" y="1817" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="31900" y="1917" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="31900" y="2017" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/Stoppering/Execute/Approach"</text>
+<text x="31900" y="2117" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="31900" y="2217" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="31900" y="2317" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="31900" y="2417" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="31900" y="2717" font-size="48" text-anchor="end" fill="#0f6b6b">40.0</text>
+<text x="36050" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">InsertStopper</text>
+<rect x="35495" y="1720" width="1110" height="1080" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="35495" y="1100" width="1110" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="35540" y="1650" width="1020" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="36050" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_InsertStopper</text>
+<polygon points="35505,1155 35537,1175 35505,1195" fill="#b5452b"/>
+<text x="35550" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="35505,1255 35537,1275 35505,1295" fill="#b5452b"/>
+<text x="35550" y="1295" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="35505,1355 35537,1375 35505,1395" fill="#b5452b"/>
+<text x="35550" y="1395" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="35505,1455 35537,1475 35505,1495" fill="#b5452b"/>
+<text x="35550" y="1495" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="35505,1555 35537,1575 35505,1595" fill="#b5452b"/>
+<text x="35550" y="1595" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="36563,1155 36595,1175 36563,1195" fill="#b5452b"/>
+<text x="36550" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="36563,1255 36595,1275 36563,1295" fill="#b5452b"/>
+<text x="36550" y="1295" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="36563,1355 36595,1375 36563,1395" fill="#b5452b"/>
+<text x="36550" y="1395" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="35507" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="35550" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="35507" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="35550" y="1920" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="35507" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="35550" y="2020" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="35507" y="2084" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="35550" y="2120" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="35507" y="2184" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="35550" y="2220" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="35507" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="35550" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="35507" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="35550" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="35507" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="35550" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="35507" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="35550" y="2620" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<rect x="35507" y="2684" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="35550" y="2720" font-size="58" text-anchor="start" fill="#1f2430">Position</text>
+<rect x="36561" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="36550" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="36561" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="36550" y="1920" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="34980" y="1237" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="35225" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Approach.SUCCESS</text>
+<rect x="36630" y="1237" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="36794" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Home.START</text>
+<rect x="36630" y="1337" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="36821" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.FAIL_2</text>
+<rect x="35034" y="1137" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="35252" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Approach.INITO</text>
+<rect x="36630" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="36781" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Home.INIT</text>
+<rect x="35302" y="1337" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="35386" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">HALT</text>
+<rect x="35276" y="1437" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="35373" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">ABORT</text>
+<rect x="35276" y="1537" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="35373" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">RESET</text>
+<rect x="36630" y="1862" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="36821" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.Error2</text>
+<text x="35465" y="1817" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="35465" y="1917" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="35465" y="2017" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/Stoppering/Execute/InsertStopper"</text>
+<text x="35465" y="2117" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="35465" y="2217" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="35465" y="2317" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="35465" y="2417" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="35465" y="2717" font-size="48" text-anchor="end" fill="#0f6b6b">50.0</text>
+<text x="10082" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Home</text>
+<rect x="9605" y="1720" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9605" y="1100" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9650" y="1650" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10082" y="1720" font-size="58" text-anchor="middle" fill="#1f2430">SK_Home</text>
+<polygon points="9615,1155 9647,1175 9615,1195" fill="#b5452b"/>
+<text x="9660" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="9615,1255 9647,1275 9615,1295" fill="#b5452b"/>
+<text x="9660" y="1295" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="9615,1355 9647,1375 9615,1395" fill="#b5452b"/>
+<text x="9660" y="1395" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="9615,1455 9647,1475 9615,1495" fill="#b5452b"/>
+<text x="9660" y="1495" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="9615,1555 9647,1575 9615,1595" fill="#b5452b"/>
+<text x="9660" y="1595" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="10518,1155 10550,1175 10518,1195" fill="#b5452b"/>
+<text x="10505" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="10518,1255 10550,1275 10518,1295" fill="#b5452b"/>
+<text x="10505" y="1295" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="10518,1355 10550,1375 10518,1395" fill="#b5452b"/>
+<text x="10505" y="1395" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="9617" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9660" y="1820" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="9617" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9660" y="1920" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="9617" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9660" y="2020" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="9617" y="2084" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9660" y="2120" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="9617" y="2184" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9660" y="2220" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="9617" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9660" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="9617" y="2384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9660" y="2420" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="9617" y="2484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9660" y="2520" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="9617" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9660" y="2620" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<rect x="10516" y="1784" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10505" y="1820" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="10516" y="1884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10505" y="1920" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="8956" y="1237" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9268" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.SUCCESS</text>
+<rect x="10585" y="1237" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10669" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">DONE</text>
+<rect x="10585" y="1337" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10776" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Fail3.FAIL_2</text>
+<rect x="10585" y="1137" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10682" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">INITO</text>
+<rect x="9009" y="1137" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9295" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.INITO</text>
+<rect x="9412" y="1337" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9496" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">HALT</text>
+<rect x="9386" y="1437" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9483" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">ABORT</text>
+<rect x="9386" y="1537" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9483" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">RESET</text>
+<rect x="10585" y="1862" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10776" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">Fail3.Error2</text>
+<text x="9575" y="1817" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="9575" y="1917" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="9575" y="2017" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/Stoppering/Execute/Home"</text>
+<text x="9575" y="2117" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="9575" y="2217" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="9575" y="2317" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="9575" y="2417" font-size="48" text-anchor="end" fill="#0f6b6b">FALSE</text>
+<text x="13045" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Fail1</text>
+<rect x="12520" y="1420" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="12520" y="1100" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="12565" y="1350" width="960" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="13045" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_FailMerge</text>
+<polygon points="12530,1155 12562,1175 12530,1195" fill="#b5452b"/>
+<text x="12575" y="1195" font-size="58" text-anchor="start" fill="#1f2430">FAIL_1</text>
+<polygon points="12530,1255 12562,1275 12530,1295" fill="#b5452b"/>
+<text x="12575" y="1295" font-size="58" text-anchor="start" fill="#1f2430">FAIL_2</text>
+<polygon points="13528,1155 13560,1175 13528,1195" fill="#b5452b"/>
+<text x="13515" y="1195" font-size="58" text-anchor="end" fill="#1f2430">FAIL</text>
+<rect x="12532" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="12575" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Error1</text>
+<rect x="12532" y="1584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="12575" y="1620" font-size="58" text-anchor="start" fill="#1f2430">Error2</text>
+<rect x="13526" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="13515" y="1520" font-size="58" text-anchor="end" fill="#1f2430">Error</text>
+<rect x="11924" y="1137" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12210" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.FAILURE</text>
+<rect x="12005" y="1237" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12250" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Approach.FAILURE</text>
+<rect x="13595" y="1137" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13786" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.FAIL_1</text>
+<rect x="11924" y="1462" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12210" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.ErrorID</text>
+<rect x="12005" y="1562" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12250" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Approach.ErrorID</text>
+<rect x="13595" y="1462" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13786" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.Error1</text>
+<text x="15975" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Fail2</text>
+<rect x="15450" y="1420" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="15450" y="1100" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="15495" y="1350" width="960" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="15975" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_FailMerge</text>
+<polygon points="15460,1155 15492,1175 15460,1195" fill="#b5452b"/>
+<text x="15505" y="1195" font-size="58" text-anchor="start" fill="#1f2430">FAIL_1</text>
+<polygon points="15460,1255 15492,1275 15460,1295" fill="#b5452b"/>
+<text x="15505" y="1295" font-size="58" text-anchor="start" fill="#1f2430">FAIL_2</text>
+<polygon points="16458,1155 16490,1175 16458,1195" fill="#b5452b"/>
+<text x="16445" y="1195" font-size="58" text-anchor="end" fill="#1f2430">FAIL</text>
+<rect x="15462" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="15505" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Error1</text>
+<rect x="15462" y="1584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="15505" y="1620" font-size="58" text-anchor="start" fill="#1f2430">Error2</text>
+<rect x="16456" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="16445" y="1520" font-size="58" text-anchor="end" fill="#1f2430">Error</text>
+<rect x="15096" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15261" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.FAIL</text>
+<rect x="14801" y="1237" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15113" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.FAILURE</text>
+<rect x="16525" y="1137" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16716" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Fail3.FAIL_1</text>
+<rect x="15069" y="1462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15247" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Fail1.Error</text>
+<rect x="14801" y="1562" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="15113" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.ErrorID</text>
+<rect x="16525" y="1462" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16716" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Fail3.Error1</text>
+<text x="25515" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Fail3</text>
+<rect x="24990" y="1420" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="24990" y="1100" width="1050" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="25035" y="1350" width="960" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="25515" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_FailMerge</text>
+<polygon points="25000,1155 25032,1175 25000,1195" fill="#b5452b"/>
+<text x="25045" y="1195" font-size="58" text-anchor="start" fill="#1f2430">FAIL_1</text>
+<polygon points="25000,1255 25032,1275 25000,1295" fill="#b5452b"/>
+<text x="25045" y="1295" font-size="58" text-anchor="start" fill="#1f2430">FAIL_2</text>
+<polygon points="25998,1155 26030,1175 25998,1195" fill="#b5452b"/>
+<text x="25985" y="1195" font-size="58" text-anchor="end" fill="#1f2430">FAIL</text>
+<rect x="25002" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="25045" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Error1</text>
+<rect x="25002" y="1584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="25045" y="1620" font-size="58" text-anchor="start" fill="#1f2430">Error2</text>
+<rect x="25996" y="1484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="25985" y="1520" font-size="58" text-anchor="end" fill="#1f2430">Error</text>
+<rect x="24636" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="24801" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.FAIL</text>
+<rect x="24582" y="1237" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="24774" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Home.FAILURE</text>
+<rect x="26065" y="1137" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="26176" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">FAILED</text>
+<rect x="24609" y="1462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="24787" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Fail2.Error</text>
+<rect x="24582" y="1562" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="24774" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Home.ErrorID</text>
+<rect x="26065" y="1462" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="26189" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">ErrorID</text>
+<rect x="8106" y="1014" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="8126,1034 8156,1054 8126,1074" fill="#b5452b"/>
+<text x="8171" y="1074" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<rect x="8106" y="1114" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="8126,1134 8156,1154 8126,1174" fill="#b5452b"/>
+<text x="8171" y="1174" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<rect x="8106" y="1214" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="8126,1234 8156,1254 8126,1274" fill="#b5452b"/>
+<text x="8171" y="1274" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<rect x="8106" y="1314" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="8126,1334 8156,1354 8126,1374" fill="#b5452b"/>
+<text x="8171" y="1374" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<rect x="8106" y="1414" width="282" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="8126,1434 8156,1454 8126,1474" fill="#b5452b"/>
+<text x="8171" y="1474" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<rect x="37313" y="1014" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="37610,1034 37640,1054 37610,1074" fill="#b5452b"/>
+<text x="37595" y="1074" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="37313" y="1114" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="37610,1134 37640,1154 37610,1174" fill="#b5452b"/>
+<text x="37595" y="1174" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<rect x="37313" y="1214" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="37610,1234 37640,1254 37610,1274" fill="#b5452b"/>
+<text x="37595" y="1274" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<rect x="37313" y="1374" width="347" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
+<rect x="37610" y="1398" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="37595" y="1434" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+</svg>

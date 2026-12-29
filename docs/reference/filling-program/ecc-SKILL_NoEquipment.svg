@@ -2,8 +2,8 @@
 <rect x="-120" y="-138" width="1250" height="1678" fill="#ffffff"/>
 <path d="M505,160 Q505,710 505,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="505,1260 475,1200 535,1200" fill="#8a93a6"/>
-<path d="M753,1260 Q1465,1030 586,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="586,160 650,181 607,224" fill="#8a93a6"/>
+<path d="M505,1260 Q505,410 505,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="505,160 535,220 475,220" fill="#8a93a6"/>
 <rect x="365" y="0" width="280" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <rect x="347" y="-18" width="316" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
 <text x="505" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">Wait</text>

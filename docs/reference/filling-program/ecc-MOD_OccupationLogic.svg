@@ -2,16 +2,16 @@
 <rect x="-120" y="-138" width="5275" height="1778" fill="#ffffff"/>
 <path d="M2409,160 Q1626,735 912,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="912,1260 942,1200 978,1249" fill="#8a93a6"/>
-<path d="M1453,1260 Q2586,1055 2523,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2523,160 2557,218 2497,222" fill="#8a93a6"/>
+<path d="M856,1260 Q1626,435 2355,145" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2355,145 2310,195 2288,139" fill="#8a93a6"/>
 <path d="M2545,160 Q2745,735 2927,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="2927,1260 2879,1213 2936,1193" fill="#8a93a6"/>
-<path d="M3257,1260 Q3705,1055 2615,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2615,160 2680,175 2642,221" fill="#8a93a6"/>
+<path d="M2942,1260 Q2745,435 2569,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2569,160 2626,194 2576,227" fill="#8a93a6"/>
 <path d="M2660,160 Q3636,710 4613,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="4613,1260 4546,1257 4575,1204" fill="#8a93a6"/>
-<path d="M4714,1260 Q4596,1030 2680,154" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2680,154 2747,152 2722,207" fill="#8a93a6"/>
+<path d="M4659,1260 Q3636,410 2680,128" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2680,128 2746,116 2729,174" fill="#8a93a6"/>
 <rect x="2355" y="0" width="325" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <rect x="2337" y="-18" width="361" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
 <text x="2518" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">START</text>

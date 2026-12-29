@@ -4,10 +4,10 @@
 <polygon points="248,1260 245,1193 300,1217" fill="#8a93a6"/>
 <path d="M810,160 Q1056,710 1302,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="1302,1260 1250,1217 1305,1193" fill="#8a93a6"/>
-<path d="M425,1287 Q1454,1030 832,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="832,160 891,191 842,226" fill="#8a93a6"/>
-<path d="M1513,1260 Q2016,1030 879,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="879,160 945,173 908,220" fill="#8a93a6"/>
+<path d="M237,1260 Q494,410 707,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="707,160 691,225 645,186" fill="#8a93a6"/>
+<path d="M1313,1260 Q1056,410 843,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="843,160 905,186 859,225" fill="#8a93a6"/>
 <rect x="612" y="0" width="325" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <rect x="594" y="-18" width="361" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
 <text x="774" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">START</text>

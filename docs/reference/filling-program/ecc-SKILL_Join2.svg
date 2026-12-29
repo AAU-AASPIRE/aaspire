@@ -30,10 +30,10 @@
 <polygon points="4863,2552 4912,2506 4929,2563" fill="#8a93a6"/>
 <path d="M4643,2680 Q4248,3230 3853,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="3853,3780 3863,3714 3912,3749" fill="#8a93a6"/>
-<path d="M4740,2680 Q5015,3230 5290,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="5290,3780 5236,3740 5290,3713" fill="#8a93a6"/>
-<path d="M4863,2546 Q8500,1340 4863,134" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="4863,134 4929,124 4911,181" fill="#8a93a6"/>
+<path d="M4777,2680 Q5015,2930 5303,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="5303,3780 5255,3733 5312,3714" fill="#8a93a6"/>
+<path d="M4863,2538 Q8020,1340 4863,142" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="4863,142 4930,135 4908,191" fill="#8a93a6"/>
 <path d="M3853,3940 Q4248,4490 4643,5040" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="4643,5040 4583,5009 4632,4974" fill="#8a93a6"/>
 <path d="M5290,3940 Q5015,4490 4740,5040" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -101,6 +101,6 @@
 <text x="6820" y="714" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_2</text>
 <rect x="3726" y="3180" width="1045" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="4248" y="3234" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2) AND NOT AnyFailed]</text>
-<rect x="4544" y="3180" width="942" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="5015" y="3234" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2) AND AnyFailed]</text>
+<rect x="4544" y="3030" width="942" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="5015" y="3084" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2) AND AnyFailed]</text>
 </svg>

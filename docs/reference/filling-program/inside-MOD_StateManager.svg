@@ -1,897 +1,897 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="5803" height="1145" viewBox="150 894 29013 5726" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="150" y="894" width="29013" height="5726" fill="#ffffff"/>
-<text x="2185" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Ids</text>
-<rect x="1750" y="1320" width="870" height="1380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1750" y="1100" width="870" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1795" y="1250" width="780" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="2185" y="1320" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateIds</text>
-<polygon points="1760,1155 1792,1175 1760,1195" fill="#b5452b"/>
-<text x="1805" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="2578,1155 2610,1175 2578,1195" fill="#b5452b"/>
-<text x="2565" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<rect x="1762" y="1384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="1805" y="1420" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="1762" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="1805" y="1520" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
-<rect x="2576" y="1384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1420" font-size="58" text-anchor="end" fill="#1f2430">IdReset</text>
-<rect x="2576" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1520" font-size="58" text-anchor="end" fill="#1f2430">IdStart</text>
-<rect x="2576" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1620" font-size="58" text-anchor="end" fill="#1f2430">IdStop</text>
-<rect x="2576" y="1684" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1720" font-size="58" text-anchor="end" fill="#1f2430">IdAbort</text>
-<rect x="2576" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1820" font-size="58" text-anchor="end" fill="#1f2430">IdClear</text>
-<rect x="2576" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="1920" font-size="58" text-anchor="end" fill="#1f2430">IdPub</text>
-<rect x="2576" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2020" font-size="58" text-anchor="end" fill="#1f2430">IdState</text>
-<rect x="2576" y="2084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2120" font-size="58" text-anchor="end" fill="#1f2430">IdQuery</text>
-<rect x="2576" y="2184" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2220" font-size="58" text-anchor="end" fill="#1f2430">IdAct</text>
-<rect x="2576" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2320" font-size="58" text-anchor="end" fill="#1f2430">IdSetMode</text>
-<rect x="2576" y="2384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2420" font-size="58" text-anchor="end" fill="#1f2430">IdPubMode</text>
-<rect x="2576" y="2484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2520" font-size="58" text-anchor="end" fill="#1f2430">IdMode</text>
-<rect x="2576" y="2584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2565" y="2620" font-size="58" text-anchor="end" fill="#1f2430">IdModeQuery</text>
-<rect x="1557" y="1137" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1641" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">INIT</text>
-<rect x="2645" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2809" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Owner.INIT</text>
-<rect x="1504" y="1362" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1614" y="1417" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
-<rect x="1504" y="1462" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1614" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaRoot</text>
-<rect x="2645" y="1362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2783" y="1417" font-size="48" text-anchor="middle" fill="#6b7280">Reset.ID</text>
-<rect x="2645" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2783" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Start.ID</text>
-<rect x="2645" y="1562" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2769" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Stop.ID</text>
-<rect x="2645" y="1662" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2783" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Abort.ID</text>
-<rect x="2645" y="1762" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2783" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Clear.ID</text>
-<rect x="2645" y="2262" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2809" y="2317" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.ID</text>
-<rect x="2645" y="2362" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2836" y="2417" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.ID</text>
-<rect x="2645" y="2462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2809" y="2517" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.ID</text>
-<rect x="2645" y="2562" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2877" y="2617" font-size="48" text-anchor="middle" fill="#6b7280">SubModeQuery.ID</text>
-<rect x="2645" y="1862" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2783" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.ID</text>
-<rect x="2645" y="1962" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2823" y="2017" font-size="48" text-anchor="middle" fill="#6b7280">PubState.ID</text>
-<rect x="2645" y="2062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2823" y="2117" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.ID</text>
-<rect x="2645" y="2162" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2796" y="2217" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.ID</text>
-<text x="4845" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Owner</text>
-<rect x="4380" y="1420" width="930" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4380" y="1100" width="930" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4425" y="1350" width="840" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="4845" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">MOD_OwnerView</text>
-<polygon points="4390,1155 4422,1175 4390,1195" fill="#b5452b"/>
-<text x="4435" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="5268,1155 5300,1175 5268,1195" fill="#b5452b"/>
-<text x="5255" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="5268,1255 5300,1275 5268,1295" fill="#b5452b"/>
-<text x="5255" y="1295" font-size="58" text-anchor="end" fill="#1f2430">CHG</text>
-<rect x="4392" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="4435" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="5266" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5255" y="1520" font-size="58" text-anchor="end" fill="#1f2430">Owner</text>
-<rect x="4053" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4204" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Ids.INITO</text>
-<rect x="5335" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5499" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.INIT</text>
-<rect x="5335" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5553" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.OWNER_CHG</text>
-<rect x="4134" y="1462" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4244" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
-<rect x="5335" y="1462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5499" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Owner</text>
-<text x="7485" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Reset</text>
-<rect x="7110" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="7110" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="7155" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="7485" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
-<polygon points="7120,1155 7152,1175 7120,1195" fill="#b5452b"/>
-<text x="7165" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="7120,1255 7152,1275 7120,1295" fill="#b5452b"/>
-<text x="7165" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="7818,1155 7850,1175 7818,1195" fill="#b5452b"/>
-<text x="7805" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="7818,1255 7850,1275 7818,1295" fill="#b5452b"/>
-<text x="7805" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="7122" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7165" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="7122" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7165" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="7122" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7165" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="7122" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7165" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="7816" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7805" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="7816" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7805" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="7816" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7805" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="6729" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6907" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Owner.INITO</text>
-<rect x="7885" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8049" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Start.INIT</text>
-<rect x="7885" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8103" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RESET_REQ</text>
-<rect x="6649" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6867" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RESET_RSP</text>
-<rect x="6810" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6947" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="6729" y="1562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6907" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdReset</text>
-<rect x="7885" y="1662" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8143" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ResetSession</text>
-<rect x="6676" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6880" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="6702" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6894" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<text x="10135" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Start</text>
-<rect x="9760" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9760" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9805" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="10135" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
-<polygon points="9770,1155 9802,1175 9770,1195" fill="#b5452b"/>
-<text x="9815" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="9770,1255 9802,1275 9770,1295" fill="#b5452b"/>
-<text x="9815" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="10468,1155 10500,1175 10468,1195" fill="#b5452b"/>
-<text x="10455" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="10468,1255 10500,1275 10468,1295" fill="#b5452b"/>
-<text x="10455" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="9772" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="9815" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="9772" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="9815" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="9772" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="9815" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="9772" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="9815" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="10466" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="10455" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="10466" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="10455" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="10466" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="10455" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="9379" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9557" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.INITO</text>
-<rect x="10535" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10686" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Stop.INIT</text>
-<rect x="10535" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10753" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.START_REQ</text>
-<rect x="9299" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9517" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.START_RSP</text>
-<rect x="9460" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9597" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="9379" y="1562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9557" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdStart</text>
-<rect x="10535" y="1662" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10793" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.StartSession</text>
-<rect x="9326" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9530" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="9352" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9544" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<text x="4875" y="2572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Stop</text>
-<rect x="4500" y="2920" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4500" y="2600" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4545" y="2850" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="4875" y="2920" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
-<polygon points="4510,2655 4542,2675 4510,2695" fill="#b5452b"/>
-<text x="4555" y="2695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="4510,2755 4542,2775 4510,2795" fill="#b5452b"/>
-<text x="4555" y="2795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="5208,2655 5240,2675 5208,2695" fill="#b5452b"/>
-<text x="5195" y="2695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="5208,2755 5240,2775 5208,2795" fill="#b5452b"/>
-<text x="5195" y="2795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="4512" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="4555" y="3020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="4512" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="4555" y="3120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="4512" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="4555" y="3220" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="4512" y="3284" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="4555" y="3320" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="5206" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="5195" y="3020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="5206" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5195" y="3120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="5206" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="5195" y="3220" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="4119" y="2637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4297" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Start.INITO</text>
-<rect x="5275" y="2637" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5439" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Abort.INIT</text>
-<rect x="5275" y="2737" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5480" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.STOP_REQ</text>
-<rect x="4066" y="2737" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4270" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.STOP_RSP</text>
-<rect x="4200" y="2962" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4337" y="3017" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="4146" y="3062" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4311" y="3117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdStop</text>
-<rect x="5275" y="3162" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5520" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.StopSession</text>
-<rect x="4066" y="3162" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4270" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="4092" y="3262" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4284" y="3317" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<text x="7545" y="2572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Abort</text>
-<rect x="7170" y="2920" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="7170" y="2600" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="7215" y="2850" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="7545" y="2920" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
-<polygon points="7180,2655 7212,2675 7180,2695" fill="#b5452b"/>
-<text x="7225" y="2695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="7180,2755 7212,2775 7180,2795" fill="#b5452b"/>
-<text x="7225" y="2795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="7878,2655 7910,2675 7878,2695" fill="#b5452b"/>
-<text x="7865" y="2695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="7878,2755 7910,2775 7878,2795" fill="#b5452b"/>
-<text x="7865" y="2795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="7182" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7225" y="3020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="7182" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7225" y="3120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="7182" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7225" y="3220" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="7182" y="3284" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7225" y="3320" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="7876" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7865" y="3020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="7876" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7865" y="3120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="7876" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="7865" y="3220" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="6816" y="2637" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6981" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Stop.INITO</text>
-<rect x="7945" y="2637" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8109" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Clear.INIT</text>
-<rect x="7945" y="2737" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8163" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ABORT_REQ</text>
-<rect x="6709" y="2737" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6927" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ABORT_RSP</text>
-<rect x="6870" y="2962" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="7007" y="3017" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="6789" y="3062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6967" y="3117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdAbort</text>
-<rect x="7945" y="3162" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8203" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.AbortSession</text>
-<rect x="6736" y="3162" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6940" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="6762" y="3262" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6954" y="3317" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<text x="10255" y="2572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Clear</text>
-<rect x="9880" y="2920" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9880" y="2600" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9925" y="2850" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="10255" y="2920" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
-<polygon points="9890,2655 9922,2675 9890,2695" fill="#b5452b"/>
-<text x="9935" y="2695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="9890,2755 9922,2775 9890,2795" fill="#b5452b"/>
-<text x="9935" y="2795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="10588,2655 10620,2675 10588,2695" fill="#b5452b"/>
-<text x="10575" y="2695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="10588,2755 10620,2775 10588,2795" fill="#b5452b"/>
-<text x="10575" y="2795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="9892" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="9935" y="3020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="9892" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="9935" y="3120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="9892" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="9935" y="3220" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="9892" y="3284" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="9935" y="3320" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="10586" y="2984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="10575" y="3020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="10586" y="3084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="10575" y="3120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="10586" y="3184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="10575" y="3220" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="9499" y="2637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9677" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Abort.INITO</text>
-<rect x="10655" y="2637" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10846" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.INIT</text>
-<rect x="10655" y="2737" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10873" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.CLEAR_REQ</text>
-<rect x="9419" y="2737" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9637" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.CLEAR_RSP</text>
-<rect x="9580" y="2962" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9717" y="3017" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="9499" y="3062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9677" y="3117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdClear</text>
-<rect x="10655" y="3162" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10913" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ClearSession</text>
-<rect x="9446" y="3162" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9650" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="9472" y="3262" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9664" y="3317" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<text x="19595" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SetMode</text>
-<rect x="19220" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="19220" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="19265" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="19595" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_2</text>
-<polygon points="19230,1155 19262,1175 19230,1195" fill="#b5452b"/>
-<text x="19275" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="19230,1255 19262,1275 19230,1295" fill="#b5452b"/>
-<text x="19275" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="19928,1155 19960,1175 19928,1195" fill="#b5452b"/>
-<text x="19915" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="19928,1255 19960,1275 19928,1295" fill="#b5452b"/>
-<text x="19915" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="19232" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="19275" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="19232" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="19275" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="19232" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="19275" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="19232" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="19275" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
-<rect x="19926" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="19915" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="19926" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="19915" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="19926" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="19915" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="19926" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="19915" y="1820" font-size="58" text-anchor="end" fill="#1f2430">RD_2</text>
-<rect x="18839" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="19017" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Clear.INITO</text>
-<rect x="19995" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="20159" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.INIT</text>
-<rect x="19995" y="1237" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="20240" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SETMODE_REQ</text>
-<rect x="18705" y="1237" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="18950" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SETMODE_RSP</text>
-<rect x="18920" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="19057" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="18786" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="18990" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
-<rect x="18812" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="19004" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
-<rect x="18786" y="1562" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="18990" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdSetMode</text>
-<rect x="19995" y="1662" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="20280" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SetModeSession</text>
-<rect x="19995" y="1762" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="20267" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RequestedMode</text>
-<text x="16888" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Gate</text>
-<rect x="16275" y="2420" width="1225" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="16275" y="1100" width="1225" height="1280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="16320" y="2350" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="16888" y="2420" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateGate</text>
-<polygon points="16285,1155 16317,1175 16285,1195" fill="#b5452b"/>
-<text x="16330" y="1195" font-size="58" text-anchor="start" fill="#1f2430">RESET_REQ</text>
-<polygon points="16285,1255 16317,1275 16285,1295" fill="#b5452b"/>
-<text x="16330" y="1295" font-size="58" text-anchor="start" fill="#1f2430">START_REQ</text>
-<polygon points="16285,1355 16317,1375 16285,1395" fill="#b5452b"/>
-<text x="16330" y="1395" font-size="58" text-anchor="start" fill="#1f2430">STOP_REQ</text>
-<polygon points="16285,1455 16317,1475 16285,1495" fill="#b5452b"/>
-<text x="16330" y="1495" font-size="58" text-anchor="start" fill="#1f2430">ABORT_REQ</text>
-<polygon points="16285,1555 16317,1575 16285,1595" fill="#b5452b"/>
-<text x="16330" y="1595" font-size="58" text-anchor="start" fill="#1f2430">CLEAR_REQ</text>
-<polygon points="16285,1655 16317,1675 16285,1695" fill="#b5452b"/>
-<text x="16330" y="1695" font-size="58" text-anchor="start" fill="#1f2430">SETMODE_REQ</text>
-<polygon points="16285,1755 16317,1775 16285,1795" fill="#b5452b"/>
-<text x="16330" y="1795" font-size="58" text-anchor="start" fill="#1f2430">OWNER_CHG</text>
-<polygon points="16285,1855 16317,1875 16285,1895" fill="#b5452b"/>
-<text x="16330" y="1895" font-size="58" text-anchor="start" fill="#1f2430">STATE_CHG</text>
-<polygon points="17458,1155 17490,1175 17458,1195" fill="#b5452b"/>
-<text x="17445" y="1195" font-size="58" text-anchor="end" fill="#1f2430">RESET_RSP</text>
-<polygon points="17458,1255 17490,1275 17458,1295" fill="#b5452b"/>
-<text x="17445" y="1295" font-size="58" text-anchor="end" fill="#1f2430">START_RSP</text>
-<polygon points="17458,1355 17490,1375 17458,1395" fill="#b5452b"/>
-<text x="17445" y="1395" font-size="58" text-anchor="end" fill="#1f2430">STOP_RSP</text>
-<polygon points="17458,1455 17490,1475 17458,1495" fill="#b5452b"/>
-<text x="17445" y="1495" font-size="58" text-anchor="end" fill="#1f2430">ABORT_RSP</text>
-<polygon points="17458,1555 17490,1575 17458,1595" fill="#b5452b"/>
-<text x="17445" y="1595" font-size="58" text-anchor="end" fill="#1f2430">CLEAR_RSP</text>
-<polygon points="17458,1655 17490,1675 17458,1695" fill="#b5452b"/>
-<text x="17445" y="1695" font-size="58" text-anchor="end" fill="#1f2430">GO_RESET</text>
-<polygon points="17458,1755 17490,1775 17458,1795" fill="#b5452b"/>
-<text x="17445" y="1795" font-size="58" text-anchor="end" fill="#1f2430">GO_START</text>
-<polygon points="17458,1855 17490,1875 17458,1895" fill="#b5452b"/>
-<text x="17445" y="1895" font-size="58" text-anchor="end" fill="#1f2430">GO_STOP</text>
-<polygon points="17458,1955 17490,1975 17458,1995" fill="#b5452b"/>
-<text x="17445" y="1995" font-size="58" text-anchor="end" fill="#1f2430">GO_ABORT</text>
-<polygon points="17458,2055 17490,2075 17458,2095" fill="#b5452b"/>
-<text x="17445" y="2095" font-size="58" text-anchor="end" fill="#1f2430">GO_CLEAR</text>
-<polygon points="17458,2155 17490,2175 17458,2195" fill="#b5452b"/>
-<text x="17445" y="2195" font-size="58" text-anchor="end" fill="#1f2430">SETMODE_RSP</text>
-<polygon points="17458,2255 17490,2275 17458,2295" fill="#b5452b"/>
-<text x="17445" y="2295" font-size="58" text-anchor="end" fill="#1f2430">MODE_CHG</text>
-<rect x="16287" y="2484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="2520" font-size="58" text-anchor="start" fill="#1f2430">ResetSession</text>
-<rect x="16287" y="2584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="2620" font-size="58" text-anchor="start" fill="#1f2430">StartSession</text>
-<rect x="16287" y="2684" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="2720" font-size="58" text-anchor="start" fill="#1f2430">StopSession</text>
-<rect x="16287" y="2784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="2820" font-size="58" text-anchor="start" fill="#1f2430">AbortSession</text>
-<rect x="16287" y="2884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="2920" font-size="58" text-anchor="start" fill="#1f2430">ClearSession</text>
-<rect x="16287" y="2984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="3020" font-size="58" text-anchor="start" fill="#1f2430">SetModeSession</text>
-<rect x="16287" y="3084" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="16330" y="3120" font-size="58" text-anchor="start" fill="#1f2430">RequestedMode</text>
-<rect x="16287" y="3184" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="16330" y="3220" font-size="58" text-anchor="start" fill="#1f2430">Owner</text>
-<rect x="16287" y="3284" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="16330" y="3320" font-size="58" text-anchor="start" fill="#1f2430">State</text>
-<rect x="17456" y="2484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="17445" y="2520" font-size="58" text-anchor="end" fill="#1f2430">Accepted</text>
-<rect x="17456" y="2584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="17445" y="2620" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<rect x="17456" y="2684" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="17445" y="2720" font-size="58" text-anchor="end" fill="#1f2430">Mode</text>
-<rect x="15948" y="1737" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1792" font-size="48" text-anchor="middle" fill="#6b7280">Owner.CHG</text>
-<rect x="15948" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.IND</text>
-<rect x="17525" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17676" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.RSP</text>
-<rect x="17525" y="1637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17703" y="1692" font-size="48" text-anchor="middle" fill="#6b7280">Logic.RESET</text>
-<rect x="15948" y="1237" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Start.IND</text>
-<rect x="17525" y="1237" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17676" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Start.RSP</text>
-<rect x="17525" y="1737" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17703" y="1792" font-size="48" text-anchor="middle" fill="#6b7280">Logic.START</text>
-<rect x="15975" y="1337" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16112" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Stop.IND</text>
-<rect x="17525" y="1337" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17663" y="1392" font-size="48" text-anchor="middle" fill="#6b7280">Stop.RSP</text>
-<rect x="17525" y="1837" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17689" y="1892" font-size="48" text-anchor="middle" fill="#6b7280">Logic.STOP</text>
-<rect x="15948" y="1437" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">Abort.IND</text>
-<rect x="17525" y="1437" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17676" y="1492" font-size="48" text-anchor="middle" fill="#6b7280">Abort.RSP</text>
-<rect x="17525" y="1937" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17703" y="1992" font-size="48" text-anchor="middle" fill="#6b7280">Logic.ABORT</text>
-<rect x="15948" y="1537" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">Clear.IND</text>
-<rect x="17525" y="1537" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17676" y="1592" font-size="48" text-anchor="middle" fill="#6b7280">Clear.RSP</text>
-<rect x="17525" y="2037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17703" y="2092" font-size="48" text-anchor="middle" fill="#6b7280">Logic.CLEAR</text>
-<rect x="15894" y="1637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16072" y="1692" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.IND</text>
-<rect x="17525" y="2137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17703" y="2192" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RSP</text>
-<rect x="17525" y="2237" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17582" y="2292" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
-<rect x="15948" y="1837" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="1892" font-size="48" text-anchor="middle" fill="#6b7280">Logic.CNF</text>
-<rect x="15894" y="3162" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16072" y="3217" font-size="48" text-anchor="middle" fill="#6b7280">Owner.Owner</text>
-<rect x="15921" y="2462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16086" y="2517" font-size="48" text-anchor="middle" fill="#6b7280">Reset.RD_1</text>
-<rect x="17525" y="2462" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17582" y="2517" font-size="48" text-anchor="middle" fill="#6b7280">×6</text>
-<rect x="17525" y="2562" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17582" y="2617" font-size="48" text-anchor="middle" fill="#6b7280">×6</text>
-<rect x="15921" y="2562" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16086" y="2617" font-size="48" text-anchor="middle" fill="#6b7280">Start.RD_1</text>
-<rect x="15948" y="2662" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16099" y="2717" font-size="48" text-anchor="middle" fill="#6b7280">Stop.RD_1</text>
-<rect x="15921" y="2762" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16086" y="2817" font-size="48" text-anchor="middle" fill="#6b7280">Abort.RD_1</text>
-<rect x="15921" y="2862" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16086" y="2917" font-size="48" text-anchor="middle" fill="#6b7280">Clear.RD_1</text>
-<rect x="15867" y="2962" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16059" y="3017" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RD_1</text>
-<rect x="15867" y="3062" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16059" y="3117" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RD_2</text>
-<rect x="17525" y="2662" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="17582" y="2717" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
-<rect x="15894" y="3262" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="16072" y="3317" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
-<text x="13612" y="2572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Logic</text>
-<rect x="12910" y="3820" width="1405" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="12910" y="2600" width="1405" height="1180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="12955" y="3750" width="1315" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="13612" y="3820" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateLogic</text>
-<polygon points="12920,2655 12952,2675 12920,2695" fill="#b5452b"/>
-<text x="12965" y="2695" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
-<polygon points="12920,2755 12952,2775 12920,2795" fill="#b5452b"/>
-<text x="12965" y="2795" font-size="58" text-anchor="start" fill="#1f2430">START</text>
-<polygon points="12920,2855 12952,2875 12920,2895" fill="#b5452b"/>
-<text x="12965" y="2895" font-size="58" text-anchor="start" fill="#1f2430">STOP</text>
-<polygon points="12920,2955 12952,2975 12920,2995" fill="#b5452b"/>
-<text x="12965" y="2995" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
-<polygon points="12920,3055 12952,3075 12920,3095" fill="#b5452b"/>
-<text x="12965" y="3095" font-size="58" text-anchor="start" fill="#1f2430">CLEAR</text>
-<polygon points="12920,3155 12952,3175 12920,3195" fill="#b5452b"/>
-<text x="12965" y="3195" font-size="58" text-anchor="start" fill="#1f2430">ACT</text>
-<polygon points="12920,3255 12952,3275 12920,3295" fill="#b5452b"/>
-<text x="12965" y="3295" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_DONE</text>
-<polygon points="12920,3355 12952,3375 12920,3395" fill="#b5452b"/>
-<text x="12965" y="3395" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_FAILED</text>
-<polygon points="12920,3455 12952,3475 12920,3495" fill="#b5452b"/>
-<text x="12965" y="3495" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_DONE</text>
-<polygon points="12920,3555 12952,3575 12920,3595" fill="#b5452b"/>
-<text x="12965" y="3595" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_FAILED</text>
-<polygon points="12920,3655 12952,3675 12920,3695" fill="#b5452b"/>
-<text x="12965" y="3695" font-size="58" text-anchor="start" fill="#1f2430">STOP_TIMEOUT</text>
-<polygon points="14273,2655 14305,2675 14273,2695" fill="#b5452b"/>
-<text x="14260" y="2695" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
-<polygon points="14273,2755 14305,2775 14273,2795" fill="#b5452b"/>
-<text x="14260" y="2795" font-size="58" text-anchor="end" fill="#1f2430">RUN_RESETTING</text>
-<polygon points="14273,2855 14305,2875 14273,2895" fill="#b5452b"/>
-<text x="14260" y="2895" font-size="58" text-anchor="end" fill="#1f2430">RUN_STOPPING</text>
-<polygon points="14273,2955 14305,2975 14273,2995" fill="#b5452b"/>
-<text x="14260" y="2995" font-size="58" text-anchor="end" fill="#1f2430">WD_START</text>
-<polygon points="14273,3055 14305,3075 14273,3095" fill="#b5452b"/>
-<text x="14260" y="3095" font-size="58" text-anchor="end" fill="#1f2430">WD_STOP</text>
-<rect x="12922" y="3884" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="12965" y="3920" font-size="58" text-anchor="start" fill="#1f2430">AllIdle</text>
-<rect x="14271" y="3884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="14260" y="3920" font-size="58" text-anchor="end" fill="#1f2430">State</text>
-<rect x="12476" y="2637" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_RESET</text>
-<rect x="12476" y="2737" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_START</text>
-<rect x="12502" y="2837" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12694" y="2892" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_STOP</text>
-<rect x="12476" y="2937" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="2992" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_ABORT</text>
-<rect x="12476" y="3037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_CLEAR</text>
-<rect x="14340" y="2637" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14397" y="2692" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
-<rect x="12583" y="3137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12734" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Count.CHG</text>
-<rect x="14340" y="2937" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14478" y="2992" font-size="48" text-anchor="middle" fill="#6b7280">Wd.START</text>
-<rect x="14340" y="3037" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14464" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Wd.STOP</text>
-<rect x="12691" y="3637" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12788" y="3692" font-size="48" text-anchor="middle" fill="#6b7280">Wd.EO</text>
-<rect x="14340" y="2737" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14545" y="2792" font-size="48" text-anchor="middle" fill="#6b7280">RUN_RESETTING</text>
-<rect x="14340" y="2837" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14531" y="2892" font-size="48" text-anchor="middle" fill="#6b7280">RUN_STOPPING</text>
-<rect x="12449" y="3237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12667" y="3292" font-size="48" text-anchor="middle" fill="#6b7280">RESETTING_DONE</text>
-<rect x="12395" y="3337" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12640" y="3392" font-size="48" text-anchor="middle" fill="#6b7280">RESETTING_FAILED</text>
-<rect x="12476" y="3437" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="3492" font-size="48" text-anchor="middle" fill="#6b7280">STOPPING_DONE</text>
-<rect x="12422" y="3537" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12653" y="3592" font-size="48" text-anchor="middle" fill="#6b7280">STOPPING_FAILED</text>
-<rect x="14340" y="3862" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="14397" y="3917" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
-<rect x="12476" y="3862" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12680" y="3917" font-size="48" text-anchor="middle" fill="#6b7280">Count.AllIdle</text>
-<text x="2175" y="4972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubUa</text>
-<rect x="1830" y="5320" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1830" y="5000" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1875" y="5250" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="2175" y="5320" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
-<polygon points="1840,5055 1872,5075 1840,5095" fill="#b5452b"/>
-<text x="1885" y="5095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="1840,5155 1872,5175 1840,5195" fill="#b5452b"/>
-<text x="1885" y="5195" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
-<polygon points="2478,5055 2510,5075 2478,5095" fill="#b5452b"/>
-<text x="2465" y="5095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="2478,5155 2510,5175 2478,5195" fill="#b5452b"/>
-<text x="2465" y="5195" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
-<rect x="1842" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="1885" y="5420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="1842" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="1885" y="5520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="1842" y="5584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="1885" y="5620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="2476" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="2465" y="5420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="2476" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2465" y="5520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="1396" y="5037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1600" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.INITO</text>
-<rect x="2545" y="5037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2750" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">PubState.INIT</text>
-<rect x="1691" y="5137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1748" y="5192" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
-<rect x="1530" y="5362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1667" y="5417" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="1503" y="5462" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1654" y="5517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdPub</text>
-<rect x="1449" y="5562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1627" y="5617" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
-<text x="4565" y="4972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubState</text>
-<rect x="4220" y="5320" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4220" y="5000" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4265" y="5250" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="4565" y="5320" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
-<polygon points="4230,5055 4262,5075 4230,5095" fill="#b5452b"/>
-<text x="4275" y="5095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="4230,5155 4262,5175 4230,5195" fill="#b5452b"/>
-<text x="4275" y="5195" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
-<polygon points="4868,5055 4900,5075 4868,5095" fill="#b5452b"/>
-<text x="4855" y="5095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="4868,5155 4900,5175 4868,5195" fill="#b5452b"/>
-<text x="4855" y="5195" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
-<rect x="4232" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="4275" y="5420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="4232" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="4275" y="5520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="4232" y="5584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="4275" y="5620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="4866" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="4855" y="5420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="4866" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="4855" y="5520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="3839" y="5037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4017" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.INITO</text>
-<rect x="4935" y="5037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5140" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.INIT</text>
-<rect x="4081" y="5137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4138" y="5192" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
-<rect x="3839" y="5462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4017" y="5517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdState</text>
-<rect x="3839" y="5562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4017" y="5617" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
-<text x="4190" y="5417" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="7395" y="4972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubQuery</text>
-<rect x="6990" y="5320" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="6990" y="5000" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="7035" y="5250" width="720" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="7395" y="5320" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_0</text>
-<polygon points="7000,5055 7032,5075 7000,5095" fill="#b5452b"/>
-<text x="7045" y="5095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="7000,5155 7032,5175 7000,5195" fill="#b5452b"/>
-<text x="7045" y="5195" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="7758,5055 7790,5075 7758,5095" fill="#b5452b"/>
-<text x="7745" y="5095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="7758,5155 7790,5175 7758,5195" fill="#b5452b"/>
-<text x="7745" y="5195" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="7002" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7045" y="5420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="7002" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7045" y="5520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="7756" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="7745" y="5420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="7756" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="7745" y="5520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="6529" y="5037" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6747" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">PubState.INITO</text>
-<rect x="7825" y="5037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8003" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.INIT</text>
-<rect x="7825" y="5137" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8016" y="5192" font-size="48" text-anchor="middle" fill="#6b7280">PubState.REQ</text>
-<rect x="6609" y="5462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6787" y="5517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdQuery</text>
-<text x="6960" y="5417" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="10045" y="4972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubAct</text>
-<rect x="9640" y="5320" width="810" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9640" y="5000" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="9685" y="5250" width="720" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="10045" y="5320" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_1</text>
-<polygon points="9650,5055 9682,5075 9650,5095" fill="#b5452b"/>
-<text x="9695" y="5095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="9650,5155 9682,5175 9650,5195" fill="#b5452b"/>
-<text x="9695" y="5195" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="10408,5055 10440,5075 10408,5095" fill="#b5452b"/>
-<text x="10395" y="5095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="10408,5155 10440,5175 10408,5195" fill="#b5452b"/>
-<text x="10395" y="5195" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="9652" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="9695" y="5420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="9652" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="9695" y="5520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="10406" y="5384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="10395" y="5420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="10406" y="5484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="10395" y="5520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="10406" y="5584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="10395" y="5620" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
-<rect x="9179" y="5037" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9397" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.INITO</text>
-<rect x="10475" y="5037" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10693" y="5092" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.INIT</text>
-<rect x="10475" y="5137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10626" y="5192" font-size="48" text-anchor="middle" fill="#6b7280">Count.ACT</text>
-<rect x="9313" y="5462" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9464" y="5517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdAct</text>
-<rect x="10475" y="5562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10653" y="5617" font-size="48" text-anchor="middle" fill="#6b7280">Count.Delta</text>
-<text x="9610" y="5417" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="22355" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubModeUa</text>
-<rect x="22010" y="1420" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="22010" y="1100" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="22055" y="1350" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="22355" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
-<polygon points="22020,1155 22052,1175 22020,1195" fill="#b5452b"/>
-<text x="22065" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="22020,1255 22052,1275 22020,1295" fill="#b5452b"/>
-<text x="22065" y="1295" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
-<polygon points="22658,1155 22690,1175 22658,1195" fill="#b5452b"/>
-<text x="22645" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="22658,1255 22690,1275 22658,1295" fill="#b5452b"/>
-<text x="22645" y="1295" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
-<rect x="22022" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="22065" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="22022" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="22065" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="22022" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="22065" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="22656" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="22645" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="22656" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="22645" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="21602" y="1137" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="21794" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.INITO</text>
-<rect x="22725" y="1137" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="22916" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.INIT</text>
-<rect x="21871" y="1237" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="21928" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
-<rect x="21710" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="21847" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
-<rect x="21576" y="1562" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="21780" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdPubMode</text>
-<rect x="21683" y="1662" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="21834" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Mode</text>
-<text x="24725" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubMode</text>
-<rect x="24380" y="1420" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="24380" y="1100" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="24425" y="1350" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="24725" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
-<polygon points="24390,1155 24422,1175 24390,1195" fill="#b5452b"/>
-<text x="24435" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="24390,1255 24422,1275 24390,1295" fill="#b5452b"/>
-<text x="24435" y="1295" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
-<polygon points="25028,1155 25060,1175 25028,1195" fill="#b5452b"/>
-<text x="25015" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="25028,1255 25060,1275 25028,1295" fill="#b5452b"/>
-<text x="25015" y="1295" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
-<rect x="24392" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="24435" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="24392" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="24435" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="24392" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
-<text x="24435" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
-<rect x="25026" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="25015" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="25026" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="25015" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="23892" y="1137" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="24123" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.INITO</text>
-<rect x="25095" y="1137" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="25353" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">SubModeQuery.INIT</text>
-<rect x="24241" y="1237" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="24298" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
-<rect x="24026" y="1562" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="24191" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdMode</text>
-<rect x="24053" y="1662" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="24204" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Mode</text>
-<text x="24350" y="1517" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="27385" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubModeQuery</text>
-<rect x="26950" y="1420" width="870" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="26950" y="1100" width="870" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="26995" y="1350" width="780" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="27385" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_0</text>
-<polygon points="26960,1155 26992,1175 26960,1195" fill="#b5452b"/>
-<text x="27005" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="26960,1255 26992,1275 26960,1295" fill="#b5452b"/>
-<text x="27005" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
-<polygon points="27778,1155 27810,1175 27778,1195" fill="#b5452b"/>
-<text x="27765" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="27778,1255 27810,1275 27778,1295" fill="#b5452b"/>
-<text x="27765" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
-<rect x="26962" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="27005" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
-<rect x="26962" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="27005" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
-<rect x="27776" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="27765" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
-<rect x="27776" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="27765" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
-<rect x="26516" y="1137" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="26720" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.INITO</text>
-<rect x="27845" y="1137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="27902" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">×5</text>
-<rect x="27845" y="1237" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="28023" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.REQ</text>
-<rect x="26462" y="1562" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="26693" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdModeQuery</text>
-<text x="26920" y="1517" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="2175" y="5972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Count</text>
-<rect x="1590" y="6220" width="1170" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1590" y="6000" width="1170" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1635" y="6150" width="1080" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="2175" y="6220" font-size="58" text-anchor="middle" fill="#1f2430">MOD_ActivityCount</text>
-<polygon points="1600,6055 1632,6075 1600,6095" fill="#b5452b"/>
-<text x="1645" y="6095" font-size="58" text-anchor="start" fill="#1f2430">ACT</text>
-<polygon points="2718,6055 2750,6075 2718,6095" fill="#b5452b"/>
-<text x="2705" y="6095" font-size="58" text-anchor="end" fill="#1f2430">CHG</text>
-<rect x="1602" y="6284" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="1645" y="6320" font-size="58" text-anchor="start" fill="#1f2430">Delta</text>
-<rect x="2716" y="6284" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="2705" y="6320" font-size="58" text-anchor="end" fill="#1f2430">Active</text>
-<rect x="2716" y="6384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="2705" y="6420" font-size="58" text-anchor="end" fill="#1f2430">AllIdle</text>
-<rect x="1236" y="6037" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1401" y="6092" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.IND</text>
-<rect x="2785" y="6037" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2936" y="6092" font-size="48" text-anchor="middle" fill="#6b7280">Logic.ACT</text>
-<rect x="1209" y="6262" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1387" y="6317" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.RD_1</text>
-<rect x="2785" y="6362" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2990" y="6417" font-size="48" text-anchor="middle" fill="#6b7280">Logic.AllIdle</text>
-<text x="4865" y="5972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Wd</text>
-<rect x="4580" y="6320" width="570" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4580" y="6000" width="570" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4625" y="6250" width="480" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="4865" y="6320" font-size="58" text-anchor="middle" fill="#1f2430">E_DELAY</text>
-<polygon points="4590,6055 4622,6075 4590,6095" fill="#b5452b"/>
-<text x="4635" y="6095" font-size="58" text-anchor="start" fill="#1f2430">START</text>
-<polygon points="4590,6155 4622,6175 4590,6195" fill="#b5452b"/>
-<text x="4635" y="6195" font-size="58" text-anchor="start" fill="#1f2430">STOP</text>
-<polygon points="5108,6055 5140,6075 5108,6095" fill="#b5452b"/>
-<text x="5095" y="6095" font-size="58" text-anchor="end" fill="#1f2430">EO</text>
-<rect x="4592" y="6384" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="4635" y="6420" font-size="58" text-anchor="start" fill="#1f2430">DT</text>
-<rect x="4119" y="6037" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4337" y="6092" font-size="48" text-anchor="middle" fill="#6b7280">Logic.WD_START</text>
-<rect x="4146" y="6137" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4350" y="6192" font-size="48" text-anchor="middle" fill="#6b7280">Logic.WD_STOP</text>
-<rect x="5175" y="6037" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5447" y="6092" font-size="48" text-anchor="middle" fill="#6b7280">Logic.STOP_TIMEOUT</text>
-<rect x="4199" y="6362" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4377" y="6417" font-size="48" text-anchor="middle" fill="#6b7280">StopTimeout</text>
-<rect x="270" y="1014" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="290,1034 320,1054 290,1074" fill="#b5452b"/>
-<text x="335" y="1074" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<rect x="270" y="1114" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="290,1134 320,1154 290,1174" fill="#b5452b"/>
-<text x="335" y="1174" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_DONE</text>
-<rect x="270" y="1214" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="290,1234 320,1254 290,1274" fill="#b5452b"/>
-<text x="335" y="1274" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_FAILED</text>
-<rect x="270" y="1314" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="290,1334 320,1354 290,1374" fill="#b5452b"/>
-<text x="335" y="1374" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_DONE</text>
-<rect x="270" y="1414" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="290,1434 320,1454 290,1474" fill="#b5452b"/>
-<text x="335" y="1474" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_FAILED</text>
-<rect x="270" y="1574" width="640" height="80" rx="12" fill="#ffffff" stroke="#7d3cb5" stroke-width="5"/>
-<rect x="290" y="1598" width="30" height="30" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="335" y="1634" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="270" y="1674" width="640" height="80" rx="12" fill="#ffffff" stroke="#7d3cb5" stroke-width="5"/>
-<rect x="290" y="1698" width="30" height="30" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="335" y="1734" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
-<rect x="270" y="1774" width="640" height="80" rx="12" fill="#ffffff" stroke="#2e8540" stroke-width="5"/>
-<rect x="290" y="1798" width="30" height="30" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="335" y="1834" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
-<rect x="270" y="1874" width="640" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
-<rect x="290" y="1898" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="335" y="1934" font-size="58" text-anchor="start" fill="#1f2430">StopTimeout</text>
-<rect x="28501" y="1014" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="28993,1034 29023,1054 28993,1074" fill="#b5452b"/>
-<text x="28978" y="1074" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<rect x="28501" y="1114" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="28993,1134 29023,1154 28993,1174" fill="#b5452b"/>
-<text x="28978" y="1174" font-size="58" text-anchor="end" fill="#1f2430">RUN_RESETTING</text>
-<rect x="28501" y="1214" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="28993,1234 29023,1254 28993,1274" fill="#b5452b"/>
-<text x="28978" y="1274" font-size="58" text-anchor="end" fill="#1f2430">RUN_STOPPING</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="3726" height="1265" viewBox="429 894 18628 6326" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="429" y="894" width="18628" height="6326" fill="#ffffff"/>
+<text x="2385" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Ids</text>
+<rect x="1950" y="1320" width="870" height="1380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1950" y="1100" width="870" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1995" y="1250" width="780" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2385" y="1320" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateIds</text>
+<polygon points="1960,1155 1992,1175 1960,1195" fill="#b5452b"/>
+<text x="2005" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2778,1155 2810,1175 2778,1195" fill="#b5452b"/>
+<text x="2765" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="1962" y="1384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2005" y="1420" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="1962" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2005" y="1520" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="2776" y="1384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1420" font-size="58" text-anchor="end" fill="#1f2430">IdReset</text>
+<rect x="2776" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1520" font-size="58" text-anchor="end" fill="#1f2430">IdStart</text>
+<rect x="2776" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1620" font-size="58" text-anchor="end" fill="#1f2430">IdStop</text>
+<rect x="2776" y="1684" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1720" font-size="58" text-anchor="end" fill="#1f2430">IdAbort</text>
+<rect x="2776" y="1784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1820" font-size="58" text-anchor="end" fill="#1f2430">IdClear</text>
+<rect x="2776" y="1884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="1920" font-size="58" text-anchor="end" fill="#1f2430">IdPub</text>
+<rect x="2776" y="1984" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2020" font-size="58" text-anchor="end" fill="#1f2430">IdState</text>
+<rect x="2776" y="2084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2120" font-size="58" text-anchor="end" fill="#1f2430">IdQuery</text>
+<rect x="2776" y="2184" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2220" font-size="58" text-anchor="end" fill="#1f2430">IdAct</text>
+<rect x="2776" y="2284" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2320" font-size="58" text-anchor="end" fill="#1f2430">IdSetMode</text>
+<rect x="2776" y="2384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2420" font-size="58" text-anchor="end" fill="#1f2430">IdPubMode</text>
+<rect x="2776" y="2484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2520" font-size="58" text-anchor="end" fill="#1f2430">IdMode</text>
+<rect x="2776" y="2584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2765" y="2620" font-size="58" text-anchor="end" fill="#1f2430">IdModeQuery</text>
+<rect x="1757" y="1137" width="168" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1841" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">INIT</text>
+<rect x="2845" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3009" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Owner.INIT</text>
+<rect x="1704" y="1362" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1814" y="1417" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
+<rect x="1704" y="1462" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1814" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaRoot</text>
+<rect x="2845" y="1362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="1417" font-size="48" text-anchor="middle" fill="#6b7280">Reset.ID</text>
+<rect x="2845" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Start.ID</text>
+<rect x="2845" y="1562" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2969" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Stop.ID</text>
+<rect x="2845" y="1662" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Abort.ID</text>
+<rect x="2845" y="1762" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Clear.ID</text>
+<rect x="2845" y="2262" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3009" y="2317" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.ID</text>
+<rect x="2845" y="2362" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3036" y="2417" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.ID</text>
+<rect x="2845" y="2462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3009" y="2517" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.ID</text>
+<rect x="2845" y="2562" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3077" y="2617" font-size="48" text-anchor="middle" fill="#6b7280">SubModeQuery.ID</text>
+<rect x="2845" y="1862" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="1917" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.ID</text>
+<rect x="2845" y="1962" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3023" y="2017" font-size="48" text-anchor="middle" fill="#6b7280">PubState.ID</text>
+<rect x="2845" y="2062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3023" y="2117" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.ID</text>
+<rect x="2845" y="2162" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2996" y="2217" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.ID</text>
+<text x="5065" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Owner</text>
+<rect x="4600" y="1420" width="930" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4600" y="1100" width="930" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4645" y="1350" width="840" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="5065" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">MOD_OwnerView</text>
+<polygon points="4610,1155 4642,1175 4610,1195" fill="#b5452b"/>
+<text x="4655" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="5488,1155 5520,1175 5488,1195" fill="#b5452b"/>
+<text x="5475" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="5488,1255 5520,1275 5488,1295" fill="#b5452b"/>
+<text x="5475" y="1295" font-size="58" text-anchor="end" fill="#1f2430">CHG</text>
+<rect x="4612" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4655" y="1520" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="5486" y="1484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="5475" y="1520" font-size="58" text-anchor="end" fill="#1f2430">Owner</text>
+<rect x="4273" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4424" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Ids.INITO</text>
+<rect x="5555" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5719" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.INIT</text>
+<rect x="5555" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5773" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.OWNER_CHG</text>
+<rect x="4354" y="1462" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4464" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
+<rect x="5555" y="1462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5719" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Owner</text>
+<text x="7665" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Reset</text>
+<rect x="7290" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7290" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7335" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="7665" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
+<polygon points="7300,1155 7332,1175 7300,1195" fill="#b5452b"/>
+<text x="7345" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="7300,1255 7332,1275 7300,1295" fill="#b5452b"/>
+<text x="7345" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="7998,1155 8030,1175 7998,1195" fill="#b5452b"/>
+<text x="7985" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="7998,1255 8030,1275 7998,1295" fill="#b5452b"/>
+<text x="7985" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="7302" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="7345" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="7302" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="7302" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="7345" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="7302" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="7345" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="7996" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="7985" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="7996" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7985" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="7996" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="7985" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="6909" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7087" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Owner.INITO</text>
+<rect x="8065" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8229" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Start.INIT</text>
+<rect x="8065" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8283" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RESET_REQ</text>
+<rect x="6829" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7047" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RESET_RSP</text>
+<rect x="6990" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7127" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="6909" y="1562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7087" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdReset</text>
+<rect x="8065" y="1662" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8323" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ResetSession</text>
+<rect x="6856" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7060" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="6882" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7074" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<text x="10830" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Start</text>
+<rect x="10455" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10455" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10500" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10830" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
+<polygon points="10465,1155 10497,1175 10465,1195" fill="#b5452b"/>
+<text x="10510" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="10465,1255 10497,1275 10465,1295" fill="#b5452b"/>
+<text x="10510" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="11163,1155 11195,1175 11163,1195" fill="#b5452b"/>
+<text x="11150" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="11163,1255 11195,1275 11163,1295" fill="#b5452b"/>
+<text x="11150" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="10467" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10510" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="10467" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10510" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="10467" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="10510" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="10467" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="10510" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="11161" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="11150" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="11161" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="11150" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="11161" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="11150" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="10074" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10252" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Reset.INITO</text>
+<rect x="11230" y="1137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11381" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Stop.INIT</text>
+<rect x="11230" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11448" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.START_REQ</text>
+<rect x="9994" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10212" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.START_RSP</text>
+<rect x="10155" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10292" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="10074" y="1562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10252" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdStart</text>
+<rect x="11230" y="1662" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11488" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.StartSession</text>
+<rect x="10021" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="10047" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10239" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<text x="14295" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Stop</text>
+<rect x="13920" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13920" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13965" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="14295" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
+<polygon points="13930,1155 13962,1175 13930,1195" fill="#b5452b"/>
+<text x="13975" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="13930,1255 13962,1275 13930,1295" fill="#b5452b"/>
+<text x="13975" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="14628,1155 14660,1175 14628,1195" fill="#b5452b"/>
+<text x="14615" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="14628,1255 14660,1275 14628,1295" fill="#b5452b"/>
+<text x="14615" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="13932" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="13975" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="13932" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="13975" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="13932" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="13975" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="13932" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="13975" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="14626" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="14615" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="14626" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="14615" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="14626" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="14615" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="13539" y="1137" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13717" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Start.INITO</text>
+<rect x="14695" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14859" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Abort.INIT</text>
+<rect x="14695" y="1237" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14900" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.STOP_REQ</text>
+<rect x="13486" y="1237" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13690" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.STOP_RSP</text>
+<rect x="13620" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13757" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="13566" y="1562" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13731" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdStop</text>
+<rect x="14695" y="1662" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14940" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.StopSession</text>
+<rect x="13486" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13690" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="13512" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13704" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<text x="16865" y="1072" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Abort</text>
+<rect x="16490" y="1420" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16490" y="1100" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16535" y="1350" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="16865" y="1420" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
+<polygon points="16500,1155 16532,1175 16500,1195" fill="#b5452b"/>
+<text x="16545" y="1195" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="16500,1255 16532,1275 16500,1295" fill="#b5452b"/>
+<text x="16545" y="1295" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="17198,1155 17230,1175 17198,1195" fill="#b5452b"/>
+<text x="17185" y="1195" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="17198,1255 17230,1275 17198,1295" fill="#b5452b"/>
+<text x="17185" y="1295" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="16502" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="16545" y="1520" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="16502" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="16545" y="1620" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="16502" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="16545" y="1720" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="16502" y="1784" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="16545" y="1820" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="17196" y="1484" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="17185" y="1520" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="17196" y="1584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="17185" y="1620" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="17196" y="1684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="17185" y="1720" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="16136" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16301" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Stop.INITO</text>
+<rect x="17265" y="1137" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17429" y="1192" font-size="48" text-anchor="middle" fill="#6b7280">Clear.INIT</text>
+<rect x="17265" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17483" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ABORT_REQ</text>
+<rect x="16029" y="1237" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16247" y="1292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ABORT_RSP</text>
+<rect x="16190" y="1462" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16327" y="1517" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="16109" y="1562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16287" y="1617" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdAbort</text>
+<rect x="17265" y="1662" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17523" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.AbortSession</text>
+<rect x="16056" y="1662" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16260" y="1717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="16082" y="1762" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16274" y="1817" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<text x="2325" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Clear</text>
+<rect x="1950" y="3320" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1950" y="3000" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1995" y="3250" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2325" y="3320" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_1</text>
+<polygon points="1960,3055 1992,3075 1960,3095" fill="#b5452b"/>
+<text x="2005" y="3095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="1960,3155 1992,3175 1960,3195" fill="#b5452b"/>
+<text x="2005" y="3195" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="2658,3055 2690,3075 2658,3095" fill="#b5452b"/>
+<text x="2645" y="3095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="2658,3155 2690,3175 2658,3195" fill="#b5452b"/>
+<text x="2645" y="3195" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="1962" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2005" y="3420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="1962" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2005" y="3520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="1962" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="2005" y="3620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="1962" y="3684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="2005" y="3720" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="2656" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2645" y="3420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="2656" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2645" y="3520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="2656" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="2645" y="3620" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="1569" y="3037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1747" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Abort.INITO</text>
+<rect x="2725" y="3037" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2916" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.INIT</text>
+<rect x="2725" y="3137" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2943" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Gate.CLEAR_REQ</text>
+<rect x="1489" y="3137" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1707" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Gate.CLEAR_RSP</text>
+<rect x="1650" y="3362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1787" y="3417" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="1569" y="3462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1747" y="3517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdClear</text>
+<rect x="2725" y="3562" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2983" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ClearSession</text>
+<rect x="1516" y="3562" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1720" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="1542" y="3662" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1734" y="3717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<text x="4975" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SetMode</text>
+<rect x="4600" y="3320" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4600" y="3000" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4645" y="3250" width="660" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="4975" y="3320" font-size="58" text-anchor="middle" fill="#1f2430">SERVER_2_2</text>
+<polygon points="4610,3055 4642,3075 4610,3095" fill="#b5452b"/>
+<text x="4655" y="3095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="4610,3155 4642,3175 4610,3195" fill="#b5452b"/>
+<text x="4655" y="3195" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="5308,3055 5340,3075 5308,3095" fill="#b5452b"/>
+<text x="5295" y="3095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="5308,3155 5340,3175 5308,3195" fill="#b5452b"/>
+<text x="5295" y="3195" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="4612" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="4655" y="3420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="4612" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4655" y="3520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="4612" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="4655" y="3620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="4612" y="3684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="4655" y="3720" font-size="58" text-anchor="start" fill="#1f2430">SD_2</text>
+<rect x="5306" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="5295" y="3420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="5306" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="5295" y="3520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="5306" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="5295" y="3620" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="5306" y="3684" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="5295" y="3720" font-size="58" text-anchor="end" fill="#1f2430">RD_2</text>
+<rect x="4219" y="3037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4397" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Clear.INITO</text>
+<rect x="5375" y="3037" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5539" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.INIT</text>
+<rect x="5375" y="3137" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5620" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SETMODE_REQ</text>
+<rect x="4085" y="3137" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4330" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SETMODE_RSP</text>
+<rect x="4300" y="3362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4437" y="3417" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="4166" y="3562" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4370" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Accepted</text>
+<rect x="4192" y="3662" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4384" y="3717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.ErrorID</text>
+<rect x="4166" y="3462" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4370" y="3517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdSetMode</text>
+<rect x="5375" y="3562" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5660" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Gate.SetModeSession</text>
+<rect x="5375" y="3662" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5647" y="3717" font-size="48" text-anchor="middle" fill="#6b7280">Gate.RequestedMode</text>
+<text x="7902" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Gate</text>
+<rect x="7290" y="4320" width="1225" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7290" y="3000" width="1225" height="1280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7335" y="4250" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="7902" y="4320" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateGate</text>
+<polygon points="7300,3055 7332,3075 7300,3095" fill="#b5452b"/>
+<text x="7345" y="3095" font-size="58" text-anchor="start" fill="#1f2430">RESET_REQ</text>
+<polygon points="7300,3155 7332,3175 7300,3195" fill="#b5452b"/>
+<text x="7345" y="3195" font-size="58" text-anchor="start" fill="#1f2430">START_REQ</text>
+<polygon points="7300,3255 7332,3275 7300,3295" fill="#b5452b"/>
+<text x="7345" y="3295" font-size="58" text-anchor="start" fill="#1f2430">STOP_REQ</text>
+<polygon points="7300,3355 7332,3375 7300,3395" fill="#b5452b"/>
+<text x="7345" y="3395" font-size="58" text-anchor="start" fill="#1f2430">ABORT_REQ</text>
+<polygon points="7300,3455 7332,3475 7300,3495" fill="#b5452b"/>
+<text x="7345" y="3495" font-size="58" text-anchor="start" fill="#1f2430">CLEAR_REQ</text>
+<polygon points="7300,3555 7332,3575 7300,3595" fill="#b5452b"/>
+<text x="7345" y="3595" font-size="58" text-anchor="start" fill="#1f2430">SETMODE_REQ</text>
+<polygon points="7300,3655 7332,3675 7300,3695" fill="#b5452b"/>
+<text x="7345" y="3695" font-size="58" text-anchor="start" fill="#1f2430">OWNER_CHG</text>
+<polygon points="7300,3755 7332,3775 7300,3795" fill="#b5452b"/>
+<text x="7345" y="3795" font-size="58" text-anchor="start" fill="#1f2430">STATE_CHG</text>
+<polygon points="8473,3055 8505,3075 8473,3095" fill="#b5452b"/>
+<text x="8460" y="3095" font-size="58" text-anchor="end" fill="#1f2430">RESET_RSP</text>
+<polygon points="8473,3155 8505,3175 8473,3195" fill="#b5452b"/>
+<text x="8460" y="3195" font-size="58" text-anchor="end" fill="#1f2430">START_RSP</text>
+<polygon points="8473,3255 8505,3275 8473,3295" fill="#b5452b"/>
+<text x="8460" y="3295" font-size="58" text-anchor="end" fill="#1f2430">STOP_RSP</text>
+<polygon points="8473,3355 8505,3375 8473,3395" fill="#b5452b"/>
+<text x="8460" y="3395" font-size="58" text-anchor="end" fill="#1f2430">ABORT_RSP</text>
+<polygon points="8473,3455 8505,3475 8473,3495" fill="#b5452b"/>
+<text x="8460" y="3495" font-size="58" text-anchor="end" fill="#1f2430">CLEAR_RSP</text>
+<polygon points="8473,3555 8505,3575 8473,3595" fill="#b5452b"/>
+<text x="8460" y="3595" font-size="58" text-anchor="end" fill="#1f2430">GO_RESET</text>
+<polygon points="8473,3655 8505,3675 8473,3695" fill="#b5452b"/>
+<text x="8460" y="3695" font-size="58" text-anchor="end" fill="#1f2430">GO_START</text>
+<polygon points="8473,3755 8505,3775 8473,3795" fill="#b5452b"/>
+<text x="8460" y="3795" font-size="58" text-anchor="end" fill="#1f2430">GO_STOP</text>
+<polygon points="8473,3855 8505,3875 8473,3895" fill="#b5452b"/>
+<text x="8460" y="3895" font-size="58" text-anchor="end" fill="#1f2430">GO_ABORT</text>
+<polygon points="8473,3955 8505,3975 8473,3995" fill="#b5452b"/>
+<text x="8460" y="3995" font-size="58" text-anchor="end" fill="#1f2430">GO_CLEAR</text>
+<polygon points="8473,4055 8505,4075 8473,4095" fill="#b5452b"/>
+<text x="8460" y="4095" font-size="58" text-anchor="end" fill="#1f2430">SETMODE_RSP</text>
+<polygon points="8473,4155 8505,4175 8473,4195" fill="#b5452b"/>
+<text x="8460" y="4195" font-size="58" text-anchor="end" fill="#1f2430">MODE_CHG</text>
+<rect x="7302" y="4384" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4420" font-size="58" text-anchor="start" fill="#1f2430">ResetSession</text>
+<rect x="7302" y="4484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4520" font-size="58" text-anchor="start" fill="#1f2430">StartSession</text>
+<rect x="7302" y="4584" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4620" font-size="58" text-anchor="start" fill="#1f2430">StopSession</text>
+<rect x="7302" y="4684" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4720" font-size="58" text-anchor="start" fill="#1f2430">AbortSession</text>
+<rect x="7302" y="4784" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4820" font-size="58" text-anchor="start" fill="#1f2430">ClearSession</text>
+<rect x="7302" y="4884" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="4920" font-size="58" text-anchor="start" fill="#1f2430">SetModeSession</text>
+<rect x="7302" y="4984" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="7345" y="5020" font-size="58" text-anchor="start" fill="#1f2430">RequestedMode</text>
+<rect x="7302" y="5084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="5120" font-size="58" text-anchor="start" fill="#1f2430">Owner</text>
+<rect x="7302" y="5184" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="7345" y="5220" font-size="58" text-anchor="start" fill="#1f2430">State</text>
+<rect x="8471" y="4384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="8460" y="4420" font-size="58" text-anchor="end" fill="#1f2430">Accepted</text>
+<rect x="8471" y="4484" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="8460" y="4520" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="8471" y="4584" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="8460" y="4620" font-size="58" text-anchor="end" fill="#1f2430">Mode</text>
+<rect x="6963" y="3637" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3692" font-size="48" text-anchor="middle" fill="#6b7280">Owner.CHG</text>
+<rect x="6963" y="3037" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Reset.IND</text>
+<rect x="8540" y="3037" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8691" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Reset.RSP</text>
+<rect x="8540" y="3537" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8718" y="3592" font-size="48" text-anchor="middle" fill="#6b7280">Logic.RESET</text>
+<rect x="6963" y="3137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Start.IND</text>
+<rect x="8540" y="3137" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8691" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Start.RSP</text>
+<rect x="8540" y="3637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8718" y="3692" font-size="48" text-anchor="middle" fill="#6b7280">Logic.START</text>
+<rect x="6990" y="3237" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7127" y="3292" font-size="48" text-anchor="middle" fill="#6b7280">Stop.IND</text>
+<rect x="8540" y="3237" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8678" y="3292" font-size="48" text-anchor="middle" fill="#6b7280">Stop.RSP</text>
+<rect x="8540" y="3737" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8704" y="3792" font-size="48" text-anchor="middle" fill="#6b7280">Logic.STOP</text>
+<rect x="6963" y="3337" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3392" font-size="48" text-anchor="middle" fill="#6b7280">Abort.IND</text>
+<rect x="8540" y="3337" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8691" y="3392" font-size="48" text-anchor="middle" fill="#6b7280">Abort.RSP</text>
+<rect x="8540" y="3837" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8718" y="3892" font-size="48" text-anchor="middle" fill="#6b7280">Logic.ABORT</text>
+<rect x="6963" y="3437" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3492" font-size="48" text-anchor="middle" fill="#6b7280">Clear.IND</text>
+<rect x="8540" y="3437" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8691" y="3492" font-size="48" text-anchor="middle" fill="#6b7280">Clear.RSP</text>
+<rect x="8540" y="3937" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8718" y="3992" font-size="48" text-anchor="middle" fill="#6b7280">Logic.CLEAR</text>
+<rect x="6909" y="3537" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7087" y="3592" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.IND</text>
+<rect x="8540" y="4037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8718" y="4092" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RSP</text>
+<rect x="8540" y="4137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8597" y="4192" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="6963" y="3737" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="3792" font-size="48" text-anchor="middle" fill="#6b7280">Logic.CNF</text>
+<rect x="6909" y="5062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7087" y="5117" font-size="48" text-anchor="middle" fill="#6b7280">Owner.Owner</text>
+<rect x="6936" y="4362" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7101" y="4417" font-size="48" text-anchor="middle" fill="#6b7280">Reset.RD_1</text>
+<rect x="8540" y="4362" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8597" y="4417" font-size="48" text-anchor="middle" fill="#6b7280">×6</text>
+<rect x="8540" y="4462" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8597" y="4517" font-size="48" text-anchor="middle" fill="#6b7280">×6</text>
+<rect x="6936" y="4462" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7101" y="4517" font-size="48" text-anchor="middle" fill="#6b7280">Start.RD_1</text>
+<rect x="6963" y="4562" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="4617" font-size="48" text-anchor="middle" fill="#6b7280">Stop.RD_1</text>
+<rect x="6936" y="4662" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7101" y="4717" font-size="48" text-anchor="middle" fill="#6b7280">Abort.RD_1</text>
+<rect x="6936" y="4762" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7101" y="4817" font-size="48" text-anchor="middle" fill="#6b7280">Clear.RD_1</text>
+<rect x="6882" y="4862" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7074" y="4917" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RD_1</text>
+<rect x="6882" y="4962" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7074" y="5017" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.RD_2</text>
+<rect x="8540" y="4562" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8597" y="4617" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="6909" y="5162" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7087" y="5217" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
+<text x="11158" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Logic</text>
+<rect x="10455" y="4220" width="1405" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10455" y="3000" width="1405" height="1180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10500" y="4150" width="1315" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="11158" y="4220" font-size="58" text-anchor="middle" fill="#1f2430">MOD_StateLogic</text>
+<polygon points="10465,3055 10497,3075 10465,3095" fill="#b5452b"/>
+<text x="10510" y="3095" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="10465,3155 10497,3175 10465,3195" fill="#b5452b"/>
+<text x="10510" y="3195" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="10465,3255 10497,3275 10465,3295" fill="#b5452b"/>
+<text x="10510" y="3295" font-size="58" text-anchor="start" fill="#1f2430">STOP</text>
+<polygon points="10465,3355 10497,3375 10465,3395" fill="#b5452b"/>
+<text x="10510" y="3395" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="10465,3455 10497,3475 10465,3495" fill="#b5452b"/>
+<text x="10510" y="3495" font-size="58" text-anchor="start" fill="#1f2430">CLEAR</text>
+<polygon points="10465,3555 10497,3575 10465,3595" fill="#b5452b"/>
+<text x="10510" y="3595" font-size="58" text-anchor="start" fill="#1f2430">ACT</text>
+<polygon points="10465,3655 10497,3675 10465,3695" fill="#b5452b"/>
+<text x="10510" y="3695" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_DONE</text>
+<polygon points="10465,3755 10497,3775 10465,3795" fill="#b5452b"/>
+<text x="10510" y="3795" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_FAILED</text>
+<polygon points="10465,3855 10497,3875 10465,3895" fill="#b5452b"/>
+<text x="10510" y="3895" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_DONE</text>
+<polygon points="10465,3955 10497,3975 10465,3995" fill="#b5452b"/>
+<text x="10510" y="3995" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_FAILED</text>
+<polygon points="10465,4055 10497,4075 10465,4095" fill="#b5452b"/>
+<text x="10510" y="4095" font-size="58" text-anchor="start" fill="#1f2430">STOP_TIMEOUT</text>
+<polygon points="11818,3055 11850,3075 11818,3095" fill="#b5452b"/>
+<text x="11805" y="3095" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<polygon points="11818,3155 11850,3175 11818,3195" fill="#b5452b"/>
+<text x="11805" y="3195" font-size="58" text-anchor="end" fill="#1f2430">RUN_RESETTING</text>
+<polygon points="11818,3255 11850,3275 11818,3295" fill="#b5452b"/>
+<text x="11805" y="3295" font-size="58" text-anchor="end" fill="#1f2430">RUN_STOPPING</text>
+<polygon points="11818,3355 11850,3375 11818,3395" fill="#b5452b"/>
+<text x="11805" y="3395" font-size="58" text-anchor="end" fill="#1f2430">WD_START</text>
+<polygon points="11818,3455 11850,3475 11818,3495" fill="#b5452b"/>
+<text x="11805" y="3495" font-size="58" text-anchor="end" fill="#1f2430">WD_STOP</text>
+<rect x="10467" y="4284" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10510" y="4320" font-size="58" text-anchor="start" fill="#1f2430">AllIdle</text>
+<rect x="11816" y="4284" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="11805" y="4320" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="10021" y="3037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_RESET</text>
+<rect x="10021" y="3137" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_START</text>
+<rect x="10047" y="3237" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10239" y="3292" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_STOP</text>
+<rect x="10021" y="3337" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="3392" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_ABORT</text>
+<rect x="10021" y="3437" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="3492" font-size="48" text-anchor="middle" fill="#6b7280">Gate.GO_CLEAR</text>
+<rect x="11885" y="3037" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11942" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
+<rect x="10128" y="3537" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10279" y="3592" font-size="48" text-anchor="middle" fill="#6b7280">Count.CHG</text>
+<rect x="11885" y="3337" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12023" y="3392" font-size="48" text-anchor="middle" fill="#6b7280">Wd.START</text>
+<rect x="11885" y="3437" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12009" y="3492" font-size="48" text-anchor="middle" fill="#6b7280">Wd.STOP</text>
+<rect x="10236" y="4037" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10333" y="4092" font-size="48" text-anchor="middle" fill="#6b7280">Wd.EO</text>
+<rect x="11885" y="3137" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12090" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">RUN_RESETTING</text>
+<rect x="11885" y="3237" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="12076" y="3292" font-size="48" text-anchor="middle" fill="#6b7280">RUN_STOPPING</text>
+<rect x="9994" y="3637" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10212" y="3692" font-size="48" text-anchor="middle" fill="#6b7280">RESETTING_DONE</text>
+<rect x="9940" y="3737" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10185" y="3792" font-size="48" text-anchor="middle" fill="#6b7280">RESETTING_FAILED</text>
+<rect x="10021" y="3837" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="3892" font-size="48" text-anchor="middle" fill="#6b7280">STOPPING_DONE</text>
+<rect x="9967" y="3937" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10198" y="3992" font-size="48" text-anchor="middle" fill="#6b7280">STOPPING_FAILED</text>
+<rect x="11885" y="4262" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11942" y="4317" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
+<rect x="10021" y="4262" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10225" y="4317" font-size="48" text-anchor="middle" fill="#6b7280">Count.AllIdle</text>
+<text x="14265" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubUa</text>
+<rect x="13920" y="3320" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13920" y="3000" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13965" y="3250" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="14265" y="3320" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
+<polygon points="13930,3055 13962,3075 13930,3095" fill="#b5452b"/>
+<text x="13975" y="3095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="13930,3155 13962,3175 13930,3195" fill="#b5452b"/>
+<text x="13975" y="3195" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="14568,3055 14600,3075 14568,3095" fill="#b5452b"/>
+<text x="14555" y="3095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="14568,3155 14600,3175 14568,3195" fill="#b5452b"/>
+<text x="14555" y="3195" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="13932" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="13975" y="3420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="13932" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="13975" y="3520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="13932" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="13975" y="3620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="14566" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="14555" y="3420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="14566" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="14555" y="3520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="13486" y="3037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13690" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">SetMode.INITO</text>
+<rect x="14635" y="3037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14840" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">PubState.INIT</text>
+<rect x="13781" y="3137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13838" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="13620" y="3362" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13757" y="3417" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="13593" y="3462" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13744" y="3517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdPub</text>
+<rect x="13539" y="3562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13717" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
+<text x="16835" y="2972" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubState</text>
+<rect x="16490" y="3320" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16490" y="3000" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16535" y="3250" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="16835" y="3320" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
+<polygon points="16500,3055 16532,3075 16500,3095" fill="#b5452b"/>
+<text x="16545" y="3095" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="16500,3155 16532,3175 16500,3195" fill="#b5452b"/>
+<text x="16545" y="3195" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="17138,3055 17170,3075 17138,3095" fill="#b5452b"/>
+<text x="17125" y="3095" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="17138,3155 17170,3175 17138,3195" fill="#b5452b"/>
+<text x="17125" y="3195" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="16502" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="16545" y="3420" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="16502" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="16545" y="3520" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="16502" y="3584" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="16545" y="3620" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="17136" y="3384" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="17125" y="3420" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="17136" y="3484" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="17125" y="3520" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="16109" y="3037" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16287" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">PubUa.INITO</text>
+<rect x="17205" y="3037" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17410" y="3092" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.INIT</text>
+<rect x="16351" y="3137" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16408" y="3192" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
+<rect x="16109" y="3462" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16287" y="3517" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdState</text>
+<rect x="16109" y="3562" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16287" y="3617" font-size="48" text-anchor="middle" fill="#6b7280">Logic.State</text>
+<text x="16460" y="3417" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2355" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubQuery</text>
+<rect x="1950" y="5920" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1950" y="5600" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1995" y="5850" width="720" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2355" y="5920" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_0</text>
+<polygon points="1960,5655 1992,5675 1960,5695" fill="#b5452b"/>
+<text x="2005" y="5695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="1960,5755 1992,5775 1960,5795" fill="#b5452b"/>
+<text x="2005" y="5795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="2718,5655 2750,5675 2718,5695" fill="#b5452b"/>
+<text x="2705" y="5695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="2718,5755 2750,5775 2718,5795" fill="#b5452b"/>
+<text x="2705" y="5795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="1962" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2005" y="6020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="1962" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2005" y="6120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="2716" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2705" y="6020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="2716" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2705" y="6120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="1489" y="5637" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1707" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">PubState.INITO</text>
+<rect x="2785" y="5637" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2963" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.INIT</text>
+<rect x="2785" y="5737" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2976" y="5792" font-size="48" text-anchor="middle" fill="#6b7280">PubState.REQ</text>
+<rect x="1569" y="6062" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1747" y="6117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdQuery</text>
+<text x="1920" y="6017" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="5005" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubAct</text>
+<rect x="4600" y="5920" width="810" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4600" y="5600" width="810" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4645" y="5850" width="720" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="5005" y="5920" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_1</text>
+<polygon points="4610,5655 4642,5675 4610,5695" fill="#b5452b"/>
+<text x="4655" y="5695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="4610,5755 4642,5775 4610,5795" fill="#b5452b"/>
+<text x="4655" y="5795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="5368,5655 5400,5675 5368,5695" fill="#b5452b"/>
+<text x="5355" y="5695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="5368,5755 5400,5775 5368,5795" fill="#b5452b"/>
+<text x="5355" y="5795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="4612" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="4655" y="6020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="4612" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4655" y="6120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="5366" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="5355" y="6020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="5366" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="5355" y="6120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="5366" y="6184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="5355" y="6220" font-size="58" text-anchor="end" fill="#1f2430">RD_1</text>
+<rect x="4139" y="5637" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4357" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">SubQuery.INITO</text>
+<rect x="5435" y="5637" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5653" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.INIT</text>
+<rect x="5435" y="5737" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5586" y="5792" font-size="48" text-anchor="middle" fill="#6b7280">Count.ACT</text>
+<rect x="4273" y="6062" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4424" y="6117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdAct</text>
+<rect x="5435" y="6162" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5613" y="6217" font-size="48" text-anchor="middle" fill="#6b7280">Count.Delta</text>
+<text x="4570" y="6017" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="7635" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubModeUa</text>
+<rect x="7290" y="5920" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7290" y="5600" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="7335" y="5850" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="7635" y="5920" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
+<polygon points="7300,5655 7332,5675 7300,5695" fill="#b5452b"/>
+<text x="7345" y="5695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="7300,5755 7332,5775 7300,5795" fill="#b5452b"/>
+<text x="7345" y="5795" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="7938,5655 7970,5675 7938,5695" fill="#b5452b"/>
+<text x="7925" y="5695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="7938,5755 7970,5775 7938,5795" fill="#b5452b"/>
+<text x="7925" y="5795" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="7302" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="7345" y="6020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="7302" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7345" y="6120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="7302" y="6184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="7345" y="6220" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="7936" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="7925" y="6020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="7936" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="7925" y="6120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="6882" y="5637" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7074" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.INITO</text>
+<rect x="8005" y="5637" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8196" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.INIT</text>
+<rect x="7151" y="5737" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7208" y="5792" font-size="48" text-anchor="middle" fill="#6b7280">×2</text>
+<rect x="6990" y="5962" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7127" y="6017" font-size="48" text-anchor="middle" fill="#6b7280">UaEnable</text>
+<rect x="6856" y="6062" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7060" y="6117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdPubMode</text>
+<rect x="6963" y="6162" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7114" y="6217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Mode</text>
+<text x="10800" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PubMode</text>
+<rect x="10455" y="5920" width="690" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10455" y="5600" width="690" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="10500" y="5850" width="600" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10800" y="5920" font-size="58" text-anchor="middle" fill="#1f2430">PUBLISH_1</text>
+<polygon points="10465,5655 10497,5675 10465,5695" fill="#b5452b"/>
+<text x="10510" y="5695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="10465,5755 10497,5775 10465,5795" fill="#b5452b"/>
+<text x="10510" y="5795" font-size="58" text-anchor="start" fill="#1f2430">REQ</text>
+<polygon points="11103,5655 11135,5675 11103,5695" fill="#b5452b"/>
+<text x="11090" y="5695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="11103,5755 11135,5775 11103,5795" fill="#b5452b"/>
+<text x="11090" y="5795" font-size="58" text-anchor="end" fill="#1f2430">CNF</text>
+<rect x="10467" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="10510" y="6020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="10467" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="10510" y="6120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="10467" y="6184" width="32" height="32" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<text x="10510" y="6220" font-size="58" text-anchor="start" fill="#1f2430">SD_1</text>
+<rect x="11101" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="11090" y="6020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="11101" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="11090" y="6120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="9967" y="5637" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10198" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">PubModeUa.INITO</text>
+<rect x="11170" y="5637" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="11428" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">SubModeQuery.INIT</text>
+<rect x="10316" y="5737" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10373" y="5792" font-size="48" text-anchor="middle" fill="#6b7280">×3</text>
+<rect x="10101" y="6062" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10266" y="6117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdMode</text>
+<rect x="10128" y="6162" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10279" y="6217" font-size="48" text-anchor="middle" fill="#6b7280">Gate.Mode</text>
+<text x="10425" y="6017" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="14355" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">SubModeQuery</text>
+<rect x="13920" y="5920" width="870" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13920" y="5600" width="870" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="13965" y="5850" width="780" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="14355" y="5920" font-size="58" text-anchor="middle" fill="#1f2430">SUBSCRIBE_0</text>
+<polygon points="13930,5655 13962,5675 13930,5695" fill="#b5452b"/>
+<text x="13975" y="5695" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="13930,5755 13962,5775 13930,5795" fill="#b5452b"/>
+<text x="13975" y="5795" font-size="58" text-anchor="start" fill="#1f2430">RSP</text>
+<polygon points="14748,5655 14780,5675 14748,5695" fill="#b5452b"/>
+<text x="14735" y="5695" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="14748,5755 14780,5775 14748,5795" fill="#b5452b"/>
+<text x="14735" y="5795" font-size="58" text-anchor="end" fill="#1f2430">IND</text>
+<rect x="13932" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="13975" y="6020" font-size="58" text-anchor="start" fill="#1f2430">QI</text>
+<rect x="13932" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="13975" y="6120" font-size="58" text-anchor="start" fill="#1f2430">ID</text>
+<rect x="14746" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="14735" y="6020" font-size="58" text-anchor="end" fill="#1f2430">QO</text>
+<rect x="14746" y="6084" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="14735" y="6120" font-size="58" text-anchor="end" fill="#1f2430">STATUS</text>
+<rect x="13486" y="5637" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13690" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.INITO</text>
+<rect x="14815" y="5637" width="114" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14872" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">×5</text>
+<rect x="14815" y="5737" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="14993" y="5792" font-size="48" text-anchor="middle" fill="#6b7280">PubMode.REQ</text>
+<rect x="13432" y="6062" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="13663" y="6117" font-size="48" text-anchor="middle" fill="#6b7280">Ids.IdModeQuery</text>
+<text x="13890" y="6017" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="17075" y="5572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Count</text>
+<rect x="16490" y="5820" width="1170" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16490" y="5600" width="1170" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="16535" y="5750" width="1080" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="17075" y="5820" font-size="58" text-anchor="middle" fill="#1f2430">MOD_ActivityCount</text>
+<polygon points="16500,5655 16532,5675 16500,5695" fill="#b5452b"/>
+<text x="16545" y="5695" font-size="58" text-anchor="start" fill="#1f2430">ACT</text>
+<polygon points="17618,5655 17650,5675 17618,5695" fill="#b5452b"/>
+<text x="17605" y="5695" font-size="58" text-anchor="end" fill="#1f2430">CHG</text>
+<rect x="16502" y="5884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="16545" y="5920" font-size="58" text-anchor="start" fill="#1f2430">Delta</text>
+<rect x="17616" y="5884" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="17605" y="5920" font-size="58" text-anchor="end" fill="#1f2430">Active</text>
+<rect x="17616" y="5984" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="17605" y="6020" font-size="58" text-anchor="end" fill="#1f2430">AllIdle</text>
+<rect x="16136" y="5637" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16301" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.IND</text>
+<rect x="17685" y="5637" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17836" y="5692" font-size="48" text-anchor="middle" fill="#6b7280">Logic.ACT</text>
+<rect x="16109" y="5862" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="16287" y="5917" font-size="48" text-anchor="middle" fill="#6b7280">SubAct.RD_1</text>
+<rect x="17685" y="5962" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="17890" y="6017" font-size="48" text-anchor="middle" fill="#6b7280">Logic.AllIdle</text>
+<text x="2235" y="6572" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Wd</text>
+<rect x="1950" y="6920" width="570" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1950" y="6600" width="570" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1995" y="6850" width="480" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2235" y="6920" font-size="58" text-anchor="middle" fill="#1f2430">E_DELAY</text>
+<polygon points="1960,6655 1992,6675 1960,6695" fill="#b5452b"/>
+<text x="2005" y="6695" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="1960,6755 1992,6775 1960,6795" fill="#b5452b"/>
+<text x="2005" y="6795" font-size="58" text-anchor="start" fill="#1f2430">STOP</text>
+<polygon points="2478,6655 2510,6675 2478,6695" fill="#b5452b"/>
+<text x="2465" y="6695" font-size="58" text-anchor="end" fill="#1f2430">EO</text>
+<rect x="1962" y="6984" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2005" y="7020" font-size="58" text-anchor="start" fill="#1f2430">DT</text>
+<rect x="1489" y="6637" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1707" y="6692" font-size="48" text-anchor="middle" fill="#6b7280">Logic.WD_START</text>
+<rect x="1516" y="6737" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1720" y="6792" font-size="48" text-anchor="middle" fill="#6b7280">Logic.WD_STOP</text>
+<rect x="2545" y="6637" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2817" y="6692" font-size="48" text-anchor="middle" fill="#6b7280">Logic.STOP_TIMEOUT</text>
+<rect x="1569" y="6962" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1747" y="7017" font-size="48" text-anchor="middle" fill="#6b7280">StopTimeout</text>
+<rect x="549" y="1014" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="569,1034 599,1054 569,1074" fill="#b5452b"/>
+<text x="614" y="1074" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<rect x="549" y="1114" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="569,1134 599,1154 569,1174" fill="#b5452b"/>
+<text x="614" y="1174" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_DONE</text>
+<rect x="549" y="1214" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="569,1234 599,1254 569,1274" fill="#b5452b"/>
+<text x="614" y="1274" font-size="58" text-anchor="start" fill="#1f2430">RESETTING_FAILED</text>
+<rect x="549" y="1314" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="569,1334 599,1354 569,1374" fill="#b5452b"/>
+<text x="614" y="1374" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_DONE</text>
+<rect x="549" y="1414" width="640" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="569,1434 599,1454 569,1474" fill="#b5452b"/>
+<text x="614" y="1474" font-size="58" text-anchor="start" fill="#1f2430">STOPPING_FAILED</text>
+<rect x="549" y="1574" width="640" height="80" rx="12" fill="#ffffff" stroke="#7d3cb5" stroke-width="5"/>
+<rect x="569" y="1598" width="30" height="30" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="614" y="1634" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="549" y="1674" width="640" height="80" rx="12" fill="#ffffff" stroke="#7d3cb5" stroke-width="5"/>
+<rect x="569" y="1698" width="30" height="30" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="614" y="1734" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="549" y="1774" width="640" height="80" rx="12" fill="#ffffff" stroke="#2e8540" stroke-width="5"/>
+<rect x="569" y="1798" width="30" height="30" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="614" y="1834" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="549" y="1874" width="640" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
+<rect x="569" y="1898" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="614" y="1934" font-size="58" text-anchor="start" fill="#1f2430">StopTimeout</text>
+<rect x="18394" y="1014" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="18887,1034 18917,1054 18887,1074" fill="#b5452b"/>
+<text x="18872" y="1074" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="18394" y="1114" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="18887,1134 18917,1154 18887,1174" fill="#b5452b"/>
+<text x="18872" y="1174" font-size="58" text-anchor="end" fill="#1f2430">RUN_RESETTING</text>
+<rect x="18394" y="1214" width="542" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="18887,1234 18917,1254 18887,1274" fill="#b5452b"/>
+<text x="18872" y="1274" font-size="58" text-anchor="end" fill="#1f2430">RUN_STOPPING</text>
 </svg>

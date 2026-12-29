@@ -2,10 +2,10 @@
 <rect x="-120" y="-138" width="2888" height="2938" fill="#ffffff"/>
 <path d="M1213,160 Q969,710 725,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="725,1260 722,1193 777,1217" fill="#8a93a6"/>
-<path d="M1314,160 Q1768,710 2222,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2222,1260 2160,1233 2207,1195" fill="#8a93a6"/>
-<path d="M1010,1260 Q1929,1030 1305,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="1305,160 1365,191 1316,226" fill="#8a93a6"/>
+<path d="M1374,160 Q1768,410 2243,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2243,1260 2187,1222 2240,1193" fill="#8a93a6"/>
+<path d="M714,1260 Q969,410 1180,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1180,160 1165,225 1119,186" fill="#8a93a6"/>
 <path d="M2222,1420 Q1768,1970 1314,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="1314,2520 1329,2455 1375,2493" fill="#8a93a6"/>
 <path d="M1426,2520 Q4048,1340 1388,143" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -29,8 +29,8 @@
 <text x="1528" y="2622" font-size="52" text-anchor="start" fill="#1f2430">ANSWER</text>
 <rect x="679" y="660" width="581" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="969" y="714" font-size="46" text-anchor="middle" fill="#6b7280">DECIDED[NOT Accepted]</text>
-<rect x="1529" y="660" width="478" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="1768" y="714" font-size="46" text-anchor="middle" fill="#6b7280">DECIDED[Accepted]</text>
+<rect x="1529" y="510" width="478" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="1768" y="564" font-size="46" text-anchor="middle" fill="#6b7280">DECIDED[Accepted]</text>
 <rect x="1078" y="1920" width="1380" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="1768" y="1974" font-size="46" text-anchor="middle" fill="#6b7280">SKILL_CHG[(State = 3) OR (State = 4) OR (State = 5)]</text>
 </svg>

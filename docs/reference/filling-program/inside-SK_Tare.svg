@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2178" height="1220" viewBox="70 880 10892 6100" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="70" y="880" width="10892" height="6100" fill="#ffffff"/>
-<rect x="1000" y="1000" width="6470" height="3080" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2107" height="1080" viewBox="70 880 10537 5400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="70" y="880" width="10537" height="5400" fill="#ffffff"/>
+<rect x="1000" y="1000" width="8840" height="3080" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
 <text x="1100" y="1140" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">SkillControl</text>
 <text x="1100" y="1305" font-size="52" text-anchor="start" fill="#6b7280">State machine and OPC UA: Start(Session, parameters) with the range check, Stop, Abort, Reset; State, parameters and results published</text>
-<rect x="1000" y="4280" width="6130" height="2580" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
-<text x="1100" y="4420" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Execution</text>
-<text x="1100" y="4585" font-size="52" text-anchor="start" fill="#6b7280">What the skill is (its contract) and one run of it, the same for every primitive</text>
-<rect x="7430" y="4280" width="2765" height="1780" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
-<text x="7530" y="4420" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Equipment</text>
-<text x="7530" y="4585" font-size="52" text-anchor="start" fill="#6b7280">The equipment as the skill sees it: its state in, the command out</text>
+<rect x="1000" y="4380" width="5830" height="1780" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="1100" y="4520" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Execution</text>
+<text x="1100" y="4685" font-size="52" text-anchor="start" fill="#6b7280">What the skill is (its contract) and one run of it, the same for every primitive</text>
+<rect x="7130" y="4380" width="2710" height="1780" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<text x="7230" y="4520" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Equipment</text>
+<text x="7230" y="4685" font-size="52" text-anchor="start" fill="#6b7280">The equipment as the skill sees it: its state in, the command</text>
+<text x="7230" y="4795" font-size="52" text-anchor="start" fill="#6b7280">out</text>
 <text x="2830" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Control</text>
 <rect x="2150" y="2600" width="1360" height="1280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2150" y="1580" width="1360" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
@@ -148,35 +149,35 @@
 <text x="1947" y="3797" font-size="48" text-anchor="middle" fill="#6b7280">Run.ErrorID</text>
 <rect x="1608" y="3642" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="1867" y="3697" font-size="48" text-anchor="middle" fill="#6b7280">Run.EquipmentFree</text>
-<text x="2212" y="4832" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Contract</text>
-<rect x="1870" y="5280" width="685" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1870" y="4860" width="685" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="1915" y="5210" width="595" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="2212" y="5280" font-size="58" text-anchor="middle" fill="#1f2430">SC_Tare</text>
-<polygon points="1880,4915 1912,4935 1880,4955" fill="#b5452b"/>
-<text x="1925" y="4955" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<text x="2212" y="4932" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Contract</text>
+<rect x="1870" y="5380" width="685" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1870" y="4960" width="685" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="1915" y="5310" width="595" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2212" y="5380" font-size="58" text-anchor="middle" fill="#1f2430">SC_Tare</text>
 <polygon points="1880,5015 1912,5035 1880,5055" fill="#b5452b"/>
-<text x="1925" y="5055" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<text x="1925" y="5055" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
 <polygon points="1880,5115 1912,5135 1880,5155" fill="#b5452b"/>
-<text x="1925" y="5155" font-size="58" text-anchor="start" fill="#1f2430">SAMPLE</text>
-<polygon points="2513,4915 2545,4935 2513,4955" fill="#b5452b"/>
-<text x="2500" y="4955" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<rect x="1882" y="5344" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="1925" y="5380" font-size="58" text-anchor="start" fill="#1f2430">EqHolder</text>
-<rect x="2505" y="5436" width="44" height="48" rx="8" fill="#c0761a" stroke="#c0761a" stroke-width="7"/>
-<text x="2493" y="5480" font-size="58" text-anchor="end" fill="#c0761a" font-weight="bold">Run</text>
-<rect x="1436" y="4897" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1640" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">Control.INITO</text>
-<rect x="2580" y="4897" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2771" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INIT</text>
-<rect x="1489" y="4997" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1667" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Control.RUN</text>
-<rect x="1516" y="5097" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1681" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Port.STATE</text>
-<rect x="1436" y="5322" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="1640" y="5377" font-size="48" text-anchor="middle" fill="#6b7280">Port.EqHolder</text>
-<rect x="2580" y="5422" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2771" y="5477" font-size="48" text-anchor="middle" fill="#6b7280">Run.Contract</text>
+<text x="1925" y="5155" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="1880,5215 1912,5235 1880,5255" fill="#b5452b"/>
+<text x="1925" y="5255" font-size="58" text-anchor="start" fill="#1f2430">SAMPLE</text>
+<polygon points="2513,5015 2545,5035 2513,5055" fill="#b5452b"/>
+<text x="2500" y="5055" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="1882" y="5444" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="1925" y="5480" font-size="58" text-anchor="start" fill="#1f2430">EqHolder</text>
+<rect x="2505" y="5536" width="44" height="48" rx="8" fill="#c0761a" stroke="#c0761a" stroke-width="7"/>
+<text x="2493" y="5580" font-size="58" text-anchor="end" fill="#c0761a" font-weight="bold">Run</text>
+<rect x="1436" y="4997" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1640" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Control.INITO</text>
+<rect x="2580" y="4997" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2771" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INIT</text>
+<rect x="1489" y="5097" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1667" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Control.RUN</text>
+<rect x="1516" y="5197" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1681" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Port.STATE</text>
+<rect x="1436" y="5422" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1640" y="5477" font-size="48" text-anchor="middle" fill="#6b7280">Port.EqHolder</text>
+<rect x="2580" y="5522" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2771" y="5577" font-size="48" text-anchor="middle" fill="#6b7280">Run.Contract</text>
 <text x="6065" y="1552" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">UaStart</text>
 <rect x="5690" y="1900" width="750" height="480" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="5690" y="1580" width="750" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
@@ -222,96 +223,96 @@
 <text x="5393" y="2297" font-size="48" text-anchor="middle" fill="#6b7280">Control.StartError</text>
 <rect x="5417" y="1942" width="248" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="5541" y="1997" font-size="48" text-anchor="middle" fill="#6b7280">Methods</text>
-<text x="5288" y="4832" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Run</text>
-<rect x="4675" y="5480" width="1225" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4675" y="4860" width="1225" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="4720" y="5410" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="5288" y="5480" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Run</text>
-<polygon points="4685,4915 4717,4935 4685,4955" fill="#b5452b"/>
-<text x="4730" y="4955" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="4685,5015 4717,5035 4685,5055" fill="#b5452b"/>
-<text x="4730" y="5055" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
-<polygon points="4685,5115 4717,5135 4685,5155" fill="#b5452b"/>
-<text x="4730" y="5155" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
-<polygon points="5858,4915 5890,4935 5858,4955" fill="#b5452b"/>
-<text x="5845" y="4955" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="5858,5015 5890,5035 5858,5055" fill="#b5452b"/>
-<text x="5845" y="5055" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
-<polygon points="5858,5115 5890,5135 5858,5155" fill="#b5452b"/>
-<text x="5845" y="5155" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
-<polygon points="5858,5215 5890,5235 5858,5255" fill="#b5452b"/>
-<text x="5845" y="5255" font-size="58" text-anchor="end" fill="#1f2430">HALTED</text>
-<polygon points="5858,5315 5890,5335 5858,5355" fill="#b5452b"/>
-<text x="5845" y="5355" font-size="58" text-anchor="end" fill="#1f2430">EQ_FREE</text>
-<rect x="4687" y="5544" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="4730" y="5580" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
-<rect x="4687" y="5644" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="4730" y="5680" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
-<rect x="5856" y="5544" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="5845" y="5580" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<rect x="5856" y="5644" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="5845" y="5680" font-size="58" text-anchor="end" fill="#1f2430">EquipmentFree</text>
-<rect x="4681" y="5736" width="44" height="48" rx="8" fill="#ffffff" stroke="#c0761a" stroke-width="7"/>
-<text x="4737" y="5780" font-size="58" text-anchor="start" fill="#c0761a" font-weight="bold">Contract</text>
-<rect x="5850" y="5736" width="44" height="48" rx="8" fill="#c0761a" stroke="#c0761a" stroke-width="7"/>
-<text x="5838" y="5780" font-size="58" text-anchor="end" fill="#c0761a" font-weight="bold">Equipment</text>
-<rect x="4241" y="4897" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4445" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INITO</text>
-<rect x="5925" y="4897" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6076" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">Port.INIT</text>
-<rect x="4160" y="4997" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4405" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Control.HALT_SEQ</text>
-<rect x="4133" y="5097" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4392" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Control.ABORT_SEQ</text>
-<rect x="5925" y="4997" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6224" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_DONE</text>
-<rect x="5925" y="5097" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6251" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_FAILED</text>
-<rect x="5925" y="5197" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6251" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_FAILED</text>
-<rect x="4429" y="5522" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4539" y="5577" font-size="48" text-anchor="middle" fill="#6b7280">Holder</text>
-<rect x="4267" y="5622" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4459" y="5677" font-size="48" text-anchor="middle" fill="#6b7280">ReleaseAfter</text>
-<rect x="5925" y="5522" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6224" y="5577" font-size="48" text-anchor="middle" fill="#6b7280">Control.ExecuteError</text>
-<rect x="5925" y="5622" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6237" y="5677" font-size="48" text-anchor="middle" fill="#6b7280">Control.EquipmentFree</text>
-<rect x="4267" y="5722" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4459" y="5777" font-size="48" text-anchor="middle" fill="#6b7280">Contract.Run</text>
-<rect x="5925" y="5722" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6089" y="5777" font-size="48" text-anchor="middle" fill="#6b7280">Port.Skill</text>
-<text x="8745" y="4832" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Port</text>
-<rect x="8380" y="5180" width="730" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="8380" y="4860" width="730" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="8425" y="5110" width="640" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="8745" y="5180" font-size="58" text-anchor="middle" fill="#1f2430">EP_Scale</text>
-<polygon points="8390,4915 8422,4935 8390,4955" fill="#b5452b"/>
-<text x="8435" y="4955" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="9068,4915 9100,4935 9068,4955" fill="#b5452b"/>
-<text x="9055" y="4955" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="9068,5015 9100,5035 9068,5055" fill="#b5452b"/>
-<text x="9055" y="5055" font-size="58" text-anchor="end" fill="#1f2430">STATE</text>
-<rect x="8392" y="5244" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="8435" y="5280" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="9066" y="5244" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="9055" y="5280" font-size="58" text-anchor="end" fill="#1f2430">Weight</text>
-<rect x="9066" y="5344" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="9055" y="5380" font-size="58" text-anchor="end" fill="#1f2430">EqHolder</text>
-<rect x="8386" y="5436" width="44" height="48" rx="8" fill="#ffffff" stroke="#c0761a" stroke-width="7"/>
-<text x="8442" y="5480" font-size="58" text-anchor="start" fill="#c0761a" font-weight="bold">Skill</text>
-<rect x="8053" y="4897" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8204" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">Run.INITO</text>
-<rect x="9135" y="4897" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9232" y="4952" font-size="48" text-anchor="middle" fill="#6b7280">INITO</text>
-<rect x="9135" y="4997" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9367" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Contract.SAMPLE</text>
-<rect x="8134" y="5222" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8244" y="5277" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
-<rect x="9135" y="5322" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="9393" y="5377" font-size="48" text-anchor="middle" fill="#6b7280">Contract.EqHolder</text>
-<rect x="7946" y="5422" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="8150" y="5477" font-size="48" text-anchor="middle" fill="#6b7280">Run.Equipment</text>
+<text x="4988" y="4932" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Run</text>
+<rect x="4375" y="5580" width="1225" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4375" y="4960" width="1225" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="4420" y="5510" width="1135" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="4988" y="5580" font-size="58" text-anchor="middle" fill="#1f2430">SKILL_Run</text>
+<polygon points="4385,5015 4417,5035 4385,5055" fill="#b5452b"/>
+<text x="4430" y="5055" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="4385,5115 4417,5135 4385,5155" fill="#b5452b"/>
+<text x="4430" y="5155" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="4385,5215 4417,5235 4385,5255" fill="#b5452b"/>
+<text x="4430" y="5255" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="5558,5015 5590,5035 5558,5055" fill="#b5452b"/>
+<text x="5545" y="5055" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="5558,5115 5590,5135 5558,5155" fill="#b5452b"/>
+<text x="5545" y="5155" font-size="58" text-anchor="end" fill="#1f2430">DONE</text>
+<polygon points="5558,5215 5590,5235 5558,5255" fill="#b5452b"/>
+<text x="5545" y="5255" font-size="58" text-anchor="end" fill="#1f2430">FAILED</text>
+<polygon points="5558,5315 5590,5335 5558,5355" fill="#b5452b"/>
+<text x="5545" y="5355" font-size="58" text-anchor="end" fill="#1f2430">HALTED</text>
+<polygon points="5558,5415 5590,5435 5558,5455" fill="#b5452b"/>
+<text x="5545" y="5455" font-size="58" text-anchor="end" fill="#1f2430">EQ_FREE</text>
+<rect x="4387" y="5644" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="4430" y="5680" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="4387" y="5744" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="4430" y="5780" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="5556" y="5644" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="5545" y="5680" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="5556" y="5744" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="5545" y="5780" font-size="58" text-anchor="end" fill="#1f2430">EquipmentFree</text>
+<rect x="4381" y="5836" width="44" height="48" rx="8" fill="#ffffff" stroke="#c0761a" stroke-width="7"/>
+<text x="4437" y="5880" font-size="58" text-anchor="start" fill="#c0761a" font-weight="bold">Contract</text>
+<rect x="5550" y="5836" width="44" height="48" rx="8" fill="#c0761a" stroke="#c0761a" stroke-width="7"/>
+<text x="5538" y="5880" font-size="58" text-anchor="end" fill="#c0761a" font-weight="bold">Equipment</text>
+<rect x="3941" y="4997" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4145" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">UaStart.INITO</text>
+<rect x="5625" y="4997" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5776" y="5052" font-size="48" text-anchor="middle" fill="#6b7280">Port.INIT</text>
+<rect x="3860" y="5097" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4105" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Control.HALT_SEQ</text>
+<rect x="3833" y="5197" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4092" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Control.ABORT_SEQ</text>
+<rect x="5625" y="5097" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5924" y="5152" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_DONE</text>
+<rect x="5625" y="5197" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5951" y="5252" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_FAILED</text>
+<rect x="5625" y="5297" width="651" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5951" y="5352" font-size="48" text-anchor="middle" fill="#6b7280">Control.EXECUTE_FAILED</text>
+<rect x="4129" y="5622" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4239" y="5677" font-size="48" text-anchor="middle" fill="#6b7280">Holder</text>
+<rect x="3967" y="5722" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4159" y="5777" font-size="48" text-anchor="middle" fill="#6b7280">ReleaseAfter</text>
+<rect x="5625" y="5622" width="598" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5924" y="5677" font-size="48" text-anchor="middle" fill="#6b7280">Control.ExecuteError</text>
+<rect x="5625" y="5722" width="624" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5937" y="5777" font-size="48" text-anchor="middle" fill="#6b7280">Control.EquipmentFree</text>
+<rect x="3967" y="5822" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4159" y="5877" font-size="48" text-anchor="middle" fill="#6b7280">Contract.Run</text>
+<rect x="5625" y="5822" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="5789" y="5877" font-size="48" text-anchor="middle" fill="#6b7280">Port.Skill</text>
+<text x="8445" y="5042" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Port</text>
+<rect x="8080" y="5390" width="730" height="380" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="8080" y="5070" width="730" height="280" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="8125" y="5320" width="640" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="8445" y="5390" font-size="58" text-anchor="middle" fill="#1f2430">EP_Scale</text>
+<polygon points="8090,5125 8122,5145 8090,5165" fill="#b5452b"/>
+<text x="8135" y="5165" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="8768,5125 8800,5145 8768,5165" fill="#b5452b"/>
+<text x="8755" y="5165" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="8768,5225 8800,5245 8768,5265" fill="#b5452b"/>
+<text x="8755" y="5265" font-size="58" text-anchor="end" fill="#1f2430">STATE</text>
+<rect x="8092" y="5454" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="8135" y="5490" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="8766" y="5454" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="8755" y="5490" font-size="58" text-anchor="end" fill="#1f2430">Weight</text>
+<rect x="8766" y="5554" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="8755" y="5590" font-size="58" text-anchor="end" fill="#1f2430">EqHolder</text>
+<rect x="8086" y="5646" width="44" height="48" rx="8" fill="#ffffff" stroke="#c0761a" stroke-width="7"/>
+<text x="8142" y="5690" font-size="58" text-anchor="start" fill="#c0761a" font-weight="bold">Skill</text>
+<rect x="7753" y="5107" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7904" y="5162" font-size="48" text-anchor="middle" fill="#6b7280">Run.INITO</text>
+<rect x="8835" y="5107" width="194" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="8932" y="5162" font-size="48" text-anchor="middle" fill="#6b7280">INITO</text>
+<rect x="8835" y="5207" width="463" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9067" y="5262" font-size="48" text-anchor="middle" fill="#6b7280">Contract.SAMPLE</text>
+<rect x="7834" y="5432" width="221" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7944" y="5487" font-size="48" text-anchor="middle" fill="#6b7280">Module</text>
+<rect x="8835" y="5532" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9093" y="5587" font-size="48" text-anchor="middle" fill="#6b7280">Contract.EqHolder</text>
+<rect x="7646" y="5632" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="7850" y="5687" font-size="48" text-anchor="middle" fill="#6b7280">Run.Equipment</text>
 <rect x="190" y="1000" width="510" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
 <polygon points="210,1020 240,1040 210,1060" fill="#b5452b"/>
 <text x="255" y="1060" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
@@ -351,19 +352,19 @@
 <rect x="190" y="2260" width="510" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
 <rect x="210" y="2284" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="255" y="2320" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
-<rect x="10495" y="1000" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="10792,1020 10822,1040 10792,1060" fill="#b5452b"/>
-<text x="10777" y="1060" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<rect x="10495" y="1100" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="10792,1120 10822,1140 10792,1160" fill="#b5452b"/>
-<text x="10777" y="1160" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
-<rect x="10495" y="1200" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
-<polygon points="10792,1220 10822,1240 10792,1260" fill="#b5452b"/>
-<text x="10777" y="1260" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
-<rect x="10495" y="1360" width="347" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
-<rect x="10792" y="1384" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="10777" y="1420" font-size="58" text-anchor="end" fill="#1f2430">State</text>
-<rect x="10495" y="1460" width="347" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
-<rect x="10792" y="1484" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="10777" y="1520" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="10140" y="1000" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="10437,1020 10467,1040 10437,1060" fill="#b5452b"/>
+<text x="10422" y="1060" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="10140" y="1100" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="10437,1120 10467,1140 10437,1160" fill="#b5452b"/>
+<text x="10422" y="1160" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<rect x="10140" y="1200" width="347" height="80" rx="12" fill="#ffffff" stroke="#b5452b" stroke-width="5"/>
+<polygon points="10437,1220 10467,1240 10437,1260" fill="#b5452b"/>
+<text x="10422" y="1260" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="10140" y="1360" width="347" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
+<rect x="10437" y="1384" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10422" y="1420" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="10140" y="1460" width="347" height="80" rx="12" fill="#ffffff" stroke="#2563a8" stroke-width="5"/>
+<rect x="10437" y="1484" width="30" height="30" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="10422" y="1520" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
 </svg>

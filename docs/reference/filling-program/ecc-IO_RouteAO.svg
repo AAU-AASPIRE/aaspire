@@ -2,12 +2,12 @@
 <rect x="-120" y="-138" width="7895" height="3038" fill="#ffffff"/>
 <path d="M3665,143 Q2202,710 784,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="784,1260 829,1210 851,1266" fill="#8a93a6"/>
-<path d="M1155,1271 Q3162,1030 3771,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3771,160 3762,226 3712,192" fill="#8a93a6"/>
+<path d="M717,1260 Q2202,410 3665,113" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3665,113 3612,154 3600,96" fill="#8a93a6"/>
 <path d="M3739,160 Q3130,710 2521,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="2521,1260 2545,1198 2586,1242" fill="#8a93a6"/>
-<path d="M2860,1260 Q4090,1030 3850,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3850,160 3895,210 3837,226" fill="#8a93a6"/>
+<path d="M2492,1260 Q3130,410 3665,157" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3665,157 3624,210 3598,155" fill="#8a93a6"/>
 <path d="M3841,160 Q3931,710 4022,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="4022,1260 3982,1206 4042,1196" fill="#8a93a6"/>
 <path d="M3862,1420 Q2675,1970 1487,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -22,18 +22,18 @@
 <polygon points="5480,1260 5414,1250 5449,1201" fill="#8a93a6"/>
 <path d="M3990,140 Q5534,710 7023,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="7023,1260 6957,1267 6978,1211" fill="#8a93a6"/>
-<path d="M1572,2520 Q5371,1340 3926,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3926,160 3991,175 3953,221" fill="#8a93a6"/>
-<path d="M2617,2520 Q539,1365 3665,143" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3665,143 3620,193 3598,137" fill="#8a93a6"/>
-<path d="M4744,2520 Q7976,1340 3990,129" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3990,129 4056,118 4039,175" fill="#8a93a6"/>
-<path d="M5840,2520 Q1192,1340 3665,158" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3665,158 3624,211 3598,157" fill="#8a93a6"/>
-<path d="M5612,1260 Q5670,1030 3983,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3983,160 4050,161 4022,214" fill="#8a93a6"/>
-<path d="M7048,1260 Q6494,1030 3990,138" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="3990,138 4057,130 4036,186" fill="#8a93a6"/>
+<path d="M1489,2520 Q5371,740 3990,149" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3990,149 4057,145 4033,201" fill="#8a93a6"/>
+<path d="M2568,2520 Q59,1365 3665,135" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3665,135 3618,183 3599,126" fill="#8a93a6"/>
+<path d="M4774,2520 Q8456,1340 3990,124" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3990,124 4056,111 4040,169" fill="#8a93a6"/>
+<path d="M5871,2520 Q1672,1340 3691,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3691,160 3654,216 3624,164" fill="#8a93a6"/>
+<path d="M5517,1260 Q4710,410 3990,141" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3990,141 4057,134 4036,190" fill="#8a93a6"/>
+<path d="M7093,1260 Q5534,410 3990,111" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="3990,111 4055,93 4043,152" fill="#8a93a6"/>
 <rect x="3665" y="0" width="325" height="160" rx="12" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6"/>
 <rect x="3647" y="-18" width="361" height="196" rx="18" fill="none" stroke="#3f6fb5" stroke-width="6"/>
 <text x="3828" y="100" font-size="58" text-anchor="middle" fill="#ffffff" font-weight="bold">START</text>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2677" height="2107" viewBox="880 880 13385 10533" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="880" y="880" width="13385" height="10533" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2677" height="3233" viewBox="880 880 13385 16163" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="880" y="880" width="13385" height="16163" fill="#ffffff"/>
 <rect x="1000" y="1000" width="7580" height="2993" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
 <text x="1100" y="1140" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">ModuleLevel</text>
 <text x="1100" y="1305" font-size="52" text-anchor="start" fill="#6b7280">Module level: occupation, PackML state manager, start-up and the target's IO lines</text>
@@ -10,10 +10,10 @@
 <rect x="4000" y="4400" width="3193" height="2123" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
 <text x="4100" y="4540" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">Procedures</text>
 <text x="4100" y="4705" font-size="52" text-anchor="start" fill="#6b7280">Procedures the module state manager runs while Resetting and Stopping</text>
-<rect x="1000" y="6800" width="6635" height="4493" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<rect x="1000" y="6800" width="6635" height="10123" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
 <text x="1100" y="6940" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">SkillPrimitives</text>
 <text x="1100" y="7105" font-size="52" text-anchor="start" fill="#6b7280">Skill primitives: one equipment command until a sensor or a time; OPC UA /Skills/&lt;name&gt;</text>
-<rect x="7935" y="6900" width="6210" height="3200" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
+<rect x="7935" y="6900" width="6210" height="4323" rx="40" fill="#f6f6f1" stroke="#c8c8b8" stroke-width="6"/>
 <text x="8035" y="7040" font-size="70" text-anchor="start" fill="#4b5320" font-weight="bold">EquipmentIO</text>
 <text x="8035" y="7205" font-size="52" text-anchor="start" fill="#6b7280">Equipment IO: the only owners of the IO points; skills send them output values over local channels</text>
 <text x="3895" y="2295" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Occupation</text>
@@ -120,49 +120,50 @@
 <text x="9690" y="9543" font-size="58" text-anchor="start" fill="#1f2430">Step_Bias</text>
 <rect x="9227" y="8160" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="9419" y="8215" font-size="48" text-anchor="middle" fill="#6b7280">Module.INITO</text>
-<rect x="10615" y="8160" width="356" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="10793" y="8215" font-size="48" text-anchor="middle" fill="#6b7280">Piston.INIT</text>
+<rect x="10615" y="8160" width="275" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10753" y="8215" font-size="48" text-anchor="middle" fill="#6b7280">Arm.INIT</text>
 <text x="9605" y="8440" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
 <text x="9605" y="8640" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
 <text x="9605" y="8740" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="9605" y="8940" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:23:pull_up:active_low]'</text>
+<text x="9605" y="8940" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:23:pull_up]'</text>
 <text x="9605" y="9140" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:17:active_low]'</text>
-<text x="9605" y="9240" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:27]'</text>
-<text x="9605" y="9340" font-size="48" text-anchor="end" fill="#0f6b6b">'pwm[0:2:1000000:/hostsys/class/pwm]'</text>
-<text x="12935" y="8095" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Piston</text>
-<rect x="12435" y="8343" width="1000" height="780" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="12435" y="8123" width="1000" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="12480" y="8273" width="910" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="12935" y="8343" font-size="58" text-anchor="middle" fill="#1f2430">EQ_Piston</text>
-<polygon points="12445,8178 12477,8198 12445,8218" fill="#b5452b"/>
-<text x="12490" y="8218" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="13393,8178 13425,8198 13393,8218" fill="#b5452b"/>
-<text x="13380" y="8218" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<rect x="12447" y="8407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="12490" y="8443" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="12447" y="8507" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="12490" y="8543" font-size="58" text-anchor="start" fill="#1f2430">Name</text>
-<rect x="12447" y="8607" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="12490" y="8643" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
-<rect x="12447" y="8707" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="12490" y="8743" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
-<rect x="12447" y="8807" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="12490" y="8843" font-size="58" text-anchor="start" fill="#1f2430">CycleTime</text>
-<rect x="12447" y="8907" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="12490" y="8943" font-size="58" text-anchor="start" fill="#1f2430">Retract_Address</text>
-<rect x="12447" y="9007" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="12490" y="9043" font-size="58" text-anchor="start" fill="#1f2430">Extend_Address</text>
-<rect x="11920" y="8160" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="12165" y="8215" font-size="48" text-anchor="middle" fill="#6b7280">LinearAxis.INITO</text>
-<rect x="13460" y="8160" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="13611" y="8215" font-size="48" text-anchor="middle" fill="#6b7280">Home.INIT</text>
-<text x="12405" y="8440" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
-<text x="12405" y="8640" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
-<text x="12405" y="8740" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="12405" y="8940" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:5]'</text>
-<text x="12405" y="9040" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:6]'</text>
+<text x="9605" y="9240" font-size="48" text-anchor="end" fill="#0f6b6b">'gpio[0:27:active_low]'</text>
+<text x="9605" y="9340" font-size="48" text-anchor="end" fill="#0f6b6b">'pwm[0:2:500000:/hostsys/class/pwm]'</text>
+<text x="10090" y="9895" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Arm</text>
+<rect x="9635" y="10143" width="910" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9635" y="9923" width="910" height="180" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="9680" y="10073" width="820" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="10090" y="10143" font-size="58" text-anchor="middle" fill="#1f2430">EQ_Arm</text>
+<polygon points="9645,9978 9677,9998 9645,10018" fill="#b5452b"/>
+<text x="9690" y="10018" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="10503,9978 10535,9998 10503,10018" fill="#b5452b"/>
+<text x="10490" y="10018" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<rect x="9647" y="10207" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9690" y="10243" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="9647" y="10307" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9690" y="10343" font-size="58" text-anchor="start" fill="#1f2430">Name</text>
+<rect x="9647" y="10407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9690" y="10443" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="9647" y="10507" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="9690" y="10543" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="9647" y="10607" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9690" y="10643" font-size="58" text-anchor="start" fill="#1f2430">CycleTime</text>
+<rect x="9647" y="10707" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="9690" y="10743" font-size="58" text-anchor="start" fill="#1f2430">Angle_Address</text>
+<rect x="9647" y="10807" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9690" y="10843" font-size="58" text-anchor="start" fill="#1f2430">Angle_Gain</text>
+<rect x="9647" y="10907" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="9690" y="10943" font-size="58" text-anchor="start" fill="#1f2430">Angle_Bias</text>
+<rect x="9120" y="9960" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="9365" y="10015" font-size="48" text-anchor="middle" fill="#6b7280">LinearAxis.INITO</text>
+<rect x="10570" y="9960" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="10721" y="10015" font-size="48" text-anchor="middle" fill="#6b7280">Home.INIT</text>
+<text x="9605" y="10240" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="9605" y="10440" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="9605" y="10540" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="9605" y="10740" font-size="48" text-anchor="end" fill="#0f6b6b">'pwm[0:3:20000000:/hostsys/class/pwm]'</text>
 <text x="2838" y="7595" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Home</text>
-<rect x="2360" y="8243" width="955" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2360" y="8243" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2360" y="7623" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="2405" y="8173" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="2838" y="8243" font-size="58" text-anchor="middle" fill="#1f2430">SK_Home</text>
@@ -197,13 +198,15 @@
 <rect x="2372" y="8907" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="2415" y="8943" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
 <rect x="2372" y="9007" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="2415" y="9043" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<text x="2415" y="9043" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2372" y="9107" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2415" y="9143" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
 <rect x="3271" y="8307" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="3260" y="8343" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="3271" y="8407" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="3260" y="8443" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<rect x="1952" y="7660" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2144" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">Piston.INITO</text>
+<rect x="2033" y="7660" width="302" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2184" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">Arm.INITO</text>
 <rect x="3340" y="7660" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="3545" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">MoveAxis.INIT</text>
 <text x="2330" y="8340" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
@@ -214,7 +217,7 @@
 <text x="2330" y="8840" font-size="48" text-anchor="end" fill="#0f6b6b">"Home"</text>
 <text x="2330" y="8940" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
 <text x="5708" y="7595" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">MoveAxis</text>
-<rect x="5230" y="8243" width="955" height="980" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="5230" y="8243" width="955" height="1080" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="5230" y="7623" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
 <rect x="5275" y="8173" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
 <text x="5708" y="8243" font-size="58" text-anchor="middle" fill="#1f2430">SK_MoveAxis</text>
@@ -249,17 +252,19 @@
 <rect x="5242" y="8907" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
 <text x="5285" y="8943" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
 <rect x="5242" y="9007" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="5285" y="9043" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<text x="5285" y="9043" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
 <rect x="5242" y="9107" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="5285" y="9143" font-size="58" text-anchor="start" fill="#1f2430">Position</text>
+<text x="5285" y="9143" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<rect x="5242" y="9207" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="5285" y="9243" font-size="58" text-anchor="start" fill="#1f2430">Position</text>
 <rect x="6141" y="8307" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="6130" y="8343" font-size="58" text-anchor="end" fill="#1f2430">State</text>
 <rect x="6141" y="8407" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
 <text x="6130" y="8443" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
 <rect x="4876" y="7660" width="329" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="5041" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">Home.INITO</text>
-<rect x="6210" y="7660" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6468" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">PressStopper.INIT</text>
+<rect x="6210" y="7660" width="490" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="6455" y="7715" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.INIT</text>
 <text x="5200" y="8340" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
 <text x="5200" y="8440" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
 <text x="5200" y="8540" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/MoveAxis"</text>
@@ -267,106 +272,170 @@
 <text x="5200" y="8740" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
 <text x="5200" y="8840" font-size="48" text-anchor="end" fill="#0f6b6b">"MoveAxis"</text>
 <text x="5200" y="8940" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="2885" y="9495" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">PressStopper</text>
-<rect x="2360" y="10143" width="1050" height="780" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="2360" y="9523" width="1050" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="2405" y="10073" width="960" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="2885" y="10143" font-size="58" text-anchor="middle" fill="#1f2430">SK_PressStopper</text>
-<polygon points="2370,9578 2402,9598 2370,9618" fill="#b5452b"/>
-<text x="2415" y="9618" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="2370,9678 2402,9698 2370,9718" fill="#b5452b"/>
-<text x="2415" y="9718" font-size="58" text-anchor="start" fill="#1f2430">START</text>
-<polygon points="2370,9778 2402,9798 2370,9818" fill="#b5452b"/>
-<text x="2415" y="9818" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
-<polygon points="2370,9878 2402,9898 2370,9918" fill="#b5452b"/>
-<text x="2415" y="9918" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
-<polygon points="2370,9978 2402,9998 2370,10018" fill="#b5452b"/>
-<text x="2415" y="10018" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
-<polygon points="3368,9578 3400,9598 3368,9618" fill="#b5452b"/>
-<text x="3355" y="9618" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="3368,9678 3400,9698 3368,9718" fill="#b5452b"/>
-<text x="3355" y="9718" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
-<polygon points="3368,9778 3400,9798 3368,9818" fill="#b5452b"/>
-<text x="3355" y="9818" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
-<rect x="2372" y="10207" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2415" y="10243" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="2372" y="10307" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2415" y="10343" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
-<rect x="2372" y="10407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2415" y="10443" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
-<rect x="2372" y="10507" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="2415" y="10543" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
-<rect x="2372" y="10607" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="2415" y="10643" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
-<rect x="2372" y="10707" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="2415" y="10743" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
-<rect x="2372" y="10807" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="2415" y="10843" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
-<rect x="3366" y="10207" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="3355" y="10243" font-size="58" text-anchor="end" fill="#1f2430">State</text>
-<rect x="3366" y="10307" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="3355" y="10343" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<rect x="1899" y="9560" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="2117" y="9615" font-size="48" text-anchor="middle" fill="#6b7280">MoveAxis.INITO</text>
-<rect x="3435" y="9560" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="3707" y="9615" font-size="48" text-anchor="middle" fill="#6b7280">RetractPiston.INIT</text>
-<text x="2330" y="10240" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
-<text x="2330" y="10340" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
-<text x="2330" y="10440" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/PressStopper"</text>
-<text x="2330" y="10540" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="2330" y="10640" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="2330" y="10740" font-size="48" text-anchor="end" fill="#0f6b6b">"PressStopper"</text>
-<text x="2330" y="10840" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="6170" y="9495" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">RetractPiston</text>
-<rect x="5615" y="10143" width="1110" height="780" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="5615" y="9523" width="1110" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
-<rect x="5660" y="10073" width="1020" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
-<text x="6170" y="10143" font-size="58" text-anchor="middle" fill="#1f2430">SK_RetractPiston</text>
-<polygon points="5625,9578 5657,9598 5625,9618" fill="#b5452b"/>
-<text x="5670" y="9618" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
-<polygon points="5625,9678 5657,9698 5625,9718" fill="#b5452b"/>
-<text x="5670" y="9718" font-size="58" text-anchor="start" fill="#1f2430">START</text>
-<polygon points="5625,9778 5657,9798 5625,9818" fill="#b5452b"/>
-<text x="5670" y="9818" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
-<polygon points="5625,9878 5657,9898 5625,9918" fill="#b5452b"/>
-<text x="5670" y="9918" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
-<polygon points="5625,9978 5657,9998 5625,10018" fill="#b5452b"/>
-<text x="5670" y="10018" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
-<polygon points="6683,9578 6715,9598 6683,9618" fill="#b5452b"/>
-<text x="6670" y="9618" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
-<polygon points="6683,9678 6715,9698 6683,9718" fill="#b5452b"/>
-<text x="6670" y="9718" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
-<polygon points="6683,9778 6715,9798 6683,9818" fill="#b5452b"/>
-<text x="6670" y="9818" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
-<rect x="5627" y="10207" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5670" y="10243" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
-<rect x="5627" y="10307" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5670" y="10343" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
-<rect x="5627" y="10407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5670" y="10443" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
-<rect x="5627" y="10507" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="5670" y="10543" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
-<rect x="5627" y="10607" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="5670" y="10643" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
-<rect x="5627" y="10707" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
-<text x="5670" y="10743" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
-<rect x="5627" y="10807" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
-<text x="5670" y="10843" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
-<rect x="6681" y="10207" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="6670" y="10243" font-size="58" text-anchor="end" fill="#1f2430">State</text>
-<rect x="6681" y="10307" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
-<text x="6670" y="10343" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
-<rect x="5046" y="9560" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="5318" y="9615" font-size="48" text-anchor="middle" fill="#6b7280">PressStopper.INITO</text>
-<rect x="6750" y="9560" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="6968" y="9615" font-size="48" text-anchor="middle" fill="#6b7280">Resetting.INIT</text>
-<text x="5585" y="10240" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
-<text x="5585" y="10340" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
-<text x="5585" y="10440" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/RetractPiston"</text>
-<text x="5585" y="10540" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="5585" y="10640" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
-<text x="5585" y="10740" font-size="48" text-anchor="end" fill="#0f6b6b">"RetractPiston"</text>
-<text x="5585" y="10840" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2740" y="13195" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">LoadStopper</text>
+<rect x="2245" y="13843" width="990" height="880" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2245" y="13223" width="990" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2290" y="13773" width="900" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2740" y="13843" font-size="58" text-anchor="middle" fill="#1f2430">SK_LoadStopper</text>
+<polygon points="2255,13278 2287,13298 2255,13318" fill="#b5452b"/>
+<text x="2300" y="13318" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2255,13378 2287,13398 2255,13418" fill="#b5452b"/>
+<text x="2300" y="13418" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2255,13478 2287,13498 2255,13518" fill="#b5452b"/>
+<text x="2300" y="13518" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="2255,13578 2287,13598 2255,13618" fill="#b5452b"/>
+<text x="2300" y="13618" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="2255,13678 2287,13698 2255,13718" fill="#b5452b"/>
+<text x="2300" y="13718" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="3193,13278 3225,13298 3193,13318" fill="#b5452b"/>
+<text x="3180" y="13318" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="3193,13378 3225,13398 3193,13418" fill="#b5452b"/>
+<text x="3180" y="13418" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="3193,13478 3225,13498 3193,13518" fill="#b5452b"/>
+<text x="3180" y="13518" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="2257" y="13907" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="13943" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="2257" y="14007" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="14043" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="2257" y="14107" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="14143" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="2257" y="14207" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="14243" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="2257" y="14307" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="14343" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="2257" y="14407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="14443" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="2257" y="14507" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="14543" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="2257" y="14607" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2300" y="14643" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="3191" y="13907" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3180" y="13943" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="3191" y="14007" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3180" y="14043" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="1784" y="13260" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2002" y="13315" font-size="48" text-anchor="middle" fill="#6b7280">MoveAxis.INITO</text>
+<rect x="3260" y="13260" width="544" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3532" y="13315" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.INIT</text>
+<text x="2215" y="13940" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="2215" y="14040" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="2215" y="14140" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/LoadStopper"</text>
+<text x="2215" y="14240" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2215" y="14340" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2215" y="14440" font-size="48" text-anchor="end" fill="#0f6b6b">"LoadStopper"</text>
+<text x="2215" y="14540" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2890" y="14995" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">InsertStopper</text>
+<rect x="2335" y="15643" width="1110" height="1080" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2335" y="15023" width="1110" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2380" y="15573" width="1020" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2890" y="15643" font-size="58" text-anchor="middle" fill="#1f2430">SK_InsertStopper</text>
+<polygon points="2345,15078 2377,15098 2345,15118" fill="#b5452b"/>
+<text x="2390" y="15118" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2345,15178 2377,15198 2345,15218" fill="#b5452b"/>
+<text x="2390" y="15218" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2345,15278 2377,15298 2345,15318" fill="#b5452b"/>
+<text x="2390" y="15318" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="2345,15378 2377,15398 2345,15418" fill="#b5452b"/>
+<text x="2390" y="15418" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="2345,15478 2377,15498 2345,15518" fill="#b5452b"/>
+<text x="2390" y="15518" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="3403,15078 3435,15098 3403,15118" fill="#b5452b"/>
+<text x="3390" y="15118" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="3403,15178 3435,15198 3403,15218" fill="#b5452b"/>
+<text x="3390" y="15218" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="3403,15278 3435,15298 3403,15318" fill="#b5452b"/>
+<text x="3390" y="15318" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="2347" y="15707" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2390" y="15743" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="2347" y="15807" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2390" y="15843" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="2347" y="15907" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2390" y="15943" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="2347" y="16007" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2390" y="16043" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="2347" y="16107" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2390" y="16143" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="2347" y="16207" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2390" y="16243" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="2347" y="16307" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2390" y="16343" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="2347" y="16407" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2390" y="16443" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2347" y="16507" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2390" y="16543" font-size="58" text-anchor="start" fill="#1f2430">Timeout</text>
+<rect x="2347" y="16607" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2390" y="16643" font-size="58" text-anchor="start" fill="#1f2430">Position</text>
+<rect x="3401" y="15707" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3390" y="15743" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="3401" y="15807" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3390" y="15843" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="1793" y="15060" width="517" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="2052" y="15115" font-size="48" text-anchor="middle" fill="#6b7280">LoadStopper.INITO</text>
+<rect x="3470" y="15060" width="383" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3661" y="15115" font-size="48" text-anchor="middle" fill="#6b7280">TurnArm.INIT</text>
+<text x="2305" y="15740" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="2305" y="15840" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="2305" y="15940" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/InsertStopper"</text>
+<text x="2305" y="16040" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2305" y="16140" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2305" y="16240" font-size="48" text-anchor="end" fill="#0f6b6b">"InsertStopper"</text>
+<text x="2305" y="16340" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2722" y="11195" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">TurnArm</text>
+<rect x="2245" y="11843" width="955" height="1080" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2245" y="11223" width="955" height="580" rx="30" fill="#eef2f8" stroke="#56688a" stroke-width="6"/>
+<rect x="2290" y="11773" width="865" height="100" rx="0" fill="#dde5f1" stroke="#56688a" stroke-width="5"/>
+<text x="2722" y="11843" font-size="58" text-anchor="middle" fill="#1f2430">SK_TurnArm</text>
+<polygon points="2255,11278 2287,11298 2255,11318" fill="#b5452b"/>
+<text x="2300" y="11318" font-size="58" text-anchor="start" fill="#1f2430">INIT</text>
+<polygon points="2255,11378 2287,11398 2255,11418" fill="#b5452b"/>
+<text x="2300" y="11418" font-size="58" text-anchor="start" fill="#1f2430">START</text>
+<polygon points="2255,11478 2287,11498 2255,11518" fill="#b5452b"/>
+<text x="2300" y="11518" font-size="58" text-anchor="start" fill="#1f2430">HALT</text>
+<polygon points="2255,11578 2287,11598 2255,11618" fill="#b5452b"/>
+<text x="2300" y="11618" font-size="58" text-anchor="start" fill="#1f2430">ABORT</text>
+<polygon points="2255,11678 2287,11698 2255,11718" fill="#b5452b"/>
+<text x="2300" y="11718" font-size="58" text-anchor="start" fill="#1f2430">RESET</text>
+<polygon points="3158,11278 3190,11298 3158,11318" fill="#b5452b"/>
+<text x="3145" y="11318" font-size="58" text-anchor="end" fill="#1f2430">INITO</text>
+<polygon points="3158,11378 3190,11398 3158,11418" fill="#b5452b"/>
+<text x="3145" y="11418" font-size="58" text-anchor="end" fill="#1f2430">SUCCESS</text>
+<polygon points="3158,11478 3190,11498 3158,11518" fill="#b5452b"/>
+<text x="3145" y="11518" font-size="58" text-anchor="end" fill="#1f2430">FAILURE</text>
+<rect x="2257" y="11907" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="11943" font-size="58" text-anchor="start" fill="#1f2430">Module</text>
+<rect x="2257" y="12007" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="12043" font-size="58" text-anchor="start" fill="#1f2430">UaRoot</text>
+<rect x="2257" y="12107" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="12143" font-size="58" text-anchor="start" fill="#1f2430">UaPath</text>
+<rect x="2257" y="12207" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="12243" font-size="58" text-anchor="start" fill="#1f2430">UaEnable</text>
+<rect x="2257" y="12307" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="12343" font-size="58" text-anchor="start" fill="#1f2430">Methods</text>
+<rect x="2257" y="12407" width="32" height="32" rx="0" fill="#7d3cb5" stroke="#7d3cb5" stroke-width="1"/>
+<text x="2300" y="12443" font-size="58" text-anchor="start" fill="#1f2430">Holder</text>
+<rect x="2257" y="12507" width="32" height="32" rx="0" fill="#2e8540" stroke="#2e8540" stroke-width="1"/>
+<text x="2300" y="12543" font-size="58" text-anchor="start" fill="#1f2430">ReleaseAfter</text>
+<rect x="2257" y="12607" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2300" y="12643" font-size="58" text-anchor="start" fill="#1f2430">Modes</text>
+<rect x="2257" y="12707" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2300" y="12743" font-size="58" text-anchor="start" fill="#1f2430">Angle</text>
+<rect x="2257" y="12807" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="2300" y="12843" font-size="58" text-anchor="start" fill="#1f2430">Settle</text>
+<rect x="3156" y="11907" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3145" y="11943" font-size="58" text-anchor="end" fill="#1f2430">State</text>
+<rect x="3156" y="12007" width="32" height="32" rx="0" fill="#2563a8" stroke="#2563a8" stroke-width="1"/>
+<text x="3145" y="12043" font-size="58" text-anchor="end" fill="#1f2430">ErrorID</text>
+<rect x="1649" y="11260" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="1935" y="11315" font-size="48" text-anchor="middle" fill="#6b7280">InsertStopper.INITO</text>
+<rect x="3225" y="11260" width="436" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="3443" y="11315" font-size="48" text-anchor="middle" fill="#6b7280">Resetting.INIT</text>
+<text x="2215" y="11940" font-size="48" text-anchor="end" fill="#0f6b6b">"Stoppering"</text>
+<text x="2215" y="12040" font-size="48" text-anchor="end" fill="#0f6b6b">"/Objects/Stoppering"</text>
+<text x="2215" y="12140" font-size="48" text-anchor="end" fill="#0f6b6b">"/Skills/TurnArm"</text>
+<text x="2215" y="12240" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2215" y="12340" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
+<text x="2215" y="12440" font-size="48" text-anchor="end" fill="#0f6b6b">"TurnArm"</text>
+<text x="2215" y="12540" font-size="48" text-anchor="end" fill="#0f6b6b">TRUE</text>
 <text x="5545" y="5695" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Resetting</text>
 <rect x="5200" y="6143" width="690" height="180" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
 <rect x="5200" y="5723" width="690" height="380" rx="30" fill="#fbf3dc" stroke="#9a7618" stroke-width="6"/>
@@ -390,8 +459,8 @@
 <text x="6227" y="5915" font-size="48" text-anchor="middle" fill="#6b7280">Module.RESETTING_DONE</text>
 <rect x="5915" y="5960" width="678" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="6254" y="6015" font-size="48" text-anchor="middle" fill="#6b7280">Module.RESETTING_FAILED</text>
-<rect x="4604" y="5760" width="571" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
-<text x="4890" y="5815" font-size="48" text-anchor="middle" fill="#6b7280">RetractPiston.INITO</text>
+<rect x="4766" y="5760" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
+<text x="4970" y="5815" font-size="48" text-anchor="middle" fill="#6b7280">TurnArm.INITO</text>
 <rect x="5915" y="5760" width="409" height="76" rx="14" fill="#ffffff" stroke="#9aa3b5" stroke-width="4"/>
 <text x="6120" y="5815" font-size="48" text-anchor="middle" fill="#6b7280">Stopping.INIT</text>
 <text x="5520" y="4895" font-size="58" text-anchor="middle" fill="#1f2430" font-weight="bold">Stopping</text>

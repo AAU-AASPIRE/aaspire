@@ -36,8 +36,8 @@ python docs/reference/filling-program/draw_blocks.py --project cell/control/Stop
 python docs/reference/filling-program/draw_blocks.py --project cell/control/CappingModule --app Capping_pi --out <folder>
 ```
 
-`stoppering-` from the first (`app-Stoppering_pi`, `type-EQ_Piston`, `inside-EQ_Piston`,
-`type-EC_Piston`, `type-SK_PressStopper`), `capping-` from the second (`app-Capping_pi`,
+`stoppering-` from the first (`app-Stoppering_pi`, `app-Stoppering.Execute`, `type-EQ_Arm`,
+`inside-EQ_Arm`, `type-EC_Arm`, `type-SK_LoadStopper`), `capping-` from the second (`app-Capping_pi`,
 `type-EQ_Crimper`, `inside-EQ_Crimper`, `type-SK_Crimp`).
 
 The `example-` pictures (section 10, the stopper feeder) come from a copy of the stoppering spec

@@ -12,8 +12,8 @@
 <polygon points="2253,4140 2248,4207 2197,4176" fill="#8a93a6"/>
 <path d="M2309,17440 Q1955,17990 1601,18540" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="1601,18540 1608,18473 1659,18506" fill="#8a93a6"/>
-<path d="M1902,18540 Q2915,18310 2407,17440" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2407,17440 2463,17477 2412,17507" fill="#8a93a6"/>
+<path d="M1584,18540 Q1955,17690 2262,17440" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2262,17440 2235,17501 2197,17455" fill="#8a93a6"/>
 <path d="M2348,5400 Q2256,6000 2180,6500" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="2180,6500 2159,6436 2218,6445" fill="#8a93a6"/>
 <path d="M2465,5400 Q3252,6000 3907,6500" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -22,8 +22,8 @@
 <polygon points="496,6500 531,6443 563,6493" fill="#8a93a6"/>
 <path d="M1148,8120 Q1716,8720 2284,9320" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="2284,9320 2221,9297 2264,9256" fill="#8a93a6"/>
-<path d="M1201,8120 Q2676,9040 2430,9320" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="2430,9320 2447,9255 2492,9295" fill="#8a93a6"/>
+<path d="M1208,8120 Q1716,8420 2307,9320" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="2307,9320 2249,9286 2299,9253" fill="#8a93a6"/>
 <path d="M2360,10740 Q2360,11340 2360,11840" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="2360,11840 2330,11780 2390,11780" fill="#8a93a6"/>
 <path d="M2410,2680 Q6160,8620 2411,14560" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -231,8 +231,8 @@
 <text x="1365" y="5954" font-size="46" text-anchor="middle" fill="#6b7280">HALT</text>
 <rect x="1541" y="8670" width="349" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="1716" y="8724" font-size="46" text-anchor="middle" fill="#6b7280">EXECUTE_DONE</text>
-<rect x="1996" y="8830" width="401" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="2196" y="8884" font-size="46" text-anchor="middle" fill="#6b7280">EXECUTE_FAILED</text>
+<rect x="1516" y="8520" width="401" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="1716" y="8574" font-size="46" text-anchor="middle" fill="#6b7280">EXECUTE_FAILED</text>
 <rect x="2173" y="11290" width="375" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="2360" y="11344" font-size="46" text-anchor="middle" fill="#6b7280">STOPPING_DONE</text>
 <rect x="4176" y="8570" width="169" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>

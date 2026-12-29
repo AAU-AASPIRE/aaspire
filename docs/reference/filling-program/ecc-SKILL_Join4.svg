@@ -14,8 +14,8 @@
 <polygon points="7991,3780 7962,3720 8022,3720" fill="#8a93a6"/>
 <path d="M2075,1420 Q1260,2600 7828,3830" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="7828,3830 7764,3848 7775,3789" fill="#8a93a6"/>
-<path d="M4325,1420 Q10740,2600 8153,3786" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="8153,3786 8195,3733 8220,3788" fill="#8a93a6"/>
+<path d="M4294,1420 Q10260,2600 8135,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="8135,3780 8172,3725 8202,3777" fill="#8a93a6"/>
 <path d="M7830,160 Q6728,710 5625,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="5625,1260 5666,1206 5692,1260" fill="#8a93a6"/>
 <path d="M7939,160 Q7585,710 7231,1260" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -36,26 +36,26 @@
 <polygon points="13609,1260 13544,1277 13556,1218" fill="#8a93a6"/>
 <path d="M10867,1420 Q16053,2600 8153,3835" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="8153,3835 8208,3796 8217,3855" fill="#8a93a6"/>
-<path d="M11664,1420 Q3310,2600 7828,3816" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="7828,3816 7762,3830 7778,3772" fill="#8a93a6"/>
+<path d="M11630,1384 Q3310,2000 7828,3795" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="7828,3795 7761,3801 7783,3745" fill="#8a93a6"/>
 <path d="M14295,1420 Q18790,2600 8153,3841" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="8153,3841 8209,3804 8216,3864" fill="#8a93a6"/>
 <path d="M8153,107 Q11778,710 15150,1271" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="15150,1271 15086,1291 15096,1232" fill="#8a93a6"/>
-<path d="M7828,105 Q-215,1340 6710,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="6710,2520 6646,2539 6656,2480" fill="#8a93a6"/>
-<path d="M8153,102 Q17265,1340 9400,2530" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="9400,2530 9455,2492 9464,2551" fill="#8a93a6"/>
-<path d="M15150,1382 Q2978,2600 7828,3819" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="7828,3819 7762,3834 7777,3775" fill="#8a93a6"/>
+<path d="M7828,93 Q-215,740 6862,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="6862,2520 6796,2534 6811,2476" fill="#8a93a6"/>
+<path d="M8153,92 Q17265,740 9298,2520" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="9298,2520 9350,2478 9363,2536" fill="#8a93a6"/>
+<path d="M15150,1362 Q2978,2000 7828,3800" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="7828,3800 7761,3807 7782,3751" fill="#8a93a6"/>
 <path d="M7231,2680 Q7585,3230 7939,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="7939,3780 7881,3746 7932,3713" fill="#8a93a6"/>
 <path d="M8880,2680 Q8465,3230 8051,3780" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="8051,3780 8063,3714 8111,3750" fill="#8a93a6"/>
 <path d="M7933,3940 Q7538,4490 7143,5040" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="7143,5040 7153,4974 7202,5009" fill="#8a93a6"/>
-<path d="M8030,3940 Q8305,4490 8580,5040" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="8580,5040 8526,5000 8580,4973" fill="#8a93a6"/>
+<path d="M8067,3940 Q8305,4190 8593,5040" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="8593,5040 8545,4993 8602,4974" fill="#8a93a6"/>
 <path d="M8153,3829 Q17790,1970 8153,111" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="8153,111 8218,93 8206,152" fill="#8a93a6"/>
 <path d="M7143,5200 Q7538,5750 7933,6300" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -159,12 +159,12 @@
 <text x="10990" y="714" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_3</text>
 <rect x="11681" y="660" width="195" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="11778" y="714" font-size="46" text-anchor="middle" fill="#6b7280">DONE_4</text>
-<rect x="3369" y="1290" width="632" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="3685" y="1344" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_4[NOT AnyFailed]</text>
-<rect x="12742" y="1290" width="246" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="12865" y="1344" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_4</text>
+<rect x="3369" y="990" width="632" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="3685" y="1044" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_4[NOT AnyFailed]</text>
+<rect x="12742" y="990" width="246" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="12865" y="1044" font-size="46" text-anchor="middle" fill="#6b7280">FAILED_4</text>
 <rect x="6732" y="4440" width="1611" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="7538" y="4494" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2 AND Ended3 AND Ended4) AND NOT AnyFailed]</text>
-<rect x="7551" y="4440" width="1508" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="8305" y="4494" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2 AND Ended3 AND Ended4) AND AnyFailed]</text>
+<rect x="7551" y="4290" width="1508" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="8305" y="4344" font-size="46" text-anchor="middle" fill="#6b7280">[(Ended1 AND Ended2 AND Ended3 AND Ended4) AND AnyFailed]</text>
 </svg>

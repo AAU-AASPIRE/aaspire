@@ -61,7 +61,9 @@ cd ..; forte-runtime/check-project.ps1 -ProjectDir aseptic-line/cell/control/Fil
   modified `.sys` is the user's work. Regenerating keeps every position and group size
   (`keep_layout`), gives new blocks a free place (`place_new`) and only spreads what overlaps
   (`make_room`). Anything else the user changed in the IDE (a value, a new block) is not kept:
-  compare by content first, and ask. Never lay out an arranged application from scratch.
+  compare by content first, and ask. Never lay out an arranged application from scratch: Filling's and
+  Stoppering's are arranged, and `python -m modgen --relayout <spec>` would throw that away. It is for
+  projects nobody has arranged.
 - **Composite types** (block types with a network inside) are laid out by the same rules; the user
   cannot arrange them in the IDE, so after a change of the rules their positions may be cleared once
   and laid out anew.

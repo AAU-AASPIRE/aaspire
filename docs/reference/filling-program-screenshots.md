@@ -50,7 +50,7 @@ their hardware in [modules.md](modules.md).
 - [4. Following a call through the blocks](#4-following-a-call-through-the-blocks)
   - [4.1 Occupying the module](#41-occupying-the-module)
   - [4.2 Resetting and starting the module](#42-resetting-and-starting-the-module)
-  - [4.3 Starting Filling](#43-starting-dispensing)
+  - [4.3 Starting Filling](#43-starting-filling)
   - [4.4 A primitive on its own](#44-a-primitive-on-its-own)
   - [4.5 Stopping, aborting, releasing](#45-stopping-aborting-releasing)
   - [4.6 Start-up](#46-start-up)
@@ -129,7 +129,7 @@ their hardware in [modules.md](modules.md).
     - [`Filling`: the module level skill](#filling-the-module-level-skill)
 - [9. The stoppering and capping modules](#9-the-stoppering-and-capping-modules)
   - [9.1 The same name is not the same type](#91-the-same-name-is-not-the-same-type)
-  - [9.2 The piston instead of the pump and the scale](#92-the-piston-instead-of-the-pump-and-the-scale)
+  - [9.2 The arm instead of the pump and the scale](#92-the-arm-instead-of-the-pump-and-the-scale)
   - [9.3 Its primitives](#93-its-primitives)
   - [9.4 The capping module: the crimper](#94-the-capping-module-the-crimper)
 - [10. By hand: a new piece of equipment with its pins, and a primitive that uses it](#10-by-hand-a-new-piece-of-equipment-with-its-pins-and-a-primitive-that-uses-it)
@@ -1584,13 +1584,6 @@ into one `FAILED` (section 7.8).
 
 ## 9. The stoppering and capping modules
 
-!!! note "The stoppering module has changed since"
-    The pictures and steps of sections 9 and 10 are of the stoppering module as it was until 17 December 2026: it
-    pressed the stopper in with a **piston** (`EQ_Piston`, `EC_Piston` ...). Today a servo arm loads the stopper and
-    the axis presses it in (`EQ_Arm`, `EC_Arm` ...; [the module today](modules.md#stoppering-module-stoppering-pi)).
-    How you make new equipment and a new primitive is the same. To follow section 10 word for word, take the project
-    from [the commit before the change](https://github.com/AAU-AASPIRE/aseptic-line/tree/53bb575/cell/control/StopperingModule).
-
 The stoppering module (the project `cell/control/StopperingModule`, on a Pi 5 of its own) and
 the capping module (`cell/control/CappingModule`, on its own Pi) are built in
 the same way as the filling module. Everything in section 7 is the same, block for block. Their own
@@ -1600,67 +1593,74 @@ and `capping::`: some are like the filling ones, others are new.
 | | Filling | Stoppering | Capping |
 | --- | --- | --- | --- |
 | Module name, OPC UA folder | `Filling`, `/Objects/Filling` | `Stoppering`, `/Objects/Stoppering` | `Capping`, `/Objects/Capping` |
-| Equipment | `LinearAxis` (the needle), `Pump`, `Scale` | `LinearAxis` (the head), `Piston` | `LinearAxis` (the crimping head), `Crimper` |
-| The axis | 12.5 mm/s, PWM 2 kHz | 20 mm/s (assumed until measured), PWM 1 kHz | 12.5 mm/s, PWM 2 kHz |
-| Primitives | `Home` (60 s), `MoveAxis` (30 s), `Dispensing`, `Tare`, `Weigh` | `Home` (8 s), `MoveAxis` (8 s), `PressStopper`, `RetractPiston` | `Home` (60 s), `MoveAxis` (30 s), `Crimp` |
-| Module level skill | `Filling`: Tare, NeedleDown (InsertPosition), Dispensing, Home, Weigh; parameters Volume and InsertPosition, result FillWeight | `Stoppering`: HeadDown (40 mm), PressStopper, Home; no parameters, no results | `Capping`: HeadDown (40 mm), Crimp, Home; no parameters, no results |
-| Resetting | Home, Tare | RetractPiston, Home (the piston in before the head moves) | Home |
+| Equipment | `LinearAxis` (the needle), `Pump`, `Scale` | `LinearAxis` (the head), `Arm` (a servo that brings the stopper) | `LinearAxis` (the crimping head), `Crimper` |
+| The axis | 12.5 mm/s, PWM 2 kHz | 12.5 mm/s, PWM 2 kHz | 12.5 mm/s, PWM 2 kHz |
+| Primitives | `Home` (60 s), `MoveAxis` (30 s), `Dispensing`, `Tare`, `Weigh` | `Home` (60 s), `MoveAxis` (30 s), `LoadStopper`, `InsertStopper`, `TurnArm` | `Home` (60 s), `MoveAxis` (30 s), `Crimp` |
+| Module level skill | `Filling`: Tare, NeedleDown (InsertPosition), Dispensing, Home, Weigh; parameters Volume and InsertPosition, result FillWeight | `Stoppering`: LoadStopper, Approach (40 mm), InsertStopper (50 mm), Home; no parameters, no results | `Capping`: HeadDown (40 mm), Crimp, Home; no parameters, no results |
+| Resetting | Home, Tare | Home, ArmBack (the head up before the arm turns) | Home |
 | Stopping | Home | Home | Home |
-| Not real yet | The pump has no pins; the scale is simulated | The piston has no sensor (only times); the axis's speed is assumed | The crimper has no pin yet (`'sim'` on the Pi) |
+| Not real yet | The pump has no pins; the scale is simulated | The arm has no sensor (only times); the two positions are assumed until measured | The crimper has no pin yet (`'sim'` on the Pi) |
 
-The last row is where your work starts: a sensor for the piston, the crimper's pin, a new piece of
+The last row is where your work starts: a sensor for the arm, the crimper's pin, a new piece of
 equipment. Section 10 shows how.
 
 ![The application Stoppering_pi](filling-program/stoppering-app-Stoppering_pi.svg)
 
+![Inside Stoppering.Execute](filling-program/stoppering-app-Stoppering.Execute.svg)
+
 ### 9.1 The same name is not the same type
 
-Both modules have an `EL_LinearAxis`, but `filling::EL_LinearAxis` counts the position at 12.5 mm/s
-and `stoppering::EL_LinearAxis` at 20 mm/s: the speed is written into the type's algorithms
-(section 8.2). `SK_Home` differs in its default timeout (60 s and 8 s). Because the packages
-differ, both can be built into one FORTE. So copy types within the project of the module you work
-on: its own types are there already, in its package. A type copied from another module's project
-brings that module's package, speeds and times with it.
+Both modules have an `EL_LinearAxis`, and today the two do the same: the axes are the same stage, so
+both count the position at 12.5 mm/s. They are still two types, `filling::EL_LinearAxis` and
+`stoppering::EL_LinearAxis`, because the speed and the travel are written into the type's algorithms
+(section 8.2): a module whose axis is changed gets another type, and the other modules keep theirs.
+Because the packages differ, both can be built into one FORTE. So copy types within the project of the
+module you work on: its own types are there already, in its package. A type copied from another
+module's project brings that module's package, speeds and times with it.
 
-### 9.2 The piston instead of the pump and the scale
+### 9.2 The arm instead of the pump and the scale
 
-The piston is a small linear actuator on an L298N motor driver: two outputs, `Retract` (GPIO 5, the
-driver's IN1) and `Extend` (GPIO 6, IN2), and no sensors.
+The arm is a hobby servo that takes a stopper from the magazine to a place under the head. It has one
+output, `Angle`, and no sensor. The angle is sent as the length of a pulse, so its block is an
+`IO_AO` with a gain and a bias that turn degrees into the pulse.
 
-![EQ_Piston](filling-program/stoppering-type-EQ_Piston.svg)
+![EQ_Arm](filling-program/stoppering-type-EQ_Arm.svg)
 
-![Inside EQ_Piston](filling-program/stoppering-inside-EQ_Piston.svg)
+![Inside EQ_Arm](filling-program/stoppering-inside-EQ_Arm.svg)
 
-Compared with the filling equipment: two output blocks (`Out_Retract`, `Out_Extend`, both `IO_DO`);
-no input blocks and so no `PubUa`; `PubState` sends only the holder (`PUBLISH_1`); `SubCmd` is a
-`SUBSCRIBE_4` (holder, release, Retract, Extend); no position, so no `MoveT`.
+Compared with the filling equipment: one output block (`Out_Angle`); no input blocks and so no
+`PubUa`; `PubState` sends only the holder (`PUBLISH_1`); `SubCmd` is a `SUBSCRIBE_4` (holder, release,
+the angle, and whether there are pulses at all); no position, so no `MoveT`.
 
-![EC_Piston](filling-program/stoppering-type-EC_Piston.svg)
+![EC_Arm](filling-program/stoppering-type-EC_Arm.svg)
 
-Its command table has the first command with **timed phases**: 0 `Stop`, 1 `Extend`, 2 `Retract`,
-and 3 `Back`, which is Retract on for 3 s and then everything off. The `Driver` in the piston's port
-(`EP_Piston`, in every skill of the piston) plays the first phase, `PhaseT` waits 3 s, then it plays
-the second; the release goes with the last phase only, and only then does the port say `PLAYED`, so
-the skill ends when the piston is really back. In the filling module every command has one phase,
-so `PhaseT` is never used there.
+Its command table has the first command with **timed phases**: 0 `Detach` (no pulses, the servo holds
+nothing), 1 `Turn` (to the angle asked for), 2 `Back` (to 0 degrees), and 3 `Load`, which is out to
+180 degrees for 2.5 s and then back to 0. The `Driver` in the arm's port (`EP_Arm`, in every skill of
+the arm) plays the first phase, `PhaseT` waits 2.5 s, then it plays the second; the release goes with
+the last phase only. In the filling module every command has one phase, so `PhaseT` is never used
+there.
 
 ### 9.3 Its primitives
 
-![SK_PressStopper](filling-program/stoppering-type-SK_PressStopper.svg)
+![SK_LoadStopper](filling-program/stoppering-type-SK_LoadStopper.svg)
 
-`PressStopper` extends the piston for 3 s and then closes with `Back` (its contract says
-`Run.StopCommand := 3;`) instead of the safe command, also when it is stopped halfway: so it ends
-with the piston back in. An abort switches everything off at once; `RetractPiston` retracts the
-piston for 3 s afterwards (it is the first step of Resetting). Both are open loop: no sensor says
-where the piston is, only the time. `Home` and `MoveAxis` are the filling ones with the head's
-timeouts.
+`LoadStopper` plays `Load` and ends after 5 s: 2.5 s out and 2.5 s back. It is open loop: no sensor
+says where the arm is, or whether it has a stopper. Its contract says `Run.StopCommand := 2;` (`Back`)
+instead of the safe command, so that an arm stopped halfway goes back and does not stay under the head.
+`TurnArm` turns the arm to an angle and waits `Settle` seconds; its stop command is `Turn` itself,
+which keeps the angle. It is the second step of Resetting, once the head is up.
+
+`InsertStopper` presses with the axis. It is `MoveAxis` under another name and with another default
+(50 mm): the same command, the same end condition, a type of its own because it means something else
+to a client, and because the head only presses when a stopper is under it.
 
 ### 9.4 The capping module: the crimper
 
 ![The application Capping_pi](filling-program/capping-app-Capping_pi.svg)
 
-The crimper closes a crimping head around the cap. It is the piston's simpler cousin: one output,
-`Close`, and no sensor. Its pin is not chosen yet: in `Capping_pi` its address is `'sim'` (the
+The crimper closes a crimping head around the cap. It is even simpler than the arm: one output,
+`Close`, switched on or off, and no sensor. Its pin is not chosen yet: in `Capping_pi` its address is `'sim'` (the
 output goes nowhere), in `Capping` the simulator's coil.
 
 ![EQ_Crimper](filling-program/capping-type-EQ_Crimper.svg)
@@ -1681,6 +1681,12 @@ one parameter, `SK_Crimp` has `UaStart` as a `SERVER_2_2`, `Par_Duration` and `P
 sensor on it (closed, open) means a new input in its five types (section 10).
 
 ## 10. By hand: a new piece of equipment with its pins, and a primitive that uses it
+
+!!! note "The project this section starts from"
+    The steps below copy types of the stoppering module as it was until 22 December 2026, when it pressed the stopper in with a
+    **piston** (`EQ_Piston`, `EC_Piston` ...). Today a servo arm and the axis do that (section 9). How you make new equipment and a
+    new primitive is the same. To follow the steps word for word, take the project from
+    [the commit before the change](https://github.com/AAU-AASPIRE/aseptic-line/tree/53bb575/cell/control/StopperingModule).
 
 ### 10.1 The example: a stopper feeder
 

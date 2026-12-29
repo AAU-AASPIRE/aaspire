@@ -36,14 +36,14 @@
 <polygon points="938,9020 908,8960 968,8960" fill="#8a93a6"/>
 <path d="M938,9180 Q938,9755 938,10280" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="938,10280 908,10220 968,10220" fill="#8a93a6"/>
-<path d="M1190,9173 Q7738,11065 1387,12900" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="1387,12900 1437,12855 1453,12912" fill="#8a93a6"/>
+<path d="M1190,9162 Q7738,10765 1328,12900" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="1328,12900 1375,12853 1394,12910" fill="#8a93a6"/>
 <path d="M938,10540 Q938,11065 938,11640" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="938,11640 908,11580 968,11580" fill="#8a93a6"/>
 <path d="M844,11640 Q-5862,5900 844,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="844,160 818,222 779,176" fill="#8a93a6"/>
-<path d="M1016,11800 Q1898,12695 1310,12900" fill="none" stroke="#8a93a6" stroke-width="7"/>
-<polygon points="1310,12900 1357,12852 1377,12909" fill="#8a93a6"/>
+<path d="M938,11800 Q938,12075 938,12900" fill="none" stroke="#8a93a6" stroke-width="7"/>
+<polygon points="938,12900 908,12840 968,12840" fill="#8a93a6"/>
 <path d="M938,13160 Q938,13685 938,14260" fill="none" stroke="#8a93a6" stroke-width="7"/>
 <polygon points="938,14260 908,14200 968,14200" fill="#8a93a6"/>
 <path d="M1018,15520 Q8738,7840 1018,160" fill="none" stroke="#8a93a6" stroke-width="7"/>
@@ -157,10 +157,10 @@
 <text x="-1963" y="7869" font-size="46" text-anchor="middle" fill="#6b7280">RESETTING_FAILED</text>
 <rect x="802" y="9705" width="272" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="938" y="9759" font-size="46" text-anchor="middle" fill="#6b7280">[AllIdle]</text>
-<rect x="4163" y="11015" width="349" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="4338" y="11069" font-size="46" text-anchor="middle" fill="#6b7280">STOP_TIMEOUT</text>
+<rect x="4163" y="10865" width="349" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="4338" y="10919" font-size="46" text-anchor="middle" fill="#6b7280">STOP_TIMEOUT</text>
 <rect x="-2649" y="5850" width="375" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
 <text x="-2462" y="5904" font-size="46" text-anchor="middle" fill="#6b7280">STOPPING_DONE</text>
-<rect x="1205" y="12485" width="426" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
-<text x="1418" y="12539" font-size="46" text-anchor="middle" fill="#6b7280">STOPPING_FAILED</text>
+<rect x="725" y="12175" width="426" height="70" rx="8" fill="#ffffff" stroke="#c9ced8" stroke-width="2"/>
+<text x="938" y="12229" font-size="46" text-anchor="middle" fill="#6b7280">STOPPING_FAILED</text>
 </svg>
