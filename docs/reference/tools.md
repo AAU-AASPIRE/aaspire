@@ -290,6 +290,19 @@ reconfigure` then creates it online. It also checks the module level skills the 
 process capabilities the module can carry out for which no skill exists yet (offered after a
 reconfiguration).
 
+**Used by both orchestrators, in the same way.** A step that no module has a skill for does not have to
+stop an order. `modreg.adapt` plans the skill, describes it in the module's AAS, creates it on the
+running module and reads the program back.
+- *The agents* (aaspire-mas): a module's agent offers the step with the time the reconfiguration takes,
+  and creates the skill when it wins the step.
+- *Central control* (`modorder`): before an order is planned, `modorder serve --reconfigure` creates
+  the missing skill on the first module that can have it, and says so in the order's warnings. Without
+  the option the order is refused, with the module and the skill that would do it.
+
+A planned skill says in the AAS what it was planned for (the container's InnerDiameter 6.35, marked
+`PlannedFor`), so it is not used for another container. That one gets a skill of its own beside it.
+A FORTE that is started again loses the skill until it is added to the module's boot file.
+
 **Algorithm.**
 1. *Read the domain* (`read`): the module's Capability Description holds, per component, the
    capabilities its primitives realize, each with what it needs, does and keeps (IDTA 02020 property
