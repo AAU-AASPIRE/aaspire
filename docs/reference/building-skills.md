@@ -490,7 +490,7 @@ While the combined module holds the members, nobody else can use them on their o
 they are two modules again. So one line can be used both ways, without downloading a program.
 
 What the modules can do together is a module level skill, so it changes as one does: a new one is created in the
-running program (`python -m modsync push --host <its controller> --spec cell/modules/combined/fill-stop.yaml`), without a new FORTE and while
+running program (`python -m modsync push fill-stop --target pi`), without a new FORTE and while
 the members work.
 
 What it does not do yet: the planners do not see it (it is no station of the line), and it is kept in step with
