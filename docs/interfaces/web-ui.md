@@ -112,6 +112,16 @@ control the shuttles stay levitated at the docks. Under the scheduler a rejected
 lab; under the agents at the rejecting module's place. As the solver's computing time counts on the line, a busy computer makes the
 scheduler's batches somewhat longer.
 
+### What the products are packed in, and who refills
+
+A line makes one or two packagings: big vials, small vials, cartridges or syringes (*Parameters*). Each has its own nest, holder on the
+shuttle and shape under the heads. The first is in the nests beside the two robots, a second one in S1 and S3, and the shuttles take turns.
+The packaging is a picture only: no time of the run depends on it. In *Live* it is that of the product the line says it makes.
+
+With *A full module holds* above 0 the modules run out, and whoever refills them (the operator or the mobile robot of the
+line) walks to the module, stands there as long as the refill takes and goes back. When they come and how long they take is the
+run's; the way they walk is only drawn.
+
 ### From the simulation to the real line
 
 The same view goes from a line that is only a model to one with real modules in it, a step at a time:
@@ -131,14 +141,29 @@ The simulation service follows the real modules when it is started with `--aas <
 only. It may run them only with `--commands` too. Even then a real module waits for *Reset* on the page, which asks
 whether somebody stands at it, and it is released when the run ends. The shuttles and the robots of a run are always simulated.
 
-The digital shadow shows where things were half a second ago, by the clocks of those who measured it, so an uneven network does
-not show. Sent as fast as they are read, and only while something moves:
+One service follows the modules for everybody who looks: the simulation service with `--aas <AAS server> --mqtt <broker>`. It keeps
+the last word on every module on the broker, so a page that opens knows the line at once, and the modules carry one connection however many
+pages are open:
+
+| Topic | What | When |
+| --- | --- | --- |
+| `aaspire/<line>/module/<AAS>` | State, running skill, sensor values, whether it answers | On a change, at most 20 times a second; every 5 s in any case |
+| `aaspire/<line>/module/<AAS>/steps` | Its last steps | With each step |
+| `aaspire/<line>/module/<AAS>/motion` | Its axis | While it moves |
+
+An empty message on a topic takes a module off the line. Where nobody publishes these, the page asks the service itself (the WebSocket
+`/simulate/shadow`), as before.
+
+The digital shadow shows where things were a moment ago, by the clocks of those who measured it, so an uneven network does not
+show. How long ago is written below the picture. The page finds it from how long the values made it wait in the last 20 s: 0.12 s at
+least, 1 s at most, and one stall alone does not count. With every program on one PC it was 0.3 to 0.6 s. Sent as
+fast as they are read, and only while something moves:
 
 | What | Measured by | How often | Way to the page |
 | --- | --- | --- | --- |
 | Shuttles | The PMC | 50 times a second | The planar controller, MQTT `aaspire/<line>/table/motion`, in batches of a tenth of a second |
 | Robots' joints | The KUKA controller (`$AXIS_ACT`) | Every 50 ms at best (not yet timed on a robot) | The robot modules (`modpy serve --motion`), MQTT `aaspire/<line>/robot/<Module>/motion` |
-| The modules' axes | Nothing: FORTE counts the way from the speed it drives at, between the home switch and the next | 4 to 5 times a second, exact in between as the speed is constant | OPC UA, with the controller's own time on each value |
+| The modules' axes | Nothing: FORTE counts the way from the speed it drives at, between the home switch and the next | 4 to 5 times a second, exact in between as the speed is constant | OPC UA with the controller's own time on each value, then the service, MQTT `aaspire/<line>/module/<AAS>/motion` |
 
 A robot that does not tell its joints, such as a simulated one, is drawn going through its module's program (open, pick, close, place,
 open, home) in the time its steps take. Where its module tells its gripper (`Gripper/Closed`), it takes and lets go when that does, and
